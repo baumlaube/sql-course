@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil1-02-ids" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/labor-extra.js?v=e94bd060f6"></script>
@@ -251,7 +251,7 @@ INSERT INTO leser VALUES (1,'Mia','Schuster'),(2,'Leon','Müller'),(3,'Elif','Ka
 INSERT INTO ausleihen VALUES (1,1,'Sternenstaub'),(2,3,'Mission Mars'),(3,7,'Funkstille'),(4,2,'Abseits');` });
 
 document.addEventListener("DOMContentLoaded", () => {
-  const { pick, quiz } = window.Kurs;
+  const { pick, quiz, kurzCheck } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   /* Erklärfilm: Primärschlüssel und Fremdschlüssel – ohne SQL. Steht oben im Reiter „Faden“, vor dem Faden-Werkzeug. */
@@ -279,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: [null, "Ein Attribut ist eine Spalte.", "Der Datentyp sagt, welche Werte in eine Spalte dürfen."], why: "Eine Zeile ist ein Datensatz." },
     { q: "Welcher Datentyp passt für <code>klasse</code> mit Werten wie <code>8a</code>?", options: ["INTEGER", "TEXT", "REAL"], right: 1,
       miss: ["Da ist ein Buchstabe drin.", null, "Das ist keine Kommazahl."], why: "Mit Buchstaben: TEXT." },
-  ]);
+  ], { einzeln: true });
 
   pick($("pred1"), { right: 3, fb: $("fb1"),
     miss: ["Der Leon aus der 9b hat „Abseits“. Aber vielleicht ist er inzwischen in einer anderen Klasse?",
@@ -350,7 +350,7 @@ document.addEventListener("DOMContentLoaded", () => {
       why: "Ein Fremdschlüssel muss immer auf eine vorhandene ID zeigen. Sonst weiß niemand, wer „Funkstille“ hat. Gute Datenbanken verhindern so etwas (referenzielle Integrität)." },
   ]);
 
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "Welche Aussage über einen Primärschlüssel ist falsch?",
       options: ["Er ist eindeutig", "Er darf leer sein", "Er ändert sich nie", "Meist ist es eine Nummer namens id"], right: 1,
       miss: ["Doch, eindeutig muss er sein.", null, "Doch, er soll sich nie ändern.", "Das stimmt."],
@@ -367,6 +367,27 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["In <code>kunden</code>: <code>bestellung_id</code>", "In <code>bestellungen</code>: <code>kunde_id</code>"], right: 1,
       miss: ["Ein Kunde hat viele Bestellungen – dafür reicht eine Spalte nicht.", null],
       why: "Der Fremdschlüssel steht auf der n-Seite: bei den Bestellungen." },
+    { q: "In der Bücherei heißen zwei Leser beide Max Huber. Wie hält die Datenbank sie auseinander?",
+      options: ["Am Namen", "An der <code>id</code>", "Am Geburtsjahr", "Gar nicht"], right: 1,
+      miss: ["Der Name ist bei beiden gleich. Damit kann man sie nicht unterscheiden.", null,
+        "Zwei Leute können im selben Jahr geboren sein. Das ist nicht sicher eindeutig.",
+        "Doch – jede Zeile hat ein Merkmal, das nur einmal vorkommt."],
+      why: "Die <code>id</code> ist eindeutig. Auch bei gleichen Namen hat jeder Leser seine eigene Nummer." },
+    { q: "Was zeigt eine Linie im ER-Diagramm?",
+      options: ["Eine Tabelle", "Eine Beziehung zwischen zwei Tabellen", "Eine Spalte", "Einen Datensatz"], right: 1,
+      miss: ["Tabellen sind die Kästen.", null, "Spalten stehen in den Kästen.", "Einzelne Datensätze sieht man im ER-Diagramm nicht."],
+      why: "Kästen sind Tabellen, Linien sind Beziehungen." },
+    { q: "An einer Linie im ER-Diagramm steht auf einer Seite 1, auf der anderen n. Was heißt das?",
+      options: ["Eins und viele", "Eins und neun", "Eins und keins", "Die Tabellen haben eine und n Spalten"], right: 0,
+      miss: [null, "<code>n</code> ist hier keine bestimmte Zahl.", "<code>n</code> heißt nicht „keins“.",
+        "Die Zahlen sagen nichts über Spalten. Es geht um die Datensätze."],
+      why: "1 und n heißt: eins und viele – zum Beispiel ein Leser und viele Ausleihen." },
+    { q: "Ein Leser bekommt eine neue Telefonnummer. Sie steht nur in der Tabelle <code>leser</code>. Wie oft musst du sie ändern?",
+      options: ["Einmal", "Einmal je Ausleihe des Lesers", "Gar nicht", "Einmal je Buch in der Bücherei"], right: 0,
+      miss: [null, "In den Ausleihen steht nur die <code>leser_id</code>, keine Telefonnummer.",
+        "Die alte Nummer wäre dann falsch. Ändern musst du sie schon.",
+        "Die Bücher haben mit der Telefonnummer nichts zu tun."],
+      why: "Jede Information steht nur einmal in der Datenbank. Darum änderst du sie nur an einer Stelle." }
   ]);
 
   /* Training */

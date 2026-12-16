@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil3-09-join" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/labor-extra.js?v=e94bd060f6"></script>
@@ -235,7 +235,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { pick, quiz, hints } = window.Kurs;
+  const { pick, quiz, kurzCheck, hints } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   const EXTRA = ["JOIN", "ON", "AND", "ORDER BY", "DESC", "AS"];
@@ -281,7 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: ["Die Nummer des Songs steht in <code>songs.id</code>.", null, "Das ist ein Verweis, keine Anzahl."], why: "<code>kuenstler_id</code> ist ein Fremdschlüssel: Er zeigt auf <code>kuenstler.id</code>." },
     { q: "Wie viele Songs gibt es je Genre? Welche Abfrage?", options: ["<code>SELECT genre, COUNT(*) FROM songs GROUP BY genre</code>", "<code>SELECT COUNT(genre) FROM songs</code>"], right: 0,
       miss: [null, "Das zählt alle Songs mit Genre zusammen – eine Zahl."], why: "Je Gruppe rechnen: <code>GROUP BY</code>." },
-  ]);
+  ], { einzeln: true });
 
   pick($("pred1"), { right: 1, fb: $("fb1"),
     miss: ["Dann steht jeder Name wieder mehrfach da – genau das wollten wir in Lektion 2 vermeiden.", null,
@@ -332,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fallen: IMMER,
     ok: "✔ Richtig – kürzer und genauso eindeutig." });
 
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "Was steht nach <code>ON</code>?", options: ["Welche Spalten man sehen will", "Welche Spalten zusammenpassen: Fremdschlüssel = id", "Eine Bedingung wie <code>jahr = 2025</code>"], right: 1,
       miss: ["Die Spalten stehen nach <code>SELECT</code>.", null, "Filter stehen nach <code>WHERE</code>."], why: "<code>ON</code> sagt, wie die Tabellen verbunden sind." },
     { q: "Was passiert ohne <code>ON</code>?", options: ["Fehler", "Jede Zeile wird mit jeder verbunden", "Nur die erste Zeile kommt"], right: 1,
@@ -341,6 +341,27 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: [null, "Doch – sogar zweimal.", "Erlaubt ist es – nur nicht eindeutig."], why: "Mehrdeutig: Schreib <code>kuenstler.name</code> oder <code>labels.name</code>." },
     { q: "Welche ON-Bedingung ist richtig für Ausleihen und Leser?", options: ["<code>ON ausleihen.id = leser.id</code>", "<code>ON ausleihen.leser_id = leser.id</code>", "<code>ON ausleihen.leser_id = leser.nachname</code>"], right: 1,
       miss: ["Ausleihe 5 hätte dann zufällig Leser 5. Verbunden wird über den Fremdschlüssel.", null, "Eine Nummer passt nicht zu einem Namen."], why: "Fremdschlüssel <code>leser_id</code> = <code>leser.id</code>." },
+    { q: "Wozu braucht man <code>JOIN</code>?",
+      options: ["Um Daten aus zwei Tabellen in einem Ergebnis zu zeigen", "Um zwei Tabellen für immer zusammenzukleben", "Um Zeilen zu sortieren", "Um Zeilen zu zählen"], right: 0,
+      miss: [null, "Die Tabellen bleiben getrennt gespeichert. <code>JOIN</code> verbindet sie nur für diese Abfrage.",
+        "Sortieren macht <code>ORDER BY</code>.", "Zählen macht <code>COUNT</code>."],
+      why: "<code>JOIN</code> legt zu jeder Zeile den passenden Partner aus der anderen Tabelle – nur im Ergebnis." },
+    { q: "<code>songs</code> hat die Spalte <code>kuenstler_id</code>. Welche ON-Bedingung verbindet Songs und Künstler?",
+      options: ["<code>ON songs.kuenstler_id = kuenstler.id</code>", "<code>ON songs.id = kuenstler.id</code>", "<code>ON songs.kuenstler_id = kuenstler.name</code>", "<code>ON songs.titel = kuenstler.name</code>"], right: 0,
+      miss: [null, "Die beiden <code>id</code> gehören zu verschiedenen Dingen: Song Nr. 3 ist nicht Künstler Nr. 3.",
+        "Eine Nummer passt nie zu einem Namen.", "Ein Titel ist kein Künstlername."],
+      why: "Nach <code>ON</code> steht immer: Fremdschlüssel = <code>id</code> der anderen Tabelle." },
+    { q: "Beide Tabellen haben eine Spalte <code>name</code>. Wie zeigst du den Namen des Künstlers?",
+      options: ["<code>kuenstler.name</code>", "<code>name</code>", "<code>'kuenstler name'</code>", "<code>name.kuenstler</code>"], right: 0,
+      miss: [null, "Dann weiß SQL nicht, welche der beiden Spalten gemeint ist, und meldet einen Fehler.",
+        "In Anführungszeichen ist es ein Text, keine Spalte.", "Andersherum: zuerst die Tabelle, dann die Spalte."],
+      why: "Gibt es eine Spalte in beiden Tabellen, schreib den Tabellennamen mit Punkt davor." },
+    { q: "Ein <code>JOIN</code> ohne <code>ON</code> liefert bei 10 Songs und 5 Künstlern wie viele Zeilen?",
+      options: ["50", "10", "15", "5"], right: 0,
+      miss: [null, "Ohne <code>ON</code> weiß SQL nicht, welche Zeilen zusammenpassen.",
+        "Die Tabellen werden nicht untereinander gehängt, sondern verbunden.",
+        "Ohne <code>ON</code> bekommt nicht nur jeder Künstler einen Partner."],
+      why: "Ohne <code>ON</code> wird jede Zeile mit jeder verbunden: 10 × 5 = 50 Zeilen." }
   ]);
 
   const mit = (arr) => arr.map((a) => Object.assign({ extra: EXTRA }, a, { fallen: [...(a.fallen || []), ...IMMER] }));

@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil2-05-and-or-not" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
@@ -298,7 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { text: "Jetzt du! Probier es selbst – zum Beispiel: Hip-Hop aus dem Jahr 2022.", leeren: true },
     ],
   });
-  const { pick, quiz, hints } = window.Kurs;
+  const { pick, quiz, kurzCheck, hints } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   const EXTRA = ["AND", "OR", "NOT", "(", ")"];
@@ -320,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["Alle Künstler, jeden genau einmal", "Nur den Künstler mit den meisten Songs", "Alle 36 Zeilen mit Künstler", "Die Anzahl der Künstler"], right: 0,
       miss: [null, "<code>DISTINCT</code> sucht nichts aus – es streicht nur doppelte Werte.", "Ohne <code>DISTINCT</code> wären es 36 Zeilen.", "Zählen kommt später mit <code>COUNT</code>."],
       why: "<code>DISTINCT</code> streicht doppelte Werte." },
-  ]);
+  ], { einzeln: true });
 
   /* 1 · Überleg */
   pick($("pred1"), { right: 2, fb: $("fb1"),
@@ -409,7 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   /* Kurz-Check */
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "<code>WHERE genre = 'Rock' AND jahr = 2024</code> findet …",
       options: ["alle Rock-Songs und alle Songs aus 2024", "nur Rock-Songs aus 2024", "Rock-Songs oder Songs aus 2024", "nichts – ein Song kann nicht beides sein"], right: 1,
       miss: ["Das wäre <code>OR</code>. <code>AND</code> verlangt, dass beides für denselben Song stimmt.", null,
@@ -429,6 +429,28 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: ["Das wäre richtig mit <code>OR genre = 'Rock'</code>. So fehlt der Vergleich.", null,
         "Leider nicht – SQL meldet hier keinen Fehler. Das macht den Fehler so gemein.", "Die Pop-Songs kommen schon – nur die Rock-Songs fehlen."],
       why: "<code>'Rock'</code> allein ist keine Bedingung. SQL liest es als „falsch“ – übrig bleiben nur die Pop-Songs." },
+    { q: "Was passiert mit dem Ergebnis, wenn du eine zweite Bedingung mit <code>AND</code> anhängst?",
+      options: ["Es wird kleiner oder bleibt gleich", "Es wird größer oder bleibt gleich", "Es ist immer leer", "Es ändert sich nie"], right: 0,
+      miss: [null, "Mehr Zeilen bringt <code>OR</code>. Bei <code>AND</code> muss eine Zeile mehr erfüllen.",
+        "Leer wird es nur, wenn keine Zeile beide Bedingungen erfüllt.", "Doch – es fallen alle Zeilen weg, die die zweite Bedingung nicht erfüllen."],
+      why: "Mit <code>AND</code> müssen beide Bedingungen stimmen. Darum bleiben eher weniger Zeilen übrig." },
+    { q: "„Alle Pop-Songs, aber nicht aus 2025.“ Welche Bedingung passt?",
+      options: ["<code>genre = 'Pop' AND NOT jahr = 2025</code>", "<code>genre = 'Pop' OR NOT jahr = 2025</code>", "<code>NOT genre = 'Pop' AND jahr = 2025</code>", "<code>genre = 'Pop' AND jahr = 2025</code>"], right: 0,
+      miss: [null, "Mit <code>OR</code> kämen auch alle Songs dazu, die nicht aus 2025 sind – egal welches Genre.",
+        "Hier steht das <code>NOT</code> an der falschen Bedingung: Das sind Songs aus 2025, die kein Pop sind.",
+        "Das sind genau die Pop-Songs aus 2025 – das Gegenteil."],
+      why: "Beide Bedingungen müssen stimmen (<code>AND</code>). <code>NOT</code> dreht nur die zweite um." },
+    { q: "„Hip-Hop oder Pop, aber nur aus 2025.“ Welche Bedingung passt?",
+      options: ["<code>(genre = 'Hip-Hop' OR genre = 'Pop') AND jahr = 2025</code>", "<code>genre = 'Hip-Hop' OR genre = 'Pop' AND jahr = 2025</code>", "<code>genre = 'Hip-Hop' AND genre = 'Pop' AND jahr = 2025</code>", "<code>genre = 'Hip-Hop' OR 'Pop' AND jahr = 2025</code>"], right: 0,
+      miss: [null, "Ohne Klammern prüft SQL <code>AND</code> zuerst. Dann kämen alle Hip-Hop-Songs, auch alte.",
+        "Ein Song hat nur ein Genre. Er kann nicht Hip-Hop und Pop gleichzeitig sein.",
+        "Nach <code>OR</code> fehlt eine vollständige Bedingung. <code>'Pop'</code> allein prüft nichts."],
+      why: "Mischst du <code>AND</code> und <code>OR</code>, setz Klammern um das <code>OR</code>." },
+    { q: "Was findet <code>WHERE NOT ort = 'Augsburg'</code>?",
+      options: ["Alle Zeilen, deren Ort nicht Augsburg ist", "Nur die Zeilen aus Augsburg", "Gar nichts", "Einen Fehler"], right: 0,
+      miss: [null, "Ohne <code>NOT</code> wäre das so. <code>NOT</code> dreht die Bedingung um.",
+        "Es gibt viele andere Orte. Die kommen alle.", "<code>NOT</code> vor einer Bedingung ist erlaubt."],
+      why: "<code>NOT</code> dreht eine Bedingung um: alle außer Augsburg." }
   ]);
 
   /* ---------- Training ---------- */

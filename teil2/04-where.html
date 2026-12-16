@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil2-04-where" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
@@ -286,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { text: "Jetzt du! Probier es hier selbst – zum Beispiel mit <code>'Elektro'</code>.", leeren: true },
     ],
   });
-  const { pick, quiz, hints } = window.Kurs;
+  const { pick, quiz, kurzCheck, hints } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   const ROH = (sql) => sql.replace(/'[^']*'/g, "''");   // Abfrage ohne Texte in Anführungszeichen
@@ -308,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Beim Rechnen ja – direkt nach <code>SELECT</code> heißt <code>*</code> aber: alle Spalten.",
         "Eine „wichtigste Spalte“ kennt SQL nicht."],
       why: "<code>*</code> ist die Abkürzung für „alle Spalten“." },
-  ], { onDone: () => fertig("wdh-s") });
+  ], { einzeln: true, onDone: () => fertig("wdh-s") });
 
   /* 1 · Überleg */
   pick($("pred1"), { right: 2, fb: $("fb1"),
@@ -399,7 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   /* Kurz-Check */
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "Welche Abfrage findet alle Songs von Frida Falk?",
       options: ["<code>… WHERE kuenstler = Frida Falk</code>", "<code>… WHERE kuenstler = 'Frida Falk'</code>", "<code>… WHERE 'kuenstler' = Frida Falk</code>", "<code>SELECT 'Frida Falk' FROM songs</code>"], right: 1,
       miss: ["Ohne Anführungszeichen hält SQL <code>Frida</code> und <code>Falk</code> für Namen von Spalten.", null,
@@ -422,6 +422,26 @@ document.addEventListener("DOMContentLoaded", () => {
         "<code>WHERE</code> funktioniert mit Text genauso – Text muss nur genau stimmen.",
         "Der Strichpunkt am Ende darf fehlen. Daran liegt es nicht."],
       why: "Bei Text zählt jeder Buchstabe: <code>'pop'</code> ist nicht <code>'Pop'</code>." },
+    { q: "Was macht <code>WHERE</code>?",
+      options: ["Es wählt die Spalten aus", "Es prüft jede Zeile und behält nur die passenden", "Es sortiert die Zeilen", "Es sagt, aus welcher Tabelle die Daten kommen"], right: 1,
+      miss: ["Die Spalten wählt <code>SELECT</code>.", null, "Sortieren kommt erst in Lektion 7.",
+        "Die Tabelle steht nach <code>FROM</code>."],
+      why: "<code>WHERE</code> prüft jede Zeile. Nur Zeilen, bei denen die Bedingung stimmt, kommen ins Ergebnis." },
+    { q: "Gesucht: alle Songs, die <strong>nicht</strong> Rock sind. Welche Bedingung passt?",
+      options: ["<code>genre = 'Rock'</code>", "<code>genre &lt;&gt; 'Rock'</code>", "<code>genre &gt; 'Rock'</code>", "<code>genre &lt;= 'Rock'</code>"], right: 1,
+      miss: ["Das findet genau die Rock-Songs.", null, "<code>&gt;</code> heißt „größer als“. Das passt bei Text nicht zur Frage.",
+        "<code>&lt;=</code> heißt „kleiner oder gleich“. Das passt nicht zur Frage."],
+      why: "<code>&lt;&gt;</code> heißt „ungleich“." },
+    { q: "Gesucht: Songs mit mehr als 50 000 Likes. Welche Bedingung passt?",
+      options: ["<code>likes &gt; 50000</code>", "<code>likes &gt; 50.000</code>", "<code>likes &gt; '50000'</code>", "<code>likes = 50000</code>"], right: 0,
+      miss: [null, "Ein Tausenderpunkt ist in SQL falsch. Für SQL wäre das die Zahl 50.",
+        "Zahlen stehen ohne Anführungszeichen.", "<code>=</code> findet nur Songs mit genau 50 000 Likes."],
+      why: "Zahlen ohne Anführungszeichen und ohne Tausenderpunkt: <code>50000</code>." },
+    { q: "<code>SELECT titel FROM songs WHERE genre = Indie</code> meldet „no such column: Indie“. Was fehlt?",
+      options: ["Ein Komma", "Die Anführungszeichen um <code>Indie</code>", "Ein <code>*</code>", "Ein zweites <code>WHERE</code>"], right: 1,
+      miss: ["Ein Komma brauchst du nur zwischen Spalten.", null, "<code>*</code> hat mit der Bedingung nichts zu tun.",
+        "Ein <code>WHERE</code> reicht."],
+      why: "Ohne Anführungszeichen hält SQL <code>Indie</code> für eine Spalte. Text steht in Anführungszeichen: <code>'Indie'</code>." }
   ], { onDone: () => fertig("check") });
 
 

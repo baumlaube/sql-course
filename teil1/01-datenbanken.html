@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil1-01-datenbanken" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
@@ -260,7 +260,7 @@ CREATE TABLE zahlen (als_text TEXT, als_zahl INTEGER);
 INSERT INTO zahlen VALUES ('9', 9), ('100', 100), ('25', 25), ('3', 3), ('1000', 1000);` });
 
 document.addEventListener("DOMContentLoaded", () => {
-  const { pick, quiz, feedback } = window.Kurs;
+  const { pick, quiz, kurzCheck, feedback } = window.Kurs;
   const T = (x) => (window.T ? window.T(x) : x);
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["Nur in Mathe", "In der Tabellenkalkulation, z. B. LibreOffice Calc", "Noch nie"], right: 1,
       miss: ["Auch in Calc – das ist eine Tabellenkalkulation.", null, "Fast sicher schon: Stundenplan, Notenliste, Calc …"],
       why: "In Calc stehen Daten auch in Zeilen und Spalten. Eine Datenbank geht noch weiter." },
-  ]);
+  ], { einzeln: true });
 
   pick($("pred1"), { right: 1, fb: $("fb1"),
     miss: ["Auf deinem Handy liegen die Millionen Songs nicht. Die liegen auf den Servern von Tonspur.", null,
@@ -344,7 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
   L.create($("l5"), { db: "streaming", modus: "frei", tabellen: false, zeit: true, zeilen: 2, leiste: false,
     sql: "SELECT COUNT(*) FROM abrufe WHERE stadt = 'Augsburg'" });
 
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "Was ist ein Datensatz?",
       options: ["Eine Spalte der Tabelle", "Eine Zeile der Tabelle", "Die ganze Datenbank", "Ein einzelner Wert"], right: 1,
       miss: ["Eine Spalte ist ein Attribut.", null, "Die Datenbank enthält viele Tabellen mit vielen Datensätzen.", "Ein einzelnes Feld ist ein Wert."],
@@ -361,6 +361,29 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["Wenn man schnell ein Diagramm braucht", "Bei vielen Daten und vielen gleichzeitigen Nutzern", "Bei einer Einkaufsliste", "Nie"], right: 1,
       miss: ["Diagramme sind die Stärke der Tabellenkalkulation.", null, "Für eine Einkaufsliste reicht ein Zettel.", "Jede größere App benutzt eine Datenbank."],
       why: "Große Datenmengen, viele Nutzer, verknüpfte Tabellen: Datenbank." },
+    { q: "Welcher Datentyp passt für einen Preis wie 4,99 €?",
+      options: ["TEXT", "INTEGER", "REAL"], right: 2,
+      miss: ["Mit Text kann die Datenbank nicht rechnen – zum Beispiel keine Summe aller Preise.",
+        "<code>INTEGER</code> speichert nur ganze Zahlen. Die Cent gingen verloren.", null],
+      why: "<code>REAL</code> speichert Kommazahlen. Damit kann die Datenbank rechnen." },
+    { q: "Wie steht das Datum 3. Mai 2025 in der Datenbank?",
+      options: ["<code>'03.05.2025'</code>", "<code>'2025-05-03'</code>", "<code>'3. Mai 2025'</code>", "<code>'2025-03-05'</code>"], right: 1,
+      miss: ["So schreibt man es im Alltag. In der Datenbank steht zuerst das Jahr.", null,
+        "Mit dem Wort „Mai“ kann die Datenbank nicht richtig sortieren.",
+        "Hier stehen Tag und Monat vertauscht. Das wäre der 5. März."],
+      why: "Ein Datum steht als Text in der Form <code>'JJJJ-MM-TT'</code>: Jahr, Monat, Tag." },
+    { q: "Eine Tabelle <code>schueler</code> hat die Spalten <code>vorname</code> und <code>klasse</code>. Was ist <code>vorname</code>?",
+      options: ["Ein Datensatz", "Ein Attribut", "Ein Wert", "Ein DBMS"], right: 1,
+      miss: ["Ein Datensatz ist eine ganze Zeile – ein Schüler mit allen Angaben.", null,
+        "Ein Wert ist ein einzelnes Feld, zum Beispiel <code>Lena</code>. <code>vorname</code> ist die ganze Spalte.",
+        "Das DBMS ist das Programm, das die Datenbank verwaltet."],
+      why: "Eine Spalte heißt Attribut. Sie beschreibt eine Eigenschaft, hier den Vornamen." },
+    { q: "In der Tabelle <code>schueler</code> steht in einem Feld <code>Lena</code>. Was ist <code>Lena</code>?",
+      options: ["Ein Wert", "Ein Datensatz", "Ein Attribut", "Eine Tabelle"], right: 0,
+      miss: [null, "Ein Datensatz ist die ganze Zeile, nicht nur ein Feld.",
+        "Ein Attribut ist die ganze Spalte, zum Beispiel <code>vorname</code>.",
+        "Eine Tabelle hat viele Zeilen und Spalten."],
+      why: "Ein einzelnes Feld heißt Wert. Es steht dort, wo eine Zeile und eine Spalte sich kreuzen." }
   ]);
 
   quiz($("tr1"), [

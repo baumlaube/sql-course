@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil2-07-sortieren-rechnen" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
@@ -250,7 +250,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { pick, quiz, hints } = window.Kurs;
+  const { pick, quiz, kurzCheck, hints } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   const EXTRA = ["AND", "OR", "ORDER BY", "ASC", "DESC", "LIMIT", "COUNT(*)", "SUM(", "AVG(", "MIN(", "MAX(", "ROUND(", "(", ")"];
@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["Ja, beide", "Nein, nur 2021", "Nur 2020"], right: 0,
       miss: [null, "Bei <code>BETWEEN</code> gehören die Grenzen dazu.", "Beide Grenzen werden gleich behandelt."],
       why: "<code>BETWEEN a AND b</code> ist dasselbe wie <code>&gt;= a AND &lt;= b</code>." },
-  ]);
+  ], { einzeln: true });
 
   /* 1 · Überleg */
   pick($("pred1"), { right: 2, fb: $("fb1"),
@@ -398,7 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
   hints($("hintsplus"), ["Lösung: <code>SELECT COUNT(DISTINCT kuenstler) FROM songs</code>"]);
 
   /* Kurz-Check */
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "Welche Abfrage zeigt die 3 neuesten Songs?",
       options: ["<code>… ORDER BY jahr LIMIT 3</code>", "<code>… ORDER BY jahr DESC LIMIT 3</code>", "<code>… LIMIT 3 ORDER BY jahr DESC</code>", "<code>… WHERE jahr = MAX LIMIT 3</code>"], right: 1,
       miss: ["Ohne <code>DESC</code> stehen die ältesten oben.", null, "<code>LIMIT</code> steht immer ganz am Ende.", "So funktioniert <code>MAX</code> nicht."],
@@ -416,6 +416,27 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["SELECT · FROM · ORDER BY · WHERE · LIMIT", "SELECT · FROM · WHERE · ORDER BY · LIMIT", "SELECT · FROM · WHERE · LIMIT · ORDER BY"], right: 1,
       miss: ["Erst filtern (<code>WHERE</code>), dann sortieren.", null, "Erst sortieren, dann abschneiden – <code>LIMIT</code> ganz am Ende."],
       why: "Filtern, sortieren, abschneiden: <code>WHERE</code> · <code>ORDER BY</code> · <code>LIMIT</code>." },
+    { q: "Was macht <code>ORDER BY likes</code> ohne <code>DESC</code>?",
+      options: ["Sortiert aufsteigend: wenig Likes zuerst", "Sortiert absteigend: viele Likes zuerst", "Zeigt nur den Song mit den meisten Likes", "Zählt die Likes zusammen"], right: 0,
+      miss: [null, "Absteigend wird es erst mit <code>DESC</code>.", "Nur einen Song zeigt erst <code>LIMIT 1</code>.",
+        "Zusammenzählen macht <code>SUM</code>."],
+      why: "Ohne Angabe sortiert <code>ORDER BY</code> aufsteigend. <code>DESC</code> dreht die Reihenfolge um." },
+    { q: "Was liefert <code>SELECT MAX(likes) FROM songs</code>?",
+      options: ["Eine einzige Zahl: die meisten Likes", "Alle Songs, sortiert nach Likes", "Den ganzen Song mit den meisten Likes", "Die Summe aller Likes"], right: 0,
+      miss: [null, "Sortieren macht <code>ORDER BY</code>. <code>MAX</code> rechnet nur einen Wert aus.",
+        "<code>MAX</code> liefert nur die Zahl, nicht Titel und Künstler dazu.", "Die Summe rechnet <code>SUM</code>."],
+      why: "<code>MAX</code> rechnet über alle Zeilen. Heraus kommt ein Wert." },
+    { q: "Du willst den Titel des Songs mit den meisten Likes. Welche Abfrage passt?",
+      options: ["<code>SELECT titel FROM songs ORDER BY likes DESC LIMIT 1</code>", "<code>SELECT titel FROM songs ORDER BY likes LIMIT 1</code>", "<code>SELECT titel FROM songs WHERE likes = MAX</code>", "<code>SELECT titel FROM songs LIMIT 1</code>"], right: 0,
+      miss: [null, "Ohne <code>DESC</code> steht der Song mit den wenigsten Likes oben.",
+        "<code>MAX</code> allein ist keine Bedingung, das meldet einen Fehler.",
+        "Ohne Sortieren ist der erste Song einfach der erste in der Tabelle."],
+      why: "Wer den ganzen Datensatz zum Größten will: <code>ORDER BY … DESC LIMIT 1</code>." },
+    { q: "Was macht <code>LIMIT 5</code> am Ende einer Abfrage?",
+      options: ["Es zeigt nur die ersten 5 Zeilen", "Es zeigt nur Songs mit weniger als 5 Likes", "Es zeigt nur 5 Spalten", "Es rundet auf 5 Stellen"], right: 0,
+      miss: [null, "<code>LIMIT</code> prüft keine Werte – das macht <code>WHERE</code>.",
+        "Die Spalten stehen nach <code>SELECT</code>.", "Runden macht <code>ROUND</code>."],
+      why: "<code>LIMIT</code> schneidet das Ergebnis nach der angegebenen Zahl von Zeilen ab." }
   ]);
 
   /* ---------- Training ---------- */

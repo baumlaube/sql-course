@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil3-10-join-mehr" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/labor-extra.js?v=e94bd060f6"></script>
@@ -228,7 +228,7 @@ JOIN labels ON kuenstler.label_id = labels.id</pre>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { pick, quiz, hints } = window.Kurs;
+  const { pick, quiz, kurzCheck, hints } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   const EXTRA = ["JOIN", "ON", "AND", "OR", "GROUP BY", "ORDER BY", "DESC", "LIMIT", "AS", "COUNT(*)", "SUM(", "IS NULL", "(", ")"];
@@ -278,7 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: [null, "Die stehen nach <code>SELECT</code>.", "Filter kommen nach <code>WHERE</code>."], why: "<code>ON</code> sagt, welche Zeilen zusammengehören." },
     { q: "Wo steht <code>WHERE</code>, wenn auch <code>GROUP BY</code> dabei ist?", options: ["davor", "danach"], right: 0,
       miss: [null, "Erst filtern, dann gruppieren."], why: "<code>WHERE</code> vor <code>GROUP BY</code>." },
-  ]);
+  ], { einzeln: true });
 
   pick($("pred1"), { right: 1, fb: $("fb1"),
     miss: ["Nach dem <code>JOIN</code> gehören die Spalten beider Tabellen zum Ergebnis – auch <code>kuenstler.herkunft</code>.", null,
@@ -346,7 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "Lösung: <code>SELECT leser.vorname, leser.nachname, buecher.titel FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id JOIN buecher ON ausleihen.buch_id = buecher.id WHERE ausleihen.zurueck IS NULL</code>",
   ]);
 
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "In welcher Reihenfolge stehen die Teile?", options: ["SELECT · FROM · WHERE · JOIN · ON", "SELECT · FROM · JOIN · ON · WHERE · GROUP BY", "SELECT · JOIN · FROM · WHERE"], right: 1,
       miss: ["Erst verbinden, dann filtern: <code>JOIN … ON</code> vor <code>WHERE</code>.", null, "Nach <code>SELECT</code> kommt immer <code>FROM</code>."], why: "Verbinden, filtern, gruppieren, sortieren." },
     { q: "Songs mit Labelnamen: Wie viele <code>JOIN</code> brauchst du?", options: ["einen", "zwei", "drei"], right: 1,
@@ -355,6 +355,26 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: [null, "SQL merkt das nicht – für die Datenbank sind das gleiche Werte.", "Leider nicht: Die beiden Leons werden zusammengezählt."], why: "Gruppiere nach <code>leser.id</code> – die ist eindeutig." },
     { q: "Welche Bedingung findet Ausleihen ohne Rückgabedatum?", options: ["<code>zurueck = NULL</code>", "<code>zurueck IS NULL</code>", "<code>zurueck = ''</code>"], right: 1,
       miss: ["Mit <code>=</code> kann man nicht mit „leer“ vergleichen – es kommt nie etwas heraus.", null, "<code>''</code> ist ein leerer Text, nicht NULL."], why: "Leere Werte prüft man mit <code>IS NULL</code>." },
+    { q: "Nach dem <code>JOIN</code> willst du nur Songs eines Labels. Wo steht die Bedingung?",
+      options: ["Nach <code>ON …</code> mit <code>WHERE</code>", "Vor <code>FROM</code>", "Zwischen <code>JOIN</code> und dem Tabellennamen", "Gar nicht – nach einem JOIN geht kein WHERE"], right: 0,
+      miss: [null, "Vor <code>FROM</code> stehen nur die Spalten.", "Dort steht nur der Name der Tabelle.",
+        "Doch: Nach dem <code>JOIN</code> funktioniert <code>WHERE</code> wie gewohnt."],
+      why: "Erst verbinden (<code>JOIN … ON …</code>), dann filtern (<code>WHERE</code>)." },
+    { q: "Was findet <code>WHERE zurueck IS NOT NULL</code>?",
+      options: ["Ausleihen, die schon zurückgegeben sind", "Ausleihen, die noch fehlen", "Gar nichts", "Alle Ausleihen"], right: 0,
+      miss: [null, "Die noch fehlenden haben kein Datum – dafür ist <code>IS NULL</code>.",
+        "Es gibt viele Ausleihen mit Rückgabedatum.", "<code>IS NOT NULL</code> sortiert alle ohne Datum aus."],
+      why: "<code>IS NOT NULL</code> heißt: In der Spalte steht ein Wert." },
+    { q: "Zwei Leser haben denselben Namen. Wonach gruppierst du, damit sie getrennt gezählt werden?",
+      options: ["Nach <code>leser.id</code>", "Nach <code>leser.nachname</code>", "Nach <code>leser.vorname</code>", "Nach <code>ausleihen.zurueck</code>"], right: 0,
+      miss: [null, "Gleiche Namen ergeben eine gemeinsame Gruppe.", "Gleiche Namen ergeben eine gemeinsame Gruppe.",
+        "Das Rückgabedatum sagt nichts darüber, wer ausgeliehen hat."],
+      why: "Die <code>id</code> ist eindeutig. Gleiche Namen sind nicht dieselbe Person." },
+    { q: "Du verbindest drei Tabellen. Wie viele <code>ON</code> brauchst du?",
+      options: ["Zwei", "Einen", "Drei", "Keinen"], right: 0,
+      miss: [null, "Ein <code>ON</code> verbindet nur zwei Tabellen.", "Für jede Verbindung reicht ein <code>ON</code>. Drei Tabellen haben zwei Verbindungen.",
+        "Ohne <code>ON</code> würde jede Zeile mit jeder verbunden."],
+      why: "Zwei <code>JOIN … ON …</code> hintereinander. Jeder <code>ON</code> verbindet einen Fremdschlüssel mit seiner <code>id</code>." }
   ]);
 
   const mit = (arr) => arr.map((a) => Object.assign({ extra: EXTRA }, a, { fallen: [...(a.fallen || []), ...IMMER] }));

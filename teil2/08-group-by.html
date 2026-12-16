@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil2-08-group-by" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
@@ -244,7 +244,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { pick, quiz, hints } = window.Kurs;
+  const { pick, quiz, kurzCheck, hints } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   const EXTRA = ["AND", "OR", "GROUP BY", "ORDER BY", "DESC", "LIMIT", "AS", "HAVING", "COUNT(*)", "SUM(", "AVG(", "MIN(", "MAX(", "ROUND(", "(", ")"];
@@ -293,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["<code>SELECT MAX(likes) FROM songs</code>", "<code>SELECT titel, likes FROM songs ORDER BY likes DESC LIMIT 1</code>", "<code>SELECT titel FROM songs LIMIT 1</code>"], right: 1,
       miss: ["Das liefert nur die Zahl, nicht den Song.", null, "Ohne Sortierung ist das einfach die erste Zeile."],
       why: "Den ganzen Datensatz zum Größten: sortieren und die erste Zeile nehmen." },
-  ]);
+  ], { einzeln: true });
 
   /* 1 · Überleg */
   pick($("pred1"), { right: 2, fb: $("fb1"),
@@ -386,7 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   /* Kurz-Check */
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "<code>SELECT jahr, COUNT(*) FROM songs GROUP BY jahr</code> – was kommt heraus?",
       options: ["Die Gesamtzahl aller Songs", "Für jedes Jahr die Anzahl der Songs", "Alle Songs, sortiert nach Jahr", "Das Jahr mit den meisten Songs"], right: 1,
       miss: ["Das wäre ohne <code>GROUP BY</code>.", null, "Sortieren macht <code>ORDER BY</code>. <code>GROUP BY</code> fasst zusammen.", "Dafür bräuchte man noch <code>ORDER BY … DESC LIMIT 1</code>."],
@@ -403,6 +403,29 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["Es zählt nur bestimmte Zeilen", "Die Spalte im Ergebnis heißt dann „anzahl“", "Es sortiert nach der Anzahl", "Es ist Pflicht bei COUNT"], right: 1,
       miss: ["Zählen macht <code>COUNT</code>, filtern <code>WHERE</code>.", null, "Sortieren macht <code>ORDER BY</code> – aber mit dem Namen geht das leichter.", "Es geht auch ohne – dann heißt die Spalte „COUNT(*)“."],
       why: "<code>AS</code> gibt einer Spalte im Ergebnis einen Namen." },
+    { q: "Was zeigt <code>SELECT genre, COUNT(*) FROM songs GROUP BY genre</code>?",
+      options: ["Für jedes Genre die Anzahl der Songs", "Alle Songs mit ihrem Genre", "Nur das häufigste Genre", "Die Anzahl aller Songs"], right: 0,
+      miss: [null, "Durch <code>GROUP BY</code> wird jedes Genre zu einer Zeile zusammengefasst.",
+        "Es kommen alle Genres. Das häufigste fände man erst mit Sortieren und <code>LIMIT 1</code>.",
+        "Ohne <code>GROUP BY</code> wäre das so. Mit <code>GROUP BY</code> zählt SQL je Gruppe."],
+      why: "<code>GROUP BY</code> bildet Gruppen. <code>COUNT(*)</code> zählt dann je Gruppe." },
+    { q: "Was zeigt <code>SELECT kuenstler, SUM(likes) FROM songs GROUP BY kuenstler</code>?",
+      options: ["Für jeden Künstler die Summe seiner Likes", "Die Likes jedes einzelnen Songs", "Nur den Künstler mit den meisten Likes", "Die Anzahl der Songs je Künstler"], right: 0,
+      miss: [null, "Durch <code>GROUP BY</code> werden die Songs eines Künstlers zusammengefasst.",
+        "Es kommen alle Künstler. Den besten fände man erst mit Sortieren und <code>LIMIT 1</code>.",
+        "Zählen macht <code>COUNT</code>. <code>SUM</code> zählt die Likes zusammen."],
+      why: "<code>SUM</code> rechnet je Gruppe – hier je Künstler." },
+    { q: "Die Genres sollen nach der Anzahl sortiert werden, die meisten zuerst. Was passt?",
+      options: ["<code>… GROUP BY genre ORDER BY anzahl DESC</code>", "<code>… ORDER BY anzahl DESC GROUP BY genre</code>", "<code>… GROUP BY anzahl DESC</code>", "<code>… GROUP BY genre ORDER BY anzahl</code>"], right: 0,
+      miss: [null, "Die Reihenfolge stimmt nicht: <code>ORDER BY</code> kommt nach <code>GROUP BY</code>.",
+        "Gruppiert wird nach dem Genre. Sortiert wird mit <code>ORDER BY</code>.",
+        "Ohne <code>DESC</code> stehen die kleinsten Gruppen zuerst."],
+      why: "Erst gruppieren, dann sortieren: <code>GROUP BY genre ORDER BY anzahl DESC</code>. Vorne steht <code>COUNT(*) AS anzahl</code>." },
+    { q: "Gezählt werden sollen nur Songs ab 2020, je Genre. Wo steht die Bedingung?",
+      options: ["<code>WHERE jahr &gt;= 2020</code> vor <code>GROUP BY</code>", "<code>WHERE jahr &gt;= 2020</code> nach <code>GROUP BY</code>", "In <code>COUNT(jahr &gt;= 2020)</code>", "<code>GROUP BY jahr &gt;= 2020</code>"], right: 0,
+      miss: [null, "Nach <code>GROUP BY</code> darf kein <code>WHERE</code> mehr stehen.",
+        "In <code>COUNT(…)</code> gehört keine Bedingung.", "Gruppiert wird nach dem Genre, nicht nach einer Bedingung."],
+      why: "Erst filtert <code>WHERE</code> die Zeilen, dann bildet <code>GROUP BY</code> die Gruppen." }
   ]);
 
   /* ---------- Training ---------- */

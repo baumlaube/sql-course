@@ -22,11 +22,11 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=816a1e20aa">
+<link rel="stylesheet" href="../assets/kurs.css?v=90120cfbc1">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
 <script src="../assets/i18n.js?v=418d1ff9a6" data-page="teil2-06-like-in-between" data-langs="de en"></script>
-<script src="../assets/kurs.js?v=7507fa7b3e"></script>
-<script src="../assets/register.js?v=cf332a7afd"></script>
+<script src="../assets/kurs.js?v=5d38853de5"></script>
+<script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
@@ -259,7 +259,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { pick, quiz, hints } = window.Kurs;
+  const { pick, quiz, kurzCheck, hints } = window.Kurs;
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
   const EXTRA = ["AND", "OR", "NOT", "LIKE", "%", "_", "IN", "BETWEEN", "(", ")"];
@@ -312,7 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["<code>genre = 'Pop' OR genre = 'Rock' AND jahr = 2025</code>", "<code>(genre = 'Pop' OR genre = 'Rock') AND jahr = 2025</code>"], right: 1,
       miss: ["Ohne Klammern wird <code>AND</code> zuerst geprüft – dann kommen alle Pop-Songs aus jedem Jahr dazu.", null],
       why: "<code>AND</code> vor <code>OR</code> – darum Klammern um das <code>OR</code>." },
-  ]);
+  ], { einzeln: true });
 
   /* 1 · Überleg */
   pick($("pred1"), { right: 1, fb: $("fb1"),
@@ -403,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   /* Kurz-Check */
-  quiz($("quiz"), [
+  kurzCheck($("quiz"), [
     { q: "Welches Muster findet alle Titel, in denen „licht“ vorkommt?",
       options: ["<code>LIKE 'licht%'</code>", "<code>LIKE '%licht'</code>", "<code>LIKE '%licht%'</code>", "<code>= '%licht%'</code>"], right: 2,
       miss: ["Das findet nur Titel, die mit „licht“ beginnen.", "Das findet nur Titel, die auf „licht“ enden.", null, "Mit <code>=</code> sind <code>%</code> echte Zeichen, keine Platzhalter."],
@@ -420,6 +420,28 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["Texte mit genau 4 Zeichen", "Texte mit mindestens 4 Zeichen", "Texte, die vier Unterstriche enthalten", "Leere Texte"], right: 0,
       miss: [null, "Für „mindestens“ bräuchte man noch ein <code>%</code>: <code>'____%'</code>.", "Mit <code>LIKE</code> ist <code>_</code> ein Platzhalter.", "Jedes <code>_</code> steht für genau ein Zeichen."],
       why: "<code>_</code> steht für genau ein Zeichen – vier davon für genau vier Zeichen, z. B. „Juna“." },
+    { q: "Welches Muster findet alle Titel, die mit S beginnen?",
+      options: ["<code>LIKE 'S%'</code>", "<code>LIKE '%S'</code>", "<code>LIKE 'S_'</code>", "<code>= 'S%'</code>"], right: 0,
+      miss: [null, "Hier steht <code>%</code> vorne. Das findet Titel, die auf S enden.",
+        "<code>_</code> ist genau ein Zeichen. Das findet nur Titel mit zwei Zeichen.",
+        "Mit <code>=</code> funktionieren Platzhalter nicht. SQL sucht dann wörtlich nach „S%“."],
+      why: "<code>%</code> steht für beliebig viel Text. <code>'S%'</code> heißt: S am Anfang, danach egal." },
+    { q: "Warum findet <code>WHERE titel = '%licht%'</code> nichts?",
+      options: ["Mit <code>=</code> sind <code>%</code> keine Platzhalter", "Es gibt keine Titel mit „licht“", "<code>%</code> muss in doppelte Anführungszeichen", "<code>titel</code> ist die falsche Spalte"], right: 0,
+      miss: [null, "Doch, die gibt es. Das Problem ist das Zeichen vor dem Muster.",
+        "Anführungszeichen sind hier richtig. Das Problem ist das Zeichen davor.", "<code>titel</code> ist die richtige Spalte."],
+      why: "Platzhalter funktionieren nur mit <code>LIKE</code>. Mit <code>=</code> sucht SQL wörtlich nach „%licht%“." },
+    { q: "Welche Bedingung findet Songs aus 2020, 2021 und 2022?",
+      options: ["<code>jahr BETWEEN 2020 AND 2022</code>", "<code>jahr BETWEEN 2020 OR 2022</code>", "<code>jahr IN (2020, 2022)</code>", "<code>jahr &gt; 2020 AND jahr &lt; 2022</code>"], right: 0,
+      miss: [null, "Bei <code>BETWEEN</code> steht zwischen den Grenzen immer <code>AND</code>.",
+        "<code>IN</code> findet nur genau die Werte in der Liste – hier fehlt 2021.",
+        "<code>&gt;</code> und <code>&lt;</code> schließen die Grenzen aus. Dann bleibt nur 2021."],
+      why: "<code>BETWEEN a AND b</code> heißt: von a bis b. Beide Grenzen gehören dazu." },
+    { q: "Wie schreibt man eine Liste für <code>IN</code> richtig?",
+      options: ["<code>genre IN ('Pop', 'Rock')</code>", "<code>genre IN 'Pop', 'Rock'</code>", "<code>genre IN ('Pop' OR 'Rock')</code>", "<code>genre IN ['Pop', 'Rock']</code>"], right: 0,
+      miss: [null, "Die Liste braucht Klammern.", "In der Liste stehen nur die Werte, mit Komma getrennt – kein <code>OR</code>.",
+        "SQL benutzt runde Klammern, keine eckigen."],
+      why: "Die Liste steht in runden Klammern, die Werte sind mit Komma getrennt." }
   ]);
 
   /* ---------- Training ---------- */
