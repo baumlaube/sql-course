@@ -398,3 +398,13 @@ details.woerter td { text-align: start; }
 .frei-box { margin-top: 26px; padding: 4px 14px 14px; border: 2px dashed var(--expedition); border-radius: 12px; }
 .frei-box .frei-titel { font-size: 18px; margin: 12px 0 6px; color: var(--expedition); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 [hidden] { display: none !important; }   /* sonst zeigt display von .btn u. a. versteckte Elemente (wie im Calc-Kurs) */
+
+/* Merkblatt (Ratgeber zum Ausdrucken) am Ende der Lektion – wie im Calc-Kurs, 16.12.2026. Immer offen. */
+.merkblatt-block { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: start; border-top: 6px solid var(--basis); }
+.merkblatt-block h2 { margin-top: 0; color: var(--basis); }
+.mb-vorschau img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.3); transform: rotate(-2deg); transition: transform .2s; background: #fff; }
+.mb-vorschau:hover img, .mb-vorschau:focus img { transform: rotate(0) scale(1.03); }
+.merkblatt-block ul { margin: 6px 0 10px; }
+.mb-heute { background: var(--merke-bg); border-left: 4px solid var(--basis); border-radius: 8px; padding: 8px 12px; }
+@media (max-width: 560px) { .merkblatt-block { grid-template-columns: 1fr; } .mb-vorschau { width: 160px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .mb-vorschau img { transform: none; transition: none; } }
