@@ -34,6 +34,7 @@
 <script src="../assets/daten/musik.js?v=c1bfd9240c"></script>
 <script src="../assets/daten/buecherei.js?v=c99f5e2d8a"></script>
 <script src="../assets/daten/pfoten.js?v=7b482f3862"></script>
+<script src="../assets/daten/kino.js?v=e4cc267d6a"></script>
 </head>
 <body>
 
@@ -191,6 +192,9 @@ JOIN labels ON kuenstler.label_id = labels.id</pre>
     <h3 class="sub"><span class="badge expedition">●●● Profi</span> Pfotenglück: die Partnersuche</h3>
     <p><code>tiere</code>, <code>besitzer</code>, <code>arten</code>.</p>
     <div id="tr3"></div>
+    <h3 class="sub"><span class="badge expedition">●●● Profi</span> Kino Lichtspiel: ein Wochenende</h3>
+    <p><code>vorstellungen</code>, <code>filme</code>, <code>saele</code>. In <code>vorstellungen</code> stehen beide Fremdschlüssel.</p>
+    <div id="tr4"></div>
     </div>
 
     <!-- Freiwillig: das frühere „Plus für Schnelle“ – ein Stück Neues, darum ganz am Ende -->
@@ -412,6 +416,10 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Der Song mit den <strong>meisten Likes</strong> – mit Künstlername und Label.",
       loesung: "SELECT songs.titel, kuenstler.name, labels.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id ORDER BY songs.likes DESC LIMIT 1",
       hints: ["Verbinden, sortieren nach <code>songs.likes DESC</code>, <code>LIMIT 1</code>.", "Lösung: <code>SELECT songs.titel, kuenstler.name, labels.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id ORDER BY songs.likes DESC LIMIT 1</code>"] },
+    { text: "Die <strong>3 längsten Songs</strong> mit Titel, Dauer und Künstlername – der längste zuerst.", reihenfolge: true,
+      loesung: "SELECT songs.titel, songs.dauer_sek, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id ORDER BY songs.dauer_sek DESC LIMIT 3",
+      fallen: [{ muster: /ORDER\s+BY\s+(songs\.)?dauer_sek\s*(LIMIT|$)/i, text: "So kommen die kürzesten zuerst. Die längsten zuerst: <code>DESC</code>." }],
+      hints: ["Erst verbinden, dann <code>ORDER BY songs.dauer_sek DESC</code> und <code>LIMIT 3</code>.", "Lösung: <code>SELECT songs.titel, songs.dauer_sek, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id ORDER BY songs.dauer_sek DESC LIMIT 3</code>"] },
   ]) });
 
   L.training($("tr2"), { db: "buecherei", key: "l10-sicher", aufgaben: mit([
@@ -428,6 +436,12 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Welche <strong>Klassen</strong> haben gerade Bücher, die <strong>noch nicht zurück</strong> sind? Jede Klasse nur einmal.",
       loesung: "SELECT DISTINCT leser.klasse FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id WHERE ausleihen.zurueck IS NULL",
       hints: ["<code>DISTINCT</code> und <code>IS NULL</code>.", "Lösung: <code>SELECT DISTINCT leser.klasse FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id WHERE ausleihen.zurueck IS NULL</code>"] },
+    { text: "Wer hat das Buch <strong>„Sternenstaub“</strong> ausgeliehen? Vorname, Nachname und Datum.",
+      loesung: "SELECT leser.vorname, leser.nachname, ausleihen.ausgeliehen FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id JOIN buecher ON ausleihen.buch_id = buecher.id WHERE buecher.titel = 'Sternenstaub'",
+      hints: ["Der Titel steht in <code>buecher</code>, die Namen in <code>leser</code> – <code>ausleihen</code> verbindet beide.", "Lösung: <code>SELECT leser.vorname, leser.nachname, ausleihen.ausgeliehen FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id JOIN buecher ON ausleihen.buch_id = buecher.id WHERE buecher.titel = 'Sternenstaub'</code>"] },
+    { text: "Welche Bücher von <strong>Clara Winter</strong> wurden ausgeliehen – und von wem? Titel, Vorname und Klasse.",
+      loesung: "SELECT buecher.titel, leser.vorname, leser.klasse FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id JOIN buecher ON ausleihen.buch_id = buecher.id WHERE buecher.autor = 'Clara Winter'",
+      hints: ["Drei Tabellen, dann <code>WHERE buecher.autor = 'Clara Winter'</code>.", "Lösung: <code>SELECT buecher.titel, leser.vorname, leser.klasse FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id JOIN buecher ON ausleihen.buch_id = buecher.id WHERE buecher.autor = 'Clara Winter'</code>"] },
   ].map((a) => Object.assign(a, { extra: [...EXTRA, "DISTINCT"] }))) });
 
   L.training($("tr3"), { db: "pfoten", key: "l10-profi", aufgaben: mit([
@@ -444,6 +458,24 @@ document.addEventListener("DOMContentLoaded", () => {
       loesung: "SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Kuschelpartner' AND arten.fell = 'ja'",
       hints: ["Zwei JOINs von <code>tiere</code> aus, dann zwei Bedingungen mit <code>AND</code>.", "Lösung: <code>SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Kuschelpartner' AND arten.fell = 'ja'</code>"] },
   ]) });
+
+  L.training($("tr4"), { db: "kino", key: "l10-kino", aufgaben: mit([
+    { text: "Das Programm am <strong>Samstag, 7. März 2026</strong>: Filmtitel und Uhrzeit, die früheste Vorstellung zuerst.", reihenfolge: true,
+      loesung: "SELECT filme.titel, vorstellungen.uhrzeit FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id WHERE vorstellungen.datum = '2026-03-07' ORDER BY vorstellungen.uhrzeit",
+      fallen: [{ muster: /07\.03\.2026|7\.3\.2026/, text: "Das Datum steht in der Tabelle als <code>'2026-03-07'</code>." }],
+      hints: ["Verbinden, dann <code>WHERE vorstellungen.datum = '2026-03-07'</code>, dann <code>ORDER BY vorstellungen.uhrzeit</code>.", "Lösung: <code>SELECT filme.titel, vorstellungen.uhrzeit FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id WHERE vorstellungen.datum = '2026-03-07' ORDER BY vorstellungen.uhrzeit</code>"] },
+    { text: "Wie viele Karten wurden <strong>je Film</strong> verkauft? Filmtitel und Summe, der erfolgreichste zuerst.", reihenfolge: true,
+      loesung: "SELECT filme.titel, SUM(vorstellungen.verkauft) FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id GROUP BY filme.titel ORDER BY SUM(vorstellungen.verkauft) DESC",
+      fallen: [{ muster: /COUNT/i, text: "<code>COUNT</code> zählt die Vorstellungen. Gefragt sind die Karten zusammen: <code>SUM(vorstellungen.verkauft)</code>." }],
+      hints: ["<code>GROUP BY filme.titel</code>, dann nach der Summe sortieren.", "Lösung: <code>SELECT filme.titel, SUM(vorstellungen.verkauft) FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id GROUP BY filme.titel ORDER BY SUM(vorstellungen.verkauft) DESC</code>"] },
+    { text: "Welche Filme liefen in einem <strong>3D-Saal</strong>? Jeder Titel nur einmal. (Drei Tabellen!)",
+      loesung: "SELECT DISTINCT filme.titel FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE saele.ist_3d = 'ja'",
+      fallen: [{ sql: "SELECT filme.titel FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE saele.ist_3d = 'ja'", text: "Die Filme stimmen – aber manche liefen mehrmals im 3D-Saal. Jeder Titel nur einmal: <code>DISTINCT</code>." }],
+      hints: ["Von <code>vorstellungen</code> aus zu <code>filme</code> und zu <code>saele</code>. <code>DISTINCT</code> nicht vergessen.", "Lösung: <code>SELECT DISTINCT filme.titel FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE saele.ist_3d = 'ja'</code>"] },
+    { text: "<strong>Ausverkauft!</strong> Bei welchen Vorstellungen waren alle Plätze im Saal verkauft? Filmtitel, Saalname und Datum.",
+      loesung: "SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze",
+      hints: ["Die verkauften Karten stehen in <code>vorstellungen</code>, die Plätze in <code>saele</code>. Vergleich die beiden Spalten.", "<code>WHERE vorstellungen.verkauft = saele.plaetze</code>", "Lösung: <code>SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze</code>"] },
+  ].map((a) => Object.assign(a, { extra: [...EXTRA, "DISTINCT"] }))) });
 });
 </script>
 <script>

@@ -288,7 +288,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
   });
   const ON_VERDREHT = { muster: /ON\s+\w+\.id\s*=\s*\w+\.id\b/i, text: "Du verbindest <code>id</code> mit <code>id</code>. Verbunden wird der Fremdschlüssel (z. B. <code>songs.kuenstler_id</code>) mit der <code>id</code> der anderen Tabelle." };
-  const IMMER = [ON_VERDREHT];
+  const OHNE_ON = { muster: /\bJOIN\s+\w+(?![\s\S]*\bON\b)/i, text: "Nach dem <code>JOIN</code> fehlt <code>ON</code>. Ohne <code>ON</code> wird jede Zeile mit jeder verbunden – darum so viele Zeilen." };
+  const IMMER = [ON_VERDREHT, OHNE_ON];
 
   L.tabelle($("tabs1"), { db: "musik", tabelle: "songs", offen: true });
   L.tabelle($("tabs1"), { db: "musik", tabelle: "kuenstler", offen: true });
@@ -396,6 +397,14 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Zu jedem Song <strong>Titel, Likes und Herkunft</strong> des Künstlers.",
       loesung: "SELECT songs.titel, songs.likes, kuenstler.herkunft FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id",
       hints: ["Lösung: <code>SELECT songs.titel, songs.likes, kuenstler.herkunft FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id</code>"] },
+    { text: "Zu jedem Künstler <strong>Name und Name seines Labels</strong>. Leg die Bausteine in die richtige Reihenfolge.", modus: "puzzle", nurTabellen: ["kuenstler", "labels"],
+      bausteine: ["SELECT", "kuenstler.name", ",", "labels.name", "FROM", "kuenstler", "JOIN", "labels", "ON", "kuenstler.label_id", "=", "labels.id", "kuenstler.id"],
+      loesung: "SELECT kuenstler.name, labels.name FROM kuenstler JOIN labels ON kuenstler.label_id = labels.id",
+      hints: ["Der Fremdschlüssel steht in <code>kuenstler</code>: <code>label_id</code>. Ein Baustein bleibt übrig.", "Lösung: <code>SELECT kuenstler.name, labels.name FROM kuenstler JOIN labels ON kuenstler.label_id = labels.id</code>"] },
+    { text: "Zu jedem Song <strong>Titel, Jahr und Künstlername</strong>. Wähle die richtige Verbindung nach <code>ON</code>.", modus: "luecke",
+      sql: "SELECT songs.titel, songs.jahr, kuenstler.name FROM songs JOIN kuenstler ON songs.[[id|titel|kuenstler_id]] = kuenstler.[[name|id|label_id]]",
+      loesung: "SELECT songs.titel, songs.jahr, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id",
+      hints: ["Links der Fremdschlüssel aus <code>songs</code>, rechts die <code>id</code> der anderen Tabelle.", "Lösung: <code>… ON songs.kuenstler_id = kuenstler.id</code>"] },
   ]) });
 
   L.training($("tr2"), { db: "buecherei", key: "l09-sicher", aufgaben: mit([
@@ -412,6 +421,14 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Zu jeder Ausleihe <strong>die Klasse</strong> des Lesers und das <strong>Datum</strong>.",
       loesung: "SELECT leser.klasse, ausleihen.ausgeliehen FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id",
       hints: ["Lösung: <code>SELECT leser.klasse, ausleihen.ausgeliehen FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id</code>"] },
+    { text: "<strong>Andersherum:</strong> Starte diesmal bei <code>buecher</code>. Zu jedem ausgeliehenen Buch: <strong>Titel und Ausleihdatum</strong>.",
+      loesung: "SELECT buecher.titel, ausleihen.ausgeliehen FROM buecher JOIN ausleihen ON ausleihen.buch_id = buecher.id",
+      hints: ["<code>FROM buecher JOIN ausleihen</code> – das <code>ON</code> bleibt gleich: Fremdschlüssel = <code>id</code>.", "Lösung: <code>SELECT buecher.titel, ausleihen.ausgeliehen FROM buecher JOIN ausleihen ON ausleihen.buch_id = buecher.id</code>"] },
+    { text: "<strong>Fehlerdetektiv:</strong> Tom will zu jeder Ausleihe <strong>Datum und Buchtitel</strong>. Seine Abfrage läuft, aber es fehlen Ausleihen und die Titel passen nicht. Führ sie aus, dann reparier sie.",
+      erkunden: true, zeilen: 2,
+      sql: "SELECT ausleihen.ausgeliehen, buecher.titel FROM ausleihen JOIN buecher ON ausleihen.id = buecher.id",
+      loesung: "SELECT ausleihen.ausgeliehen, buecher.titel FROM ausleihen JOIN buecher ON ausleihen.buch_id = buecher.id",
+      hints: ["Wie viele Ausleihen gibt es? Wie viele Zeilen kommen heraus?", "Welche Spalte in <code>ausleihen</code> zeigt auf ein Buch?", "Lösung: <code>… ON ausleihen.buch_id = buecher.id</code>"] },
   ]) });
 
   L.training($("tr3"), { db: "pfoten", key: "l09-profi", aufgaben: mit([
@@ -428,6 +445,17 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Zu jedem Tier: <strong>Name und ob seine Art fliegen kann</strong>.",
       loesung: "SELECT tiere.name, arten.kann_fliegen FROM tiere JOIN arten ON tiere.art_id = arten.id",
       hints: ["Lösung: <code>SELECT tiere.name, arten.kann_fliegen FROM tiere JOIN arten ON tiere.art_id = arten.id</code>"] },
+    { text: "<strong>Fehlerdetektiv:</strong> Lena will <strong>Tiername, Artname und ob die Art im Wasser lebt</strong>. SQLite meldet einen Fehler. Führ die Abfrage aus, lies die Meldung und reparier sie.",
+      erkunden: true, zeilen: 2,
+      sql: "SELECT name, arten.name, lebt_im_wasser FROM tiere JOIN arten ON tiere.art_id = arten.id",
+      loesung: "SELECT tiere.name, arten.name, arten.lebt_im_wasser FROM tiere JOIN arten ON tiere.art_id = arten.id",
+      fallen: [{ muster: /SELECT\s+name\b/i, text: "<code>name</code> gibt es in beiden Tabellen. Schreib die Tabelle davor." }],
+      hints: ["<em>ambiguous</em> heißt mehrdeutig. Welche Spalte gibt es zweimal?", "Lösung: <code>SELECT tiere.name, arten.name, arten.lebt_im_wasser FROM tiere JOIN arten ON tiere.art_id = arten.id</code>"] },
+    { text: "<strong>Fehlerdetektiv:</strong> Omar will zu jedem Tier <strong>Name und Wohnort des Besitzers</strong>. Es gibt 24 Tiere – seine Abfrage liefert viel mehr Zeilen. Führ sie aus, dann reparier sie.",
+      erkunden: true, zeilen: 2,
+      sql: "SELECT tiere.name, besitzer.wohnort FROM tiere JOIN besitzer",
+      loesung: "SELECT tiere.name, besitzer.wohnort FROM tiere JOIN besitzer ON tiere.besitzer_id = besitzer.id",
+      hints: ["24 Tiere × 10 Besitzer = 240. Was fehlt nach dem <code>JOIN</code>?", "Lösung: <code>SELECT tiere.name, besitzer.wohnort FROM tiere JOIN besitzer ON tiere.besitzer_id = besitzer.id</code>"] },
   ]) });
 });
 </script>
