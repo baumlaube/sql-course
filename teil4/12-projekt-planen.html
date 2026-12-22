@@ -27,6 +27,8 @@
 <script src="../assets/i18n.js?v=9b66a99a09" data-page="teil4-12-projekt-planen" data-langs="de en ar"></script>
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
+<script src="../assets/bausteine.js?v=313e0c3830"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/labor-extra.js?v=e94bd060f6"></script>
@@ -122,6 +124,10 @@
     <p>Kathi hat ihre Börse in <strong>einer</strong> Tabelle geplant:</p>
     <pre class="sql">tiere (id, name, art, besitzer_name, besitzer_wohnort, besitzer_telefon, hobby)</pre>
     <div id="q2"></div>
+    <div id="aufraeumen2" hidden>
+      <p><strong>Räum Kathis Plan auf:</strong> Drei Tabellen statt einer. Wohin gehört jede Spalte?</p>
+      <div id="sort2"></div>
+    </div>
   </section>
 
   <!-- 3 · Regeln -->
@@ -133,6 +139,8 @@
       <li><span class="badge basis">→ _id</span><span>Fremdschlüssel stehen auf der n-Seite und heißen wie die Tabelle, auf die sie zeigen: <code>besitzer_id</code>.</span></li>
       <li><span class="badge basis">Datentyp</span><span><code>TEXT</code> für Wörter, <code>INTEGER</code> für ganze Zahlen und IDs, <code>REAL</code> für Kommazahlen.</span></li>
     </ul>
+    <p><strong>Probier die Regel zum Datentyp:</strong> Welcher Typ passt zu welcher Spalte?</p>
+    <div id="typen3"></div>
   </section>
 
   <!-- 4 · Planer -->
@@ -227,11 +235,32 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["Man ändert eine Zeile", "Man muss vier Zeilen ändern – vergisst man eine, stimmt die Nummer nicht mehr", "Nichts"], right: 1,
       miss: ["Ihr Name, Wohnort und Telefon stehen bei jedem ihrer Tiere – vier Mal.", null, "Doch – die Nummer steht an vier Stellen."],
       why: "Doppelte Daten: Die Besitzer gehören in eine eigene Tabelle, die Tiere verweisen mit <code>besitzer_id</code> darauf." },
-    { q: "In der Spalte <code>art</code> steht mal „Katze“, mal „katze“, mal „Kater“. Was hilft?",
-      options: ["Eine eigene Tabelle <code>arten</code> – jedes Tier verweist mit <code>art_id</code> auf eine Art", "Groß schreiben verbieten", "Nichts, das ist egal"], right: 0,
-      miss: [null, "Tippfehler und Varianten passieren trotzdem.", "Eine Suche nach „Katze“ fände dann nicht alle Katzen."],
-      why: "Jede Art steht einmal in <code>arten</code>. Die Tiere verweisen darauf – so gibt es keine Schreibvarianten." },
-  ]);
+  ], { onDone() { $("aufraeumen2").hidden = false; } });
+
+  const B = window.Bausteine;
+  B.sortieren($("sort2"), { koerbe: ["<code>tiere</code>", "<code>besitzer</code>", "<code>arten</code>"],
+    karten: [
+      { text: "<code>name</code> (des Tiers)", korb: 0, tipp: "Jedes Tier hat seinen eigenen Namen." },
+      { text: "<code>hobby</code>", korb: 0, tipp: "Das Hobby gehört zum einzelnen Tier." },
+      { text: "<code>besitzer_id</code>", korb: 0, tipp: "Ein Besitzer hat viele Tiere. Der Fremdschlüssel steht auf der n-Seite." },
+      { text: "<code>art_id</code>", korb: 0, tipp: "Eine Art hat viele Tiere. Der Fremdschlüssel steht auf der n-Seite." },
+      { text: "<code>vorname</code> (der Person)", korb: 1, tipp: "Frau Yilmaz soll nur einmal in der Datenbank stehen." },
+      { text: "<code>wohnort</code>", korb: 1, tipp: "Wo wohnt das Tier? Dort, wo sein Besitzer wohnt." },
+      { text: "<code>telefon</code>", korb: 1, tipp: "Das ist die Nummer der Person, nicht des Tiers." },
+      { text: "<code>name</code> der Art, z. B. „Katze“", korb: 2, tipp: "„Katze“, „katze“, „Kater“ – steht die Art nur einmal da, gibt es keine Varianten." },
+    ],
+    ok: "✔ Aufgeräumt. Jede Information steht nur noch einmal da. Die Tiere verweisen mit <code>besitzer_id</code> und <code>art_id</code> auf die anderen Tabellen." });
+
+  B.sortieren($("typen3"), { koerbe: ["<code>TEXT</code>", "<code>INTEGER</code>", "<code>REAL</code>"],
+    karten: [
+      { text: "<code>lieblingsfutter</code>, zum Beispiel Möhren", korb: 0, tipp: "Das sind Wörter." },
+      { text: "<code>geburtstag</code>, zum Beispiel 2021-04-17", korb: 0, tipp: "Ein Datum schreibt man als Text in der Form JJJJ-MM-TT." },
+      { text: "<code>telefon</code>, zum Beispiel 0821 4433", korb: 0, tipp: "Damit rechnet niemand. Und eine Zahl würde die 0 vorne verlieren." },
+      { text: "<code>alter_jahre</code>, zum Beispiel 4", korb: 1, tipp: "Ganze Jahre, keine Kommastelle." },
+      { text: "<code>besitzer_id</code>", korb: 1, tipp: "Er muss zur <code>id</code> passen – und die ist eine ganze Zahl." },
+      { text: "<code>gewicht_kg</code>, zum Beispiel 3,8", korb: 2, tipp: "Hier gibt es eine Kommastelle." },
+    ],
+    ok: "✔ Richtig. Wörter und Datum: <code>TEXT</code>. Ganze Zahlen und IDs: <code>INTEGER</code>. Kommazahlen: <code>REAL</code>." });
 
   L.planer($("planer"));
 
