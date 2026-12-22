@@ -210,5 +210,22 @@
  "Von vorstellungen aus zu filme und zu saele. DISTINCT nicht vergessen.": "From <code>vorstellungen</code> to <code>filme</code> and to <code>saele</code>. Don't forget <code>DISTINCT</code>.",
  "Lösung: SELECT DISTINCT filme.titel FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE saele.ist_3d = 'ja'": "Solution: <code>SELECT DISTINCT filme.titel FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE saele.ist_3d = 'ja'</code>",
  "Die verkauften Karten stehen in vorstellungen, die Plätze in saele. Vergleich die beiden Spalten.": "The tickets sold are in <code>vorstellungen</code>, the seats are in <code>saele</code>. Compare the two columns.",
- "Lösung: SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze": "Solution: <code>SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze</code>"
+ "Lösung: SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze": "Solution: <code>SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze</code>",
+ "↺ Weißt du noch? 3 Minuten": "<span class=\"step-no\">↺</span> Do you remember? <span class=\"chip\">3 minutes</span>",
+ "kuenstler.herkunft = 'Schweden'": "<code>kuenstler.herkunft = 'Schweden'</code>",
+ "songs.likes > 1000": "<code>songs.likes &gt; 1000</code>",
+ "songs.genre": "<code>songs.genre</code>",
+ "kuenstler.name": "<code>kuenstler.name</code>",
+ "Wohin gehört das? Zieh jede Karte in den passenden Kasten – oder klick erst die Karte, dann den Kasten.": "Where does it belong? Drag each card into the right box – or click the card first, then the box.",
+ "nach ON": "after <code>ON</code>",
+ "nach WHERE": "after <code>WHERE</code>",
+ "Fremdschlüssel = id der anderen Tabelle: Das verbindet zwei Tabellen.": "Foreign key = id of the other table: this connects two tables.",
+ "Das ist ein Filter: Es behält nur manche Zeilen.": "This is a filter: it keeps only some rows.",
+ "Nur eine Spalte, kein Vergleich: Danach bildet man Gruppen.": "Just one column, no comparison: you form groups by it.",
+ "✔ Richtig! ON verbindet, WHERE filtert, GROUP BY bildet Gruppen.": "✔ Correct! <code>ON</code> connects, <code>WHERE</code> filters, <code>GROUP BY</code> forms groups.",
+ "In welcher Reihenfolge stehen die Teile in einer Abfrage? Verschieb sie mit ▲ ▼.": "In which order do the parts of a query appear? Move them with ▲ ▼.",
+ "✔ Richtig! Erst filtern (WHERE), dann gruppieren, am Ende sortieren.": "✔ Correct! Filter first (<code>WHERE</code>), then group, sort at the end.",
+ "Erst schätzen: Wie viele Zeilen liefert diese Abfrage? Es gibt 36 Songs, 12 Künstler und 4 Labels.": "Estimate first: How many rows does this query return? There are 36 songs, 12 artists and 4 labels.",
+ "Zeilen": "rows",
+ "Jeder Song hat genau einen Künstler, jeder Künstler genau ein Label. Ein JOIN hängt Spalten an – die Zeilen bleiben 36 Songs. Führ die Abfrage aus und sieh nach.": "Every song has exactly one artist, every artist exactly one label. A <code>JOIN</code> adds columns – the rows stay 36 songs. Run the query and check."
 }

@@ -210,5 +210,22 @@
  "Von vorstellungen aus zu filme und zu saele. DISTINCT nicht vergessen.": "من <code>vorstellungen</code> إلى <code>filme</code> وإلى <code>saele</code>. لا تنسَ <code>DISTINCT</code>.",
  "Lösung: SELECT DISTINCT filme.titel FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE saele.ist_3d = 'ja'": "الحل: <code>SELECT DISTINCT filme.titel FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE saele.ist_3d = 'ja'</code>",
  "Die verkauften Karten stehen in vorstellungen, die Plätze in saele. Vergleich die beiden Spalten.": "التذاكر المبيعة موجودة في <code>vorstellungen</code>، والمقاعد في <code>saele</code>. قارن بين العمودين.",
- "Lösung: SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze": "الحل: <code>SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze</code>"
+ "Lösung: SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze": "الحل: <code>SELECT filme.titel, saele.name, vorstellungen.datum FROM vorstellungen JOIN filme ON vorstellungen.film_id = filme.id JOIN saele ON vorstellungen.saal_id = saele.id WHERE vorstellungen.verkauft = saele.plaetze</code>",
+ "↺ Weißt du noch? 3 Minuten": "<span class=\"step-no\">↺</span> هل تتذكّر؟ <span class=\"chip\">3 دقائق</span>",
+ "kuenstler.herkunft = 'Schweden'": "<code>kuenstler.herkunft = 'Schweden'</code>",
+ "songs.likes > 1000": "<code>songs.likes &gt; 1000</code>",
+ "songs.genre": "<code>songs.genre</code>",
+ "kuenstler.name": "<code>kuenstler.name</code>",
+ "Wohin gehört das? Zieh jede Karte in den passenden Kasten – oder klick erst die Karte, dann den Kasten.": "أين يوضع هذا؟ اسحب كل بطاقة إلى الصندوق المناسب – أو انقر أولًا على البطاقة ثم على الصندوق.",
+ "nach ON": "بعد <code>ON</code>",
+ "nach WHERE": "بعد <code>WHERE</code>",
+ "Fremdschlüssel = id der anderen Tabelle: Das verbindet zwei Tabellen.": "المفتاح الأجنبي = id الجدول الآخر: هذا يربط جدولين.",
+ "Das ist ein Filter: Es behält nur manche Zeilen.": "هذا مرشّح (فلتر): يُبقي بعض الصفوف فقط.",
+ "Nur eine Spalte, kein Vergleich: Danach bildet man Gruppen.": "عمود واحد فقط، بلا مقارنة: تُكوَّن المجموعات حسبه.",
+ "✔ Richtig! ON verbindet, WHERE filtert, GROUP BY bildet Gruppen.": "✔ صحيح! <code>ON</code> يربط، <code>WHERE</code> يرشّح، <code>GROUP BY</code> يكوّن المجموعات.",
+ "In welcher Reihenfolge stehen die Teile in einer Abfrage? Verschieb sie mit ▲ ▼.": "بأي ترتيب تأتي أجزاء الاستعلام؟ حرّكها بـ ▲ ▼.",
+ "✔ Richtig! Erst filtern (WHERE), dann gruppieren, am Ende sortieren.": "✔ صحيح! أولًا الترشيح (<code>WHERE</code>)، ثم التجميع، وفي النهاية الترتيب.",
+ "Erst schätzen: Wie viele Zeilen liefert diese Abfrage? Es gibt 36 Songs, 12 Künstler und 4 Labels.": "قدّر أولًا: كم صفًّا يُرجع هذا الاستعلام؟ توجد 36 أغنية و12 فنانًا و4 شركات تسجيل (Labels).",
+ "Zeilen": "صفوف",
+ "Jeder Song hat genau einen Künstler, jeder Künstler genau ein Label. Ein JOIN hängt Spalten an – die Zeilen bleiben 36 Songs. Führ die Abfrage aus und sieh nach.": "لكل أغنية فنان واحد بالضبط، ولكل فنان شركة تسجيل واحدة بالضبط. <code>JOIN</code> يضيف أعمدة – وتبقى الصفوف 36 أغنية. نفّذ الاستعلام وتحقّق."
 }
