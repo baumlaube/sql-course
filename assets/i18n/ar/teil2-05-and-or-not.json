@@ -243,5 +243,14 @@
  "Lösung: SELECT kuenstler, stadt, datum FROM konzerte WHERE kuenstler = 'Juna' OR kuenstler = 'Elbkind'": "الحل: <code>SELECT kuenstler, stadt, datum FROM konzerte WHERE kuenstler = 'Juna' OR kuenstler = 'Elbkind'</code>",
  "Lösung: SELECT kuenstler, stadt FROM konzerte WHERE NOT stadt = 'München' AND ausverkauft = 'nein'": "الحل: <code>SELECT kuenstler, stadt FROM konzerte WHERE NOT stadt = 'München' AND ausverkauft = 'nein'</code>",
  "Lösung: SELECT kuenstler, preis, plaetze_frei FROM konzerte WHERE preis < 20 OR plaetze_frei > 500": "الحل: <code>SELECT kuenstler, preis, plaetze_frei FROM konzerte WHERE preis &lt; 20 OR plaetze_frei &gt; 500</code>",
- "Gar nichts": "لا شيء إطلاقًا"
+ "Gar nichts": "لا شيء إطلاقًا",
+ "Sei die Datenbank: Prüf jede Zeile wie SQL. Klick die Songs an, die in die Playlist kommen. Führ noch nichts aus!": "<strong>كن أنت قاعدة البيانات:</strong> افحص كل صف كما يفعل SQL. انقر على الأغاني التي تدخل قائمة التشغيل. لا تنفّذ شيئًا بعد!",
+ "Sommer in Gelb": "Sommer in Gelb",
+ "Leise laut": "Leise laut",
+ "Nachtschicht": "Nachtschicht",
+ "Wolke 8": "Wolke 8",
+ "Neonlicht": "Neonlicht",
+ "Erste Reihe": "Erste Reihe",
+ "Feuerwerk": "Feuerwerk",
+ "✔ Genau so arbeitet die Datenbank: Jede Zeile braucht zwei Haken – Pop und 2025. Jetzt prüf nach:": "✔ هكذا تمامًا تعمل قاعدة البيانات: كل صف يحتاج إلى علامتَي صح <strong>اثنتين</strong> – Pop <strong>و</strong> 2025. الآن تحقّق:"
 }

@@ -227,5 +227,14 @@
  "✔ Richtig! Erst filtern (WHERE), dann gruppieren, am Ende sortieren.": "✔ Correct! Filter first (<code>WHERE</code>), then group, sort at the end.",
  "Erst schätzen: Wie viele Zeilen liefert diese Abfrage? Es gibt 36 Songs, 12 Künstler und 4 Labels.": "Estimate first: How many rows does this query return? There are 36 songs, 12 artists and 4 labels.",
  "Zeilen": "rows",
- "Jeder Song hat genau einen Künstler, jeder Künstler genau ein Label. Ein JOIN hängt Spalten an – die Zeilen bleiben 36 Songs. Führ die Abfrage aus und sieh nach.": "Every song has exactly one artist, every artist exactly one label. A <code>JOIN</code> adds columns – the rows stay 36 songs. Run the query and check."
+ "Jeder Song hat genau einen Künstler, jeder Künstler genau ein Label. Ein JOIN hängt Spalten an – die Zeilen bleiben 36 Songs. Führ die Abfrage aus und sieh nach.": "Every song has exactly one artist, every artist exactly one label. A <code>JOIN</code> adds columns – the rows stay 36 songs. Run the query and check.",
+ "Was macht jede Zeile? Leg zu jeder Zeile der Abfrage die passende Karte.": "What does each line do? Put the matching card next to each line of the query.",
+ "Diese zwei Spalten zeigt das Ergebnis.": "The result shows these two columns.",
+ "Hier steht, was man am Ende sieht.": "This says what you see at the end.",
+ "Hier fängt alles an: bei den Songs.": "Everything starts here: with the songs.",
+ "Die erste Tabelle – noch ohne Verbindung.": "The first table – no connection yet.",
+ "Holt zu jedem Song seinen Künstler.": "Gets the artist for every song.",
+ "Welche Tabelle kommt in dieser Zeile neu dazu?": "Which table is newly added in this line?",
+ "Holt zu jedem Künstler sein Label.": "Gets the label for every artist.",
+ "✔ Richtig! Jeder JOIN holt eine Tabelle dazu – über den Fremdschlüssel der Tabelle davor.": "✔ Correct! Each <code>JOIN</code> adds one table – using the foreign key of the table before."
 }

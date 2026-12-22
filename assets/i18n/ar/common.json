@@ -532,5 +532,8 @@
  "1 Zeile fehlt noch.": "ما زال صف واحد ناقصًا.",
  "{} Zellen fehlen noch.": "ما زالت {} خلايا ناقصة.",
  "{} Zeilen fehlen noch.": "ما زالت {} صفوف ناقصة.",
- "nach GROUP BY": "بعد <code>GROUP BY</code>"
+ "nach GROUP BY": "بعد <code>GROUP BY</code>",
+ "Mitternachtsbus": "Mitternachtsbus",
+ "Hip-Hop": "Hip-Hop",
+ "Elektro": "Elektro"
 }

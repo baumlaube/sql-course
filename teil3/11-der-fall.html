@@ -30,6 +30,7 @@
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/labor-extra.js?v=e94bd060f6"></script>
+<script src="../assets/daten/fundsache.js?v=2743292568"></script>
 <script src="../assets/daten/fall.js?v=05625d4ed0"></script>
 <style>
   .akte { border-left: 6px solid var(--plus); background: var(--hint-bg); color: var(--hint-fg); border-radius: 12px; padding: 14px 18px; }
@@ -123,6 +124,17 @@
     <h3 class="sub"><span class="badge expedition">●●● Profi</span> Nachermittlung</h3>
     <div id="tr3"></div>
     </div>
+
+    <!-- Freiwillig: Teilwissen (Impuls aus den Taxi-Aufgaben der Lehrkraft, 22.12.2026) – eigene kleine Welt -->
+    <div class="frei-box" id="freiwillig">
+    <h3 class="frei-titel"><span class="badge expedition">★ Freiwillig</span> Zweiter Fall: das Handy im Taxi</h3>
+    <p>Selin hat am Freitag, <strong>21. November 2025</strong>, ihr Handy im Taxi liegen lassen. Sie weiß nicht mehr viel:</p>
+    <p><em>„Ich bin am <strong>Hauptbahnhof</strong> eingestiegen, irgendwann <strong>zwischen 19 und 20 Uhr</strong>.
+      Auf dem Kennzeichen war ein <strong>W</strong> – und irgendwo die <strong>51</strong>.“</em></p>
+    <p>Finde das Taxi. Zeig <strong>Kennzeichen, Fahrer und Beginn der Fahrt</strong>. Jeder Hinweis zählt.</p>
+    <div id="lplus"></div>
+    <div id="hintsplus"></div>
+    </div>
   </section>
 
   <section class="card merke" id="merke">
@@ -149,7 +161,7 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const { quiz } = window.Kurs;
+  const { quiz, hints } = window.Kurs;
   const T = (x) => (window.T ? window.T(x) : x);
   const L = window.Labor;
   const $ = (id) => document.getElementById(id);
@@ -235,6 +247,25 @@ document.addEventListener("DOMContentLoaded", () => {
         "Lara hat um 11:15 Uhr kopiert – auf dem Laptop der Künstlerbetreuung, nicht auf PC-STUDIO-B.", null,
         "Sophie hat am 11.11. kopiert, auf dem Laptop – nicht am 13.11. und nicht auf PC-STUDIO-B."],
       why: "Die Kopie lief über Jans Konto, aber Jan war nicht im Haus. Im Studio B war zur Tatzeit nur Ralf Kessler (22:33–22:58 Uhr). Ein starker Verdacht – den jetzt die Chefin mit Ralf klären muss. Und Jan sollte sein Passwort ändern." },
+  ]);
+
+  /* ★ Freiwillig: Teilwissen – zwei LIKE, ein Zeitfenster, ein JOIN. Jeder Hinweis schließt ein anderes Taxi aus. */
+  const hat = (res, w) => res.ok && res.zeilen.some((z) => z.some((v) => String(v) === w));
+  L.create($("lplus"), { db: "fundsache", modus: "frei", tabellen: true, zeilen: 4, extra: [...EXTRA, "BETWEEN"],
+    loesung: "SELECT taxis.kennzeichen, taxis.fahrer, fahrten.beginn FROM fahrten JOIN taxis ON fahrten.taxi_id = taxis.id WHERE fahrten.start = 'Hauptbahnhof' AND fahrten.beginn BETWEEN '2025-11-21 19:00' AND '2025-11-21 20:00' AND taxis.kennzeichen LIKE '%W%' AND taxis.kennzeichen LIKE '%51%'",
+    fallen: [
+      { wenn: ({ res }) => hat(res, "A-KL 5102"), text: "Sven Maier hat die 51 – aber kein W im Kennzeichen. Prüf beide Teile mit <code>LIKE</code>." },
+      { wenn: ({ res }) => hat(res, "A-WE 3080") || hat(res, "A-WR 815"), text: "Da ist ein W, aber keine 51. Achtung: Bei <code>815</code> stehen 5 und 1 nicht direkt nebeneinander." },
+      { wenn: ({ res }) => hat(res, "A-MW 4451") && hat(res, "2025-11-21 19:35"), text: "Lukas Brandl ist am Königsplatz losgefahren. Selin ist am Hauptbahnhof eingestiegen." },
+      { wenn: ({ res }) => hat(res, "2025-11-21 17:40") || hat(res, "2025-11-21 20:15"), text: "Da sind Fahrten außerhalb von 19 bis 20 Uhr dabei. Grenze die Zeit ein, z. B. mit <code>BETWEEN … AND …</code>." },
+      { wenn: ({ res }) => hat(res, "2025-11-20 19:30"), text: "Eine Fahrt ist vom 20. November. Das Zeitfenster braucht auch das Datum: <code>'2025-11-21 19:00'</code>." },
+      { muster: /fahrten\.ziel\s*=\s*'Hauptbahnhof'/i, text: "Selin ist am Hauptbahnhof <strong>eingestiegen</strong> – das ist der Start, nicht das Ziel." },
+    ],
+    ok: "✔ Gefunden! Das Taxi <strong>A-BW 251</strong> von Mehmet Arslan, Abfahrt 19:25 Uhr. Vier Hinweise, vier Bedingungen – jede hat ein anderes Taxi ausgeschlossen." });
+  hints($("hintsplus"), [
+    "Die Kennzeichen stehen in <code>taxis</code>, Start und Uhrzeit in <code>fahrten</code>. Verbinde: <code>JOIN taxis ON fahrten.taxi_id = taxis.id</code>.",
+    "Vier Bedingungen mit <code>AND</code>: Start, Zeitfenster, W im Kennzeichen, 51 im Kennzeichen. Teile eines Textes findest du mit <code>LIKE '%W%'</code>.",
+    "Lösung: <code>SELECT taxis.kennzeichen, taxis.fahrer, fahrten.beginn FROM fahrten JOIN taxis ON fahrten.taxi_id = taxis.id WHERE fahrten.start = 'Hauptbahnhof' AND fahrten.beginn BETWEEN '2025-11-21 19:00' AND '2025-11-21 20:00' AND taxis.kennzeichen LIKE '%W%' AND taxis.kennzeichen LIKE '%51%'</code>",
   ]);
 
   L.training($("tr3"), { db: "fall", key: "l11-profi", aufgaben: [

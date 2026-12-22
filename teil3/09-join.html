@@ -30,6 +30,8 @@
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
 <script src="../assets/labor-extra.js?v=e94bd060f6"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
+<script src="../assets/bausteine.js?v=313e0c3830"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
 <script src="../assets/daten/musik.js?v=c1bfd9240c"></script>
 <script src="../assets/daten/buecherei.js?v=c99f5e2d8a"></script>
@@ -103,6 +105,7 @@
   <section class="card wdh" id="wdh-s" data-tab="Weißt du noch?">
     <h2><span class="step-no">↺</span> Weißt du noch? <span class="chip">2 Minuten</span></h2>
     <div id="wdh"></div>
+    <div id="wdh2" hidden></div>
   </section>
 
   <!-- 1 · Überleg -->
@@ -166,8 +169,12 @@
   <!-- 6 · Selbst -->
   <section class="card" id="s6" data-tab="Jetzt du">
     <h2><span class="step-no">6</span> Jetzt du: Künstler und Labels <span class="chip">5 Minuten</span></h2>
-    <p>Jeder Künstler ist bei einer Plattenfirma (<code>labels</code>). <code>kuenstler.label_id</code> zeigt auf <code>labels.id</code>.
-      Zeig zu jedem Künstler <strong>seinen Namen und den Namen seines Labels</strong>.</p>
+    <p>Jeder Künstler ist bei einer Plattenfirma. Die Chefin will eine Liste: <strong>jeder Künstler mit dem Namen seines Labels</strong>.</p>
+    <p class="rule"><strong>Vier Fragen vor jedem JOIN</strong><br>
+      ① Was will ich wissen?<br>
+      ② Welche Tabellen brauche ich? Die anderen streiche ich.<br>
+      ③ Wo ist die Verbindung? Welcher Fremdschlüssel zeigt auf welche <code>id</code>?<br>
+      ④ Welche Spalten zeige ich – und brauche ich eine Bedingung?</p>
     <div id="l6"></div>
     <div id="hints6"></div>
   </section>
@@ -215,6 +222,7 @@
     <ul>
       <li><code>SELECT … FROM a JOIN b ON a.b_id = b.id</code> legt zu jeder Zeile von <code>a</code> den passenden Partner aus <code>b</code>.</li>
       <li>Nach <code>ON</code> steht immer: <strong>Fremdschlüssel = id</strong> der anderen Tabelle.</li>
+      <li>Vier Fragen vor jedem JOIN: Was will ich wissen? Welche Tabellen? Wo ist die Verbindung? Welche Spalten und Bedingung?</li>
       <li>Ohne <code>ON</code> wird jede Zeile mit jeder verbunden – viel zu viele Zeilen.</li>
       <li>Gibt es eine Spalte in beiden Tabellen (z. B. <code>id</code>, <code>name</code>), schreib den Tabellennamen davor: <code>kuenstler.name</code>.</li>
     </ul>
@@ -297,9 +305,25 @@ document.addEventListener("DOMContentLoaded", () => {
   quiz($("wdh"), [
     { q: "In <code>songs</code> steht <code>kuenstler_id = 4</code>. Was bedeutet das?", options: ["Der Song hat die Nummer 4", "Der Song ist vom Künstler, der in <code>kuenstler</code> die <code>id</code> 4 hat", "Der Künstler hat 4 Songs"], right: 1,
       miss: ["Die Nummer des Songs steht in <code>songs.id</code>.", null, "Das ist ein Verweis, keine Anzahl."], why: "<code>kuenstler_id</code> ist ein Fremdschlüssel: Er zeigt auf <code>kuenstler.id</code>." },
-    { q: "Wie viele Songs gibt es je Genre? Welche Abfrage?", options: ["<code>SELECT genre, COUNT(*) FROM songs GROUP BY genre</code>", "<code>SELECT COUNT(genre) FROM songs</code>"], right: 0,
-      miss: [null, "Das zählt alle Songs mit Genre zusammen – eine Zahl."], why: "Je Gruppe rechnen: <code>GROUP BY</code>." },
-  ], { einzeln: true });
+  ], { einzeln: true, onDone() { $("wdh2").hidden = false; } });
+
+  /* „Echt oder erfunden?“ (Impuls aus den Tennis-Aufgaben, 22.12.2026) statt einer Auswahlfrage zu GROUP BY:
+     Wiederholung aller Befehle aus Teil 2 – die erfundenen klingen plausibel, gibt es aber nicht. */
+  window.Bausteine.sortieren($("wdh2"), {
+    aufgabe: "Echt oder erfunden? Manche Befehle klingen gut, aber SQL kennt sie nicht. Sortier jede Karte.",
+    koerbe: ["✔ echtes SQL", "✘ erfunden"],
+    karten: [
+      { text: "<code>SELECT DISTINCT genre FROM songs</code>", korb: 0, tipp: "<code>DISTINCT</code> streicht doppelte Werte – kennst du aus Lektion 3." },
+      { text: "<code>WHERE titel LIKE 'S%'</code>", korb: 0, tipp: "<code>LIKE</code> mit <code>%</code> sucht nach Mustern – Lektion 6." },
+      { text: "<code>ORDER BY likes DESC</code>", korb: 0, tipp: "So sortierst du, die Größten zuerst – Lektion 7." },
+      { text: "<code>WHERE jahr BETWEEN 2020 AND 2022</code>", korb: 0, tipp: "Ein Bereich mit beiden Grenzen – Lektion 6." },
+      { text: "<code>SELECT titel OF songs</code>", korb: 1, tipp: "Woher die Daten kommen, sagt immer dasselbe Wort." },
+      { text: "<code>SORT BY likes</code>", korb: 1, tipp: "Sortieren heißt in SQL anders." },
+      { text: "<code>WHO kuenstler = 'Juna'</code>", korb: 1, tipp: "Zum Filtern gibt es nur ein Wort." },
+      { text: "<code>WHERE jahr FROM 2020 TO 2022</code>", korb: 1, tipp: "Für einen Bereich gibt es ein eigenes Wort." },
+    ],
+    ok: "✔ Richtig! Erfunden waren <code>OF</code>, <code>SORT BY</code>, <code>WHO</code> und <code>FROM … TO</code>. Richtig heißt es <code>FROM</code>, <code>ORDER BY</code>, <code>WHERE</code> und <code>BETWEEN … AND</code>.",
+  });
 
   pick($("pred1"), { right: 1, fb: $("fb1"),
     miss: ["Dann steht jeder Name wieder mehrfach da – genau das wollten wir in Lektion 2 vermeiden.", null,
@@ -336,12 +360,15 @@ document.addEventListener("DOMContentLoaded", () => {
     "Lösung: <code>… JOIN kuenstler ON songs.kuenstler_id = kuenstler.id</code>",
   ]);
 
-  L.create($("l6"), { db: "musik", nurTabellen: ["kuenstler", "labels"], modus: "frei", tabellen: true, extra: EXTRA,
+  /* „Vier Fragen vor jedem JOIN“ (Impuls aus der Join-Didaktik, 22.12.2026): alle drei Tabellen sichtbar – Frage ② ist echt */
+  L.create($("l6"), { db: "musik", modus: "frei", tabellen: true, extra: EXTRA,
     loesung: "SELECT kuenstler.name, labels.name FROM kuenstler JOIN labels ON kuenstler.label_id = labels.id",
-    fallen: [{ muster: /SELECT\s+name\s*,\s*name/i, text: "Beide Tabellen haben eine Spalte <code>name</code>. Schreib den Tabellennamen davor: <code>kuenstler.name</code>, <code>labels.name</code>." }, ...IMMER],
+    fallen: [{ muster: /SELECT\s+name\s*,\s*name/i, text: "Beide Tabellen haben eine Spalte <code>name</code>. Schreib den Tabellennamen davor: <code>kuenstler.name</code>, <code>labels.name</code>." }, ...IMMER,
+      { muster: /\bsongs\b/i, text: "Frage ②: Brauchst du die Songs hier? Gesucht sind nur Künstler und ihre Labels – streich <code>songs</code>." }],
     ok: "✔ Richtig! 12 Künstler mit ihrem Label." });
   hints($("hints6"), [
-    "Erste Tabelle <code>kuenstler</code>, dazu <code>JOIN labels</code>. Fremdschlüssel: <code>kuenstler.label_id</code>.",
+    "Frage ②: Du brauchst <code>kuenstler</code> und <code>labels</code>. Die Tabelle <code>songs</code> brauchst du hier nicht.",
+    "Frage ③: In <code>kuenstler</code> steht <code>label_id</code>. Sie zeigt auf <code>labels.id</code>.",
     "Lösung: <code>SELECT kuenstler.name, labels.name FROM kuenstler JOIN labels ON kuenstler.label_id = labels.id</code>",
   ]);
 

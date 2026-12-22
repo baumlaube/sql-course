@@ -29,6 +29,8 @@
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
+<script src="../assets/bausteine.js?v=313e0c3830"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/azubi.js?v=5b1356cc35"></script>
@@ -112,14 +114,8 @@
     <div id="tab-songs"></div>
     <p>Die Playlist „Pop 2025“ wird mit dieser Abfrage gebaut:</p>
     <pre class="sql" data-farbe>SELECT titel FROM songs WHERE genre = 'Pop' AND jahr = 2025</pre>
-    <p><strong>Überleg:</strong> Wie viele Songs kommen in die Playlist? Schau in die Tabelle. Führ noch nichts aus!</p>
-    <div class="choices" id="pred1">
-      <button type="button" class="choice">10 – alle Pop-Songs</button>
-      <button type="button" class="choice">7 – alle Songs aus 2025</button>
-      <button type="button" class="choice">3</button>
-      <button type="button" class="choice">14 – alle Pop-Songs und alle aus 2025</button>
-    </div>
-    <p class="fb" id="fb1"></p>
+    <p><strong>Sei die Datenbank:</strong> Prüf jede Zeile wie SQL. Klick die Songs an, die in die Playlist kommen. Führ noch nichts aus!</p>
+    <div id="pred1"></div>
     <div id="probe1" hidden>
       <p><strong>Probier es aus:</strong></p>
       <div id="l1"></div>
@@ -340,11 +336,13 @@ document.addEventListener("DOMContentLoaded", () => {
   ], { einzeln: true });
 
   /* 1 · Überleg */
-  pick($("pred1"), { right: 2, fb: $("fb1"),
-    miss: ["Bei 10 wäre das Jahr egal. <code>AND</code> verlangt aber: Pop <strong>und</strong> 2025.",
-      "Bei 7 wäre das Genre egal. Es müssen aber beide Bedingungen stimmen.", null,
-      "Das wäre <code>OR</code>: Pop <strong>oder</strong> 2025. Mit <code>AND</code> müssen beide gleichzeitig stimmen."],
-    why: "Nur 3 Songs sind Pop <strong>und</strong> aus 2025: Leise laut, Wolke 8 und Feuerwerk.",
+  /* „Sei die Datenbank“ (Impuls aus „SQL auf Papier“, 22.12.2026): von Hand vorhersagen, dann ausführen.
+     Der Ausschnitt enthält alle drei Pop-Songs aus 2025 – das Labor zeigt danach dieselben drei. */
+  window.Bausteine.anklicken($("pred1"), { kopf: ["titel", "genre", "jahr"],
+    zeilen: [["Mitternachtsbus", "Pop", 2023], ["Sommer in Gelb", "Pop", 2022], ["Leise laut", "Pop", 2025], ["Nachtschicht", "Hip-Hop", 2025],
+      ["Wolke 8", "Pop", 2025], ["Neonlicht", "Elektro", 2025], ["Erste Reihe", "Rock", 2025], ["Feuerwerk", "Pop", 2025]],
+    richtig: [2, 4, 7],
+    ok: "✔ Genau so arbeitet die Datenbank: Jede Zeile braucht <strong>zwei</strong> Haken – Pop <strong>und</strong> 2025. Jetzt prüf nach:",
     onDone() { $("probe1").hidden = false; } });
   L.create($("l1"), { db: "tonspur", modus: "lesen", tabellen: false, sql: "SELECT titel FROM songs WHERE genre = 'Pop' AND jahr = 2025" });
 

@@ -243,5 +243,14 @@
  "Ohne NOT wäre das so. NOT dreht die Bedingung um.": "Without <code>NOT</code> that would be true. <code>NOT</code> reverses the condition.",
  "Es gibt viele andere Orte. Die kommen alle.": "There are many other places. They all come out.",
  "NOT vor einer Bedingung ist erlaubt.": "<code>NOT</code> in front of a condition is allowed.",
- "NOT dreht eine Bedingung um: alle außer Augsburg.": "<code>NOT</code> reverses a condition: everything except Augsburg."
+ "NOT dreht eine Bedingung um: alle außer Augsburg.": "<code>NOT</code> reverses a condition: everything except Augsburg.",
+ "Sei die Datenbank: Prüf jede Zeile wie SQL. Klick die Songs an, die in die Playlist kommen. Führ noch nichts aus!": "<strong>Be the database:</strong> Check each row like SQL does. Click the songs that go into the playlist. Don't run anything yet!",
+ "Sommer in Gelb": "Sommer in Gelb",
+ "Leise laut": "Leise laut",
+ "Nachtschicht": "Nachtschicht",
+ "Wolke 8": "Wolke 8",
+ "Neonlicht": "Neonlicht",
+ "Erste Reihe": "Erste Reihe",
+ "Feuerwerk": "Feuerwerk",
+ "✔ Genau so arbeitet die Datenbank: Jede Zeile braucht zwei Haken – Pop und 2025. Jetzt prüf nach:": "✔ That's exactly how the database works: each row needs <strong>two</strong> ticks – Pop <strong>and</strong> 2025. Now check it:"
 }

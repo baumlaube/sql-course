@@ -227,5 +227,14 @@
  "✔ Richtig! Erst filtern (WHERE), dann gruppieren, am Ende sortieren.": "✔ صحيح! أولًا الترشيح (<code>WHERE</code>)، ثم التجميع، وفي النهاية الترتيب.",
  "Erst schätzen: Wie viele Zeilen liefert diese Abfrage? Es gibt 36 Songs, 12 Künstler und 4 Labels.": "قدّر أولًا: كم صفًّا يُرجع هذا الاستعلام؟ توجد 36 أغنية و12 فنانًا و4 شركات تسجيل (Labels).",
  "Zeilen": "صفوف",
- "Jeder Song hat genau einen Künstler, jeder Künstler genau ein Label. Ein JOIN hängt Spalten an – die Zeilen bleiben 36 Songs. Führ die Abfrage aus und sieh nach.": "لكل أغنية فنان واحد بالضبط، ولكل فنان شركة تسجيل واحدة بالضبط. <code>JOIN</code> يضيف أعمدة – وتبقى الصفوف 36 أغنية. نفّذ الاستعلام وتحقّق."
+ "Jeder Song hat genau einen Künstler, jeder Künstler genau ein Label. Ein JOIN hängt Spalten an – die Zeilen bleiben 36 Songs. Führ die Abfrage aus und sieh nach.": "لكل أغنية فنان واحد بالضبط، ولكل فنان شركة تسجيل واحدة بالضبط. <code>JOIN</code> يضيف أعمدة – وتبقى الصفوف 36 أغنية. نفّذ الاستعلام وتحقّق.",
+ "Was macht jede Zeile? Leg zu jeder Zeile der Abfrage die passende Karte.": "ماذا يفعل كل سطر؟ ضع البطاقة المناسبة بجانب كل سطر من الاستعلام.",
+ "Diese zwei Spalten zeigt das Ergebnis.": "النتيجة تعرض هذين العمودين.",
+ "Hier steht, was man am Ende sieht.": "هنا مكتوب ما تراه في النهاية.",
+ "Hier fängt alles an: bei den Songs.": "هنا يبدأ كل شيء: بالأغاني.",
+ "Die erste Tabelle – noch ohne Verbindung.": "الجدول الأول – بدون ربط بعد.",
+ "Holt zu jedem Song seinen Künstler.": "يجلب لكل أغنية فنانها.",
+ "Welche Tabelle kommt in dieser Zeile neu dazu?": "أي جدول يُضاف جديدًا في هذا السطر؟",
+ "Holt zu jedem Künstler sein Label.": "يجلب لكل فنان شركته (label).",
+ "✔ Richtig! Jeder JOIN holt eine Tabelle dazu – über den Fremdschlüssel der Tabelle davor.": "✔ صحيح! كل <code>JOIN</code> يضيف جدولًا – عبر المفتاح الأجنبي للجدول الذي قبله."
 }

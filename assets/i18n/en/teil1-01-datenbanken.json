@@ -267,5 +267,10 @@
  "Ein Datensatz ist die ganze Zeile, nicht nur ein Feld.": "A record is the whole row, not just one field.",
  "Ein Attribut ist die ganze Spalte, zum Beispiel vorname.": "An attribute is the whole column, for example <code>vorname</code>.",
  "Eine Tabelle hat viele Zeilen und Spalten.": "A table has many rows and columns.",
- "Ein einzelnes Feld heißt Wert. Es steht dort, wo eine Zeile und eine Spalte sich kreuzen.": "A single field is called a value. It is where a row and a column cross."
+ "Ein einzelnes Feld heißt Wert. Es steht dort, wo eine Zeile und eine Spalte sich kreuzen.": "A single field is called a value. It is where a row and a column cross.",
+ "Jeder Abruf eines Songs bei Tonspur wird gespeichert – in der Tabelle abrufe stehen 50 000 Zeilen. Die Frage: Wie oft wurde in Augsburg gehört?": "Every time a song is played on Tonspur, it is saved – the table <code>abrufe</code> has 50,000 rows. The question: how often was music played in Augsburg?",
+ "Jetzt die Datenbank: Diese Abfrage zählt dasselbe. Führ sie aus und schau auf die Zeit.": "<strong>Now the database:</strong> This query counts the same thing. Run it and look at the time.",
+ "Ein Türsteher hat alle 50 000 Abrufe auf seinem Klemmbrett. Er prüft jede Zeile: Augsburg – ja oder nein? Er schafft eine Zeile pro Sekunde, ohne Pause. Wie viele Stunden braucht er?": "A bouncer has all 50,000 plays on his clipboard. He checks each row: Augsburg – yes or no? He manages one row per second, without a break. How many hours does he need?",
+ "Stunden": "hours",
+ "50 000 Sekunden sind fast 14 Stunden – ohne eine einzige Pause. Jetzt tritt die Datenbank gegen ihn an.": "50,000 seconds is almost 14 hours – without a single break. Now the database takes him on."
 }

@@ -532,5 +532,8 @@
  "1 Zeile fehlt noch.": "1 row is still missing.",
  "{} Zellen fehlen noch.": "{} cells are still missing.",
  "{} Zeilen fehlen noch.": "{} rows are still missing.",
- "nach GROUP BY": "after <code>GROUP BY</code>"
+ "nach GROUP BY": "after <code>GROUP BY</code>",
+ "Mitternachtsbus": "Mitternachtsbus",
+ "Hip-Hop": "Hip-Hop",
+ "Elektro": "Elektro"
 }

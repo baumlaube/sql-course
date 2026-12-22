@@ -123,5 +123,10 @@
  "Immer mit WHERE!": "دائمًا مع WHERE!",
  "Teil 5: Warum Platzhalter statt Eingaben direkt in den SQL-Text?": "الجزء 5: لماذا عناصر نائبة بدل وضع الإدخالات مباشرة في نص SQL؟",
  "Mit Platzhaltern bleibt eine Eingabe immer nur ein Wert.": "مع العناصر النائبة يبقى الإدخال دائمًا مجرد قيمة.",
- "Weiter zum Rückblick ↓": "إلى المراجعة ↓"
+ "Weiter zum Rückblick ↓": "إلى المراجعة ↓",
+ "3 Die Anwendung testen: Findet jemand anderes deine Tiere? 8 Minuten": "<span class=\"step-no\">3</span> اختبار التطبيق: هل يجد شخص آخر حيواناتك؟ <span class=\"chip\">8 دقائق</span>",
+ "Bau hier dein Suchformular aus Lektion 15 noch einmal. Es geht schnell.": "ابنِ هنا نموذج البحث من الدرس 15 مرة أخرى. هذا سريع.",
+ "Schreib drei Suchfragen zu deiner Datenbank auf einen Zettel. Mindestens eine Frage findet ein Tier, das du gerade angemeldet hast. Zum Beispiel: „Welche Kaninchen mögen Hüpfen?“": "اكتب <strong>ثلاثة أسئلة بحث</strong> عن قاعدة بياناتك على ورقة. سؤال واحد على الأقل يجد حيوانًا سجّلته للتو. مثلًا: <em>„أي أرانب تحب القفز؟“</em>",
+ "Tausch mit deinem Nachbarn den Platz. Jeder beantwortet die Fragen des anderen – nur mit dem Formular, ohne SQL.": "بدّل المكان مع جارك. كل واحد يجيب عن أسئلة الآخر – <strong>بالنموذج فقط</strong>، بدون SQL.",
+ "Findet dein Nachbar alles, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt ein Feld im Formular – oder ein Tier in der Datenbank. Allein? Beantworte deine Fragen selbst.": "إذا وجد جارك كل شيء، فالإدخال والبحث يعملان معًا – <strong>تطبيقك يعمل</strong>. هل بقي سؤال بلا جواب؟ إذن ينقص حقل في النموذج – أو حيوان في قاعدة البيانات. وحدك؟ أجب عن أسئلتك بنفسك."
 }

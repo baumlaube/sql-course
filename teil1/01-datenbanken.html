@@ -29,6 +29,8 @@
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
 <script src="../assets/labor.js?v=a8fd6bb3c7"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
+<script src="../assets/bausteine.js?v=313e0c3830"></script>
 <script src="../assets/film.js?v=da869f60b8"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/streaming.js?v=20b07067fa"></script>
@@ -200,10 +202,14 @@
   <section class="card" id="s5" data-tab="Tempo">
     <h2><span class="step-no">5</span> 50 000 Zeilen in einem Augenblick <span class="chip">4 Minuten</span></h2>
     <p>Jeder Abruf eines Songs bei Tonspur wird gespeichert – in der Tabelle <code>abrufe</code> stehen 50 000 Zeilen.
-      Diese Abfrage zählt, wie oft in Augsburg gehört wurde. Führ sie aus und schau auf die Zeit.</p>
-    <div id="l5"></div>
-    <p><strong>Probier selbst:</strong> Ändere die Stadt, z. B. in <code>'Nürnberg'</code> oder <code>'Kempten'</code>, und führ die Abfrage noch einmal aus.
-      Was das genau bedeutet, lernst du ab Lektion 3.</p>
+      Die Frage: Wie oft wurde in Augsburg gehört?</p>
+    <div id="klemmbrett"></div>
+    <div id="rennen" hidden>
+      <p><strong>Jetzt die Datenbank:</strong> Diese Abfrage zählt dasselbe. Führ sie aus und schau auf die Zeit.</p>
+      <div id="l5"></div>
+      <p><strong>Probier selbst:</strong> Ändere die Stadt, z. B. in <code>'Nürnberg'</code> oder <code>'Kempten'</code>, und führ die Abfrage noch einmal aus.
+        Was das genau bedeutet, lernst du ab Lektion 3.</p>
+    </div>
   </section>
 
   <!-- Kurz-Check -->
@@ -341,6 +347,14 @@ document.addEventListener("DOMContentLoaded", () => {
       why: "Kleine Rechnung, nur für dich: Calc." },
   ]);
 
+  /* Wettrennen „Türsteher mit Klemmbrett gegen Abfrage“ (Impuls aus der Kriminalfall-Präsentation, 22.12.2026):
+     erst schätzen, wie lange ein Mensch braucht – dann die Datenbank antreten lassen. */
+  window.Bausteine.schaetzen($("klemmbrett"), {
+    frage: "Ein Türsteher hat alle 50 000 Abrufe auf seinem Klemmbrett. Er prüft jede Zeile: Augsburg – ja oder nein? Er schafft eine Zeile pro Sekunde, ohne Pause. Wie viele Stunden braucht er?",
+    richtig: 14, toleranz: 2, min: 0, max: 48, einheit: "Stunden",
+    warum: "50 000 Sekunden sind fast 14 Stunden – ohne eine einzige Pause. Jetzt tritt die Datenbank gegen ihn an.",
+    onDone() { $("rennen").hidden = false; },
+  });
   L.create($("l5"), { db: "streaming", modus: "frei", tabellen: false, zeit: true, zeilen: 2, leiste: false,
     sql: "SELECT COUNT(*) FROM abrufe WHERE stadt = 'Augsburg'" });
 

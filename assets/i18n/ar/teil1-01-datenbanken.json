@@ -267,5 +267,10 @@
  "Eine Tabelle": "جدول واحد",
  "Ein Datum ist keine Kommazahl.": "التاريخ ليس عددًا عشريًا.",
  "Im Alltag": "في الحياة اليومية",
- "Fachwort": "المصطلح"
+ "Fachwort": "المصطلح",
+ "Jeder Abruf eines Songs bei Tonspur wird gespeichert – in der Tabelle abrufe stehen 50 000 Zeilen. Die Frage: Wie oft wurde in Augsburg gehört?": "كل مرة يُشغَّل فيها أغنية في Tonspur تُحفظ – في الجدول <code>abrufe</code> يوجد 50 000 صف. السؤال: كم مرة استُمع إلى الموسيقى في أوغسبورغ؟",
+ "Jetzt die Datenbank: Diese Abfrage zählt dasselbe. Führ sie aus und schau auf die Zeit.": "<strong>الآن قاعدة البيانات:</strong> هذا الاستعلام يعدّ الشيء نفسه. نفّذه وانظر إلى الوقت.",
+ "Ein Türsteher hat alle 50 000 Abrufe auf seinem Klemmbrett. Er prüft jede Zeile: Augsburg – ja oder nein? Er schafft eine Zeile pro Sekunde, ohne Pause. Wie viele Stunden braucht er?": "حارس الباب لديه كل الـ 50 000 تشغيل على لوحته. يفحص كل صف: أوغسبورغ – نعم أم لا؟ يفحص صفًا واحدًا في الثانية، بدون استراحة. كم ساعة يحتاج؟",
+ "Stunden": "ساعات",
+ "50 000 Sekunden sind fast 14 Stunden – ohne eine einzige Pause. Jetzt tritt die Datenbank gegen ihn an.": "50 000 ثانية تساوي تقريبًا 14 ساعة – بدون أي استراحة. الآن تتسابق قاعدة البيانات معه."
 }

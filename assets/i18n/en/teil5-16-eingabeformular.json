@@ -123,5 +123,10 @@
  "Prüfen lohnt sich: Vielleicht hat die Anwendung eine Eingabe abgelehnt.": "Checking is worth it: maybe the application rejected an input.",
  "Dann wären alle Daten weg.": "Then all the data would be gone.",
  "Dann steht das Tier zweimal in der Tabelle.": "Then the animal is in the table twice.",
- "Suchen und Eingeben gehören zusammen: Mit der Suche siehst du, was gespeichert ist.": "Searching and entering belong together: with the search you see what is saved."
+ "Suchen und Eingeben gehören zusammen: Mit der Suche siehst du, was gespeichert ist.": "Searching and entering belong together: with the search you see what is saved.",
+ "3 Die Anwendung testen: Findet jemand anderes deine Tiere? 8 Minuten": "<span class=\"step-no\">3</span> Testing the application: Can someone else find your animals? <span class=\"chip\">8 minutes</span>",
+ "Bau hier dein Suchformular aus Lektion 15 noch einmal. Es geht schnell.": "Build your search form from lesson 15 here again. It's quick.",
+ "Schreib drei Suchfragen zu deiner Datenbank auf einen Zettel. Mindestens eine Frage findet ein Tier, das du gerade angemeldet hast. Zum Beispiel: „Welche Kaninchen mögen Hüpfen?“": "Write <strong>three search questions</strong> about your database on a piece of paper. At least one question finds an animal you have just registered. For example: <em>“Which rabbits like hopping?”</em>",
+ "Tausch mit deinem Nachbarn den Platz. Jeder beantwortet die Fragen des anderen – nur mit dem Formular, ohne SQL.": "Swap seats with your neighbour. Each of you answers the other's questions – <strong>only with the form</strong>, without SQL.",
+ "Findet dein Nachbar alles, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt ein Feld im Formular – oder ein Tier in der Datenbank. Allein? Beantworte deine Fragen selbst.": "If your neighbour finds everything, input and search work together – <strong>your application works</strong>. Is a question left unanswered? Then a field is missing in the form – or an animal in the database. On your own? Answer your questions yourself."
 }
