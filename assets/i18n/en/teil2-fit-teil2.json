@@ -66,5 +66,6 @@
  "„Zeig mir Titel und Jahr aus der Tabelle filme.“ – zwischen zwei Spalten steht ein Komma.": "“Show me title and year from the table filme.” – there is a comma between two columns.",
  "Lösung: SELECT titel, jahr FROM filme": "Solution: <code>SELECT titel, jahr FROM filme</code>",
  "„Zeig mir Name und Preis aus der Tabelle artikel.“ – zwischen zwei Spalten steht ein Komma.": "“Show me name and price from the table artikel.” – there is a comma between two columns.",
- "Lösung: SELECT name, preis FROM artikel": "Solution: <code>SELECT name, preis FROM artikel</code>"
+ "Lösung: SELECT name, preis FROM artikel": "Solution: <code>SELECT name, preis FROM artikel</code>",
+ "Welche Artikel kosten 99 Euro oder mehr?": "Which items cost <strong>99 euros or more</strong>?"
 }

@@ -266,7 +266,7 @@
         const dopp = t.spalten.map((c) => c.name).filter((n, k, a) => n && a.indexOf(n) !== k);
         if (dopp.length) h.push(T(`${esc(tn)}: Die Spalte <code>${esc(dopp[0])}</code> gibt es doppelt.`));
       });
-      if (namen.length < 2) h.push(T("Für die Partnerbörse brauchst du mindestens zwei Tabellen."));
+      if (namen.length < 3) h.push(T("Für die Partnerbörse brauchst du mindestens drei Tabellen."));
       else if (!plan.tabellen.some((t) => t.spalten.some((c) => c.fk))) h.push(T("Noch hängt nichts zusammen. Gib einer Tabelle einen Fremdschlüssel (→), der auf eine andere zeigt."));
       return h;
     }

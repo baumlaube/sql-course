@@ -223,5 +223,17 @@
  "Bedingung an die Gruppe: HAVING.": "شرط على المجموعة: <code>HAVING</code>.",
  "Lösung: SELECT ort, COUNT(*) FROM nutzer GROUP BY ort HAVING COUNT(*) >= 4": "الحل: <code>SELECT ort, COUNT(*) FROM nutzer GROUP BY ort HAVING COUNT(*) &gt;= 4</code>",
  "Gruppieren, zählen, sortieren, abschneiden.": "جمّع، عُدّ، رتّب، اقطع.",
- "Lösung: SELECT lieblingsgenre, COUNT(*) AS anzahl FROM nutzer GROUP BY lieblingsgenre ORDER BY anzahl DESC LIMIT 1": "الحل: <code>SELECT lieblingsgenre, COUNT(*) AS anzahl FROM nutzer GROUP BY lieblingsgenre ORDER BY anzahl DESC LIMIT 1</code>"
+ "Lösung: SELECT lieblingsgenre, COUNT(*) AS anzahl FROM nutzer GROUP BY lieblingsgenre ORDER BY anzahl DESC LIMIT 1": "الحل: <code>SELECT lieblingsgenre, COUNT(*) AS anzahl FROM nutzer GROUP BY lieblingsgenre ORDER BY anzahl DESC LIMIT 1</code>",
+ "Die durchschnittliche Dauer je Genre, gerundet auf ganze Sekunden. Zeig Genre und Dauer.": "<strong>متوسط المدة لكل نوع موسيقي</strong>، مقرّبًا إلى ثوانٍ كاملة. أظهر النوع والمدة.",
+ "Songs vor 2020 – wie viele davon je Genre? Zeig Genre und Anzahl.": "الأغاني <strong>قبل 2020</strong> – كم منها <strong>لكل نوع موسيقي</strong>؟ أظهر النوع والعدد.",
+ "Wie viele Stellen gibt es je Ort? Zeig Ort und Anzahl.": "كم مكان تدريب <strong>لكل مدينة</strong>؟ أظهر المدينة والعدد.",
+ "Durchschnittliche Vergütung je Ort, gerundet, die höchste zuerst. Zeig Ort und Durchschnitt, nenn ihn schnitt.": "<strong>متوسط الأجر لكل مدينة</strong>، مقرّبًا، الأعلى أولًا. أظهر المدينة والمتوسط، وسمِّه <code>schnitt</code>.",
+ "Wie viele freie Plätze gibt es je Abschluss zusammen? Zeig Abschluss und Summe.": "كم عدد <strong>الأماكن الشاغرة</strong> معًا <strong>لكل شهادة</strong>؟ أظهر الشهادة والمجموع.",
+ "Die höchste Vergütung je Abschluss. Zeig Abschluss und Vergütung.": "<strong>أعلى أجر لكل شهادة</strong>. أظهر الشهادة والأجر.",
+ "Nur Stellen mit freien Plätzen: Wie viele sind es je Ort? Zeig Ort und Anzahl.": "فقط أماكن التدريب <strong>التي فيها أماكن شاغرة</strong>: كم عددها <strong>لكل مدينة</strong>؟ أظهر المدينة والعدد.",
+ "Wie viele Stellen gibt es je Ausbildungsdauer? Zeig Dauer und Anzahl.": "كم مكان تدريب <strong>لكل مدة تدريب</strong>؟ أظهر المدة والعدد.",
+ "Wie viele Nutzer gibt es je Ort? Zeig Ort und Anzahl.": "كم مستخدمًا <strong>لكل مدينة</strong>؟ أظهر المدينة والعدد.",
+ "titel ist weder Gruppe noch Rechnung": "<code>titel</code> ليس مجموعة ولا حسابًا",
+ "Es zählt nur Zeilen, in denen „anzahl“ steht": "يعدّ فقط الصفوف التي فيها „anzahl“",
+ "Alle Songs, sortiert nach ihrem Genre": "كل الأغاني مرتبة حسب نوعها"
 }

@@ -209,5 +209,13 @@
  "Mehrere Zeilen: die Klammern mit Komma hintereinander.": "عدة صفوف: الأقواس متتالية مع فواصل.",
  "Lösung: INSERT INTO besitzer (vorname, wohnort) VALUES ('Ali', 'Erlangen'), ('Pia', 'Passau')": "الحل: <code>INSERT INTO besitzer (vorname, wohnort) VALUES ('Ali', 'Erlangen'), ('Pia', 'Passau')</code>",
  "Lösung: INSERT INTO arten (name, fell, kann_fliegen, lebt_im_wasser) VALUES ('Frettchen', 'ja', 'nein', 'nein'), ('Ente', 'nein', 'ja', 'ja')": "الحل: <code>INSERT INTO arten (name, fell, kann_fliegen, lebt_im_wasser) VALUES ('Frettchen', 'ja', 'nein', 'nein'), ('Ente', 'nein', 'ja', 'ja')</code>",
- "Du sagst der Datenbank:": "تقول لقاعدة البيانات:"
+ "Du sagst der Datenbank:": "تقول لقاعدة البيانات:",
+ "Die Spalte ist der Primärschlüssel der Tabelle": "العمود هو المفتاح الأساسي للجدول",
+ "Die Spalte zeigt auf besitzer.id": "العمود يشير إلى <code>besitzer.id</code>",
+ "tiere, sie ist am wichtigsten": "<code>tiere</code>، فهو الأهم",
+ "Ein Wert für die id": "قيمة للـ <code>id</code>",
+ "Sie ist unwichtig, niemand benutzt sie": "هو غير مهم، لا أحد يستخدمه",
+ "Die Datenbank vergibt die Nummer selbst": "قاعدة البيانات تعطي الرقم بنفسها",
+ "Es speichert das Tier trotzdem": "يحفظ الحيوان مع ذلك",
+ "Es meldet einen Fehler": "يعطي رسالة خطأ"
 }

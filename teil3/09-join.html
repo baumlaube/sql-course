@@ -28,11 +28,11 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/labor-extra.js?v=e94bd060f6"></script>
-<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
-<script src="../assets/bausteine.js?v=313e0c3830"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/labor-extra.js?v=f3e4d484cc"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=1f42610f18">
+<script src="../assets/bausteine.js?v=0591025c46"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/musik.js?v=c1bfd9240c"></script>
 <script src="../assets/daten/buecherei.js?v=c99f5e2d8a"></script>
 <script src="../assets/daten/pfoten.js?v=7b482f3862"></script>
@@ -169,7 +169,7 @@
   <!-- 6 · Selbst -->
   <section class="card" id="s6" data-tab="Jetzt du">
     <h2><span class="step-no">6</span> Jetzt du: Künstler und Labels <span class="chip">5 Minuten</span></h2>
-    <p>Jeder Künstler ist bei einer Plattenfirma. Die Chefin will eine Liste: <strong>jeder Künstler mit dem Namen seines Labels</strong>.</p>
+    <p>Jeder Künstler ist bei einer Plattenfirma (Label). Die Chefin will eine Liste: <strong>jeder Künstler mit dem Namen seines Labels</strong>.</p>
     <p class="rule"><strong>Vier Fragen vor jedem JOIN</strong><br>
       ① Was will ich wissen?<br>
       ② Welche Tabellen brauche ich? Die anderen streiche ich.<br>
@@ -296,14 +296,14 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
   });
   const ON_VERDREHT = { muster: /ON\s+\w+\.id\s*=\s*\w+\.id\b/i, text: "Du verbindest <code>id</code> mit <code>id</code>. Verbunden wird der Fremdschlüssel (z. B. <code>songs.kuenstler_id</code>) mit der <code>id</code> der anderen Tabelle." };
-  const OHNE_ON = { muster: /\bJOIN\s+\w+(?![\s\S]*\bON\b)/i, text: "Nach dem <code>JOIN</code> fehlt <code>ON</code>. Ohne <code>ON</code> wird jede Zeile mit jeder verbunden – darum so viele Zeilen." };
+  const OHNE_ON = { wenn: ({ res, sql }) => res.ok && /\bJOIN\s+\w+(?![\s\S]*\bON\b)/i.test(sql), text: "Nach dem <code>JOIN</code> fehlt <code>ON</code>. Ohne <code>ON</code> wird jede Zeile mit jeder verbunden – darum so viele Zeilen." };
   const IMMER = [ON_VERDREHT, OHNE_ON];
 
   L.tabelle($("tabs1"), { db: "musik", tabelle: "songs", offen: true });
   L.tabelle($("tabs1"), { db: "musik", tabelle: "kuenstler", offen: true });
 
   quiz($("wdh"), [
-    { q: "In <code>songs</code> steht <code>kuenstler_id = 4</code>. Was bedeutet das?", options: ["Der Song hat die Nummer 4", "Der Song ist vom Künstler, der in <code>kuenstler</code> die <code>id</code> 4 hat", "Der Künstler hat 4 Songs"], right: 1,
+    { q: "In <code>songs</code> steht <code>kuenstler_id = 4</code>. Was bedeutet das?", options: ["Der Song selbst hat die Nummer 4", "Der Song ist vom Künstler mit der <code>id</code> 4", "Der Künstler hat 4 Songs"], right: 1,
       miss: ["Die Nummer des Songs steht in <code>songs.id</code>.", null, "Das ist ein Verweis, keine Anzahl."], why: "<code>kuenstler_id</code> ist ein Fremdschlüssel: Er zeigt auf <code>kuenstler.id</code>." },
   ], { einzeln: true, onDone() { $("wdh2").hidden = false; } });
 
@@ -337,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loesung: "SELECT songs.titel, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id",
     fallen: [
       { muster: /songs\.id\s*=\s*kuenstler\.id/i, text: "So würde Song 1 mit Künstler 1 verbunden, Song 2 mit Künstler 2 … – das ist Zufall. Der Verweis steht in <code>songs.kuenstler_id</code>." },
-      { muster: /kuenstler\.name/i, text: "<code>kuenstler_id</code> ist eine Nummer – die passt zur <code>id</code>, nicht zum Namen." },
+      { muster: /=\s*kuenstler\.name/i, text: "<code>kuenstler_id</code> ist eine Nummer – die passt zur <code>id</code>, nicht zum Namen." },
       { muster: /kuenstler\.kuenstler_id/i, text: "Die Spalte <code>kuenstler_id</code> gibt es nur in <code>songs</code>. In <code>kuenstler</code> heißt die Nummer einfach <code>id</code>." },
       { muster: /songs\.titel\s*=/i, text: "Ein Titel passt zu keiner Spalte in <code>kuenstler</code>. Verbunden wird über die Nummer." },
     ],
@@ -378,11 +378,11 @@ document.addEventListener("DOMContentLoaded", () => {
     ok: "✔ Richtig – kürzer und genauso eindeutig." });
 
   kurzCheck($("quiz"), [
-    { q: "Was steht nach <code>ON</code>?", options: ["Welche Spalten man sehen will", "Welche Spalten zusammenpassen: Fremdschlüssel = id", "Eine Bedingung wie <code>jahr = 2025</code>"], right: 1,
+    { q: "Was steht nach <code>ON</code>?", options: ["Welche Spalten man im Ergebnis sehen will", "Welche Spalten zusammenpassen", "Eine Bedingung wie <code>jahr = 2025</code>"], right: 1,
       miss: ["Die Spalten stehen nach <code>SELECT</code>.", null, "Filter stehen nach <code>WHERE</code>."], why: "<code>ON</code> sagt, wie die Tabellen verbunden sind." },
-    { q: "Was passiert ohne <code>ON</code>?", options: ["Fehler", "Jede Zeile wird mit jeder verbunden", "Nur die erste Zeile kommt"], right: 1,
+    { q: "Was passiert ohne <code>ON</code>?", options: ["Die Datenbank meldet immer einen Fehler", "Jede Zeile wird mit jeder verbunden", "Nur die erste Zeile kommt"], right: 1,
       miss: ["SQLite meldet keinen Fehler – das macht es so gemein.", null, "Es kommen sogar viel mehr Zeilen."], why: "36 Songs · 12 Künstler = 432 Zeilen." },
-    { q: "<code>SELECT name FROM kuenstler JOIN labels ON …</code> meldet „ambiguous column name: name“. Warum?", options: ["Die Spalte <code>name</code> gibt es in beiden Tabellen", "Die Spalte gibt es gar nicht", "<code>name</code> ist verboten"], right: 0,
+    { q: "<code>SELECT name FROM kuenstler JOIN labels ON …</code> meldet „ambiguous column name: name“. Warum?", options: ["Die Spalte <code>name</code> gibt es in beiden Tabellen", "Die Spalte gibt es gar nicht", "Das Wort <code>name</code> ist als Spaltenname verboten"], right: 0,
       miss: [null, "Doch – sogar zweimal.", "Erlaubt ist es – nur nicht eindeutig."], why: "Mehrdeutig: Schreib <code>kuenstler.name</code> oder <code>labels.name</code>." },
     { q: "Welche ON-Bedingung ist richtig für Ausleihen und Leser?", options: ["<code>ON ausleihen.id = leser.id</code>", "<code>ON ausleihen.leser_id = leser.id</code>", "<code>ON ausleihen.leser_id = leser.nachname</code>"], right: 1,
       miss: ["Ausleihe 5 hätte dann zufällig Leser 5. Verbunden wird über den Fremdschlüssel.", null, "Eine Nummer passt nicht zu einem Namen."], why: "Fremdschlüssel <code>leser_id</code> = <code>leser.id</code>." },
@@ -418,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Zu jedem Song <strong>Titel, Genre und Künstlername</strong>.",
       loesung: "SELECT songs.titel, songs.genre, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id",
       hints: ["Lösung: <code>SELECT songs.titel, songs.genre, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id</code>"] },
-    { text: "Zu jedem Künstler <strong>Name und Stadt seines Labels</strong>.", nurTabellen: ["kuenstler", "labels"],
+    { text: "Zu jedem Künstler: <strong>sein Name</strong> und die <strong>Stadt</strong>, in der sein Label sitzt.", nurTabellen: ["kuenstler", "labels"],
       loesung: "SELECT kuenstler.name, labels.stadt FROM kuenstler JOIN labels ON kuenstler.label_id = labels.id",
       hints: ["Lösung: <code>SELECT kuenstler.name, labels.stadt FROM kuenstler JOIN labels ON kuenstler.label_id = labels.id</code>"] },
     { text: "Zu jedem Song <strong>Titel, Likes und Herkunft</strong> des Künstlers.",

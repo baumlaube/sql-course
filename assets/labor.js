@@ -117,9 +117,33 @@
     return null;
   }
 
+  /** Andere Spaltenreihenfolge mit eigenem Namen (z. B. COUNT(*) AS anzahl zuerst): Spalten über ihre Werte finden. */
+  function spaltenNachWerten(stud, ref) {
+    const n = ref.spalten.length;
+    if (stud.spalten.length !== n || n < 2 || n > 6 || !ref.zeilen.length || stud.zeilen.length !== ref.zeilen.length) return [];
+    const inhalt = (x, j) => x.zeilen.map((z) => wert(z[j])).sort().join("␟");
+    const s = stud.spalten.map((_, j) => inhalt(stud, j)), r = ref.spalten.map((_, j) => inhalt(ref, j));
+    const alle = [];
+    (function suche(map) {
+      if (map.length === n) { alle.push(map); return; }
+      s.forEach((x, i) => { if (!map.includes(i) && x === r[map.length]) suche([...map, i]); });
+    })([]);
+    return alle;
+  }
+
   function vergleichen(stud, ref, reihenfolge) {
     const map = spaltenAbbilden(stud, ref);
     if (!map) return { gleich: false, spalten: false };
+    const erst = vergleichenMit(map, stud, ref, reihenfolge);
+    if (erst.gleich) return erst;
+    for (const m of spaltenNachWerten(stud, ref)) {
+      const v = vergleichenMit(m, stud, ref, reihenfolge);
+      if (v.gleich) return v;
+    }
+    return erst;
+  }
+
+  function vergleichenMit(map, stud, ref, reihenfolge) {
     const sz = stud.zeilen.map((row) => zeileKey(map.map((i) => row[i])));
     const rz = ref.zeilen.map(zeileKey);
     const zaehle = (arr) => arr.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map());
@@ -147,6 +171,9 @@
     liste.forEach((x) => { const d = abstand(wort, x); if (d < bd) { bd = d; best = x; } });
     return bd <= Math.max(1, Math.floor(wort.length / 3)) ? best : null;
   }
+
+  /** Erstes Wort des Befehls: SELECT, INSERT, UPDATE, DELETE, CREATE … */
+  const befehl = (sql) => ((String(sql).match(/^\s*([a-z]+)/i) || [])[1] || "").toUpperCase();
 
   function ohneTexte(sql) { return sql.replace(/'[^']*'/g, "''"); }
 
@@ -199,6 +226,10 @@
     }
     if ((r = msg.match(/near "(.*)": syntax error/))) {
       const t = r[1], tu = t.toUpperCase(), s = ohneTexte(sql);
+      const bau = { CREATE: "CREATE TABLE tabelle (spalte1 TEXT, spalte2 INTEGER)", INSERT: "INSERT INTO tabelle (spalte1, spalte2) VALUES (wert1, wert2)",
+        UPDATE: "UPDATE tabelle SET spalte = wert WHERE bedingung", DELETE: "DELETE FROM tabelle WHERE bedingung" }[befehl(sql)];
+      if (bau) return T(`SQL versteht die Stelle bei ${code(t)} nicht. Prüfe Schreibweise, Kommas und Klammern. So ist der Befehl gebaut:`) + ` <code>${bau}</code>`;
+      if (/\bJOIN\s+\w+(?![\s\S]*\bON\b)/i.test(s)) return T("Nach <code>JOIN</code> und dem Tabellennamen fehlt <code>ON</code>.");
       if (tu === "FROM" && /,\s*FROM/i.test(s)) return T("Vor <code>FROM</code> steht ein Komma zu viel. Das Komma steht nur <strong>zwischen</strong> zwei Spalten.");
       if (/^\s*SELECT\s+FROM/i.test(s)) return T("Nach <code>SELECT</code> fehlt, <strong>was</strong> du sehen willst: Spaltennamen oder <code>*</code>.");
       if (/\bWHERE\b[\s\S]*\bFROM\b/i.test(s)) return T("Die Reihenfolge stimmt nicht. Es heißt immer: <code>SELECT …</code> <code>FROM …</code> <code>WHERE …</code>");
@@ -375,7 +406,7 @@
     /* --- Eingabe je nach Modus --- */
     function baueFrei() {
       codeBox.innerHTML = `<textarea class="labor-eingabe" rows="${o.zeilen || 3}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"
-        aria-label="${T("SQL-Abfrage")}" placeholder="SELECT …"></textarea><div class="labor-bausteine" aria-label="${T("Bausteine zum Antippen")}"></div>`;
+        aria-label="${T("SQL-Abfrage")}" placeholder="${o.zustand ? "…" : "SELECT …"}"></textarea><div class="labor-bausteine" aria-label="${T("Bausteine zum Antippen")}"></div>`;
       const ta = codeBox.querySelector("textarea");
       ta.value = o.sql || "";
       holeSQL = () => ta.value;
@@ -503,10 +534,21 @@
       const leerFeld = modus === "luecke" && [...codeBox.querySelectorAll(".luecke")].some((f) => !f.value.trim());
       if (leerFeld) { zeige(T("Füll zuerst alle gelben Lücken aus."), "hint"); return; }
       const t0 = performance.now();
+      // Erst mit SELECT nachschauen, dann ändern: Das ist erwünscht und kein Fehler.
+      if (o.zustand && befehl(sql) === "SELECT" && !/\b(INSERT|UPDATE|DELETE|CREATE|DROP)\b/i.test(ohneTexte(sql))) {
+        const nur = ausfuehren(SQL, o.db, sql);
+        erg.hidden = !nur.ok;
+        if (nur.ok) {
+          erg.innerHTML = `<p class="labor-erg-t">${T("Ergebnis")}</p>` + ergebnisHTML(nur);
+          zeige(T("Mit <code>SELECT</code> hast du nur nachgeschaut. Geändert ist noch nichts. Sind das die richtigen Zeilen? Dann kommt jetzt der eigentliche Befehl."), "info");
+        } else zeige("✘ " + T(fehlerText(nur.fehler, sql, m)), "hint");
+        melden(nur, null);
+        return;
+      }
       const res = o.zustand ? ausfuehrenZustand(SQL, o.db, sql, o.zustand) : ausfuehren(SQL, o.db, sql, !!o.zeit);
       const ms = Math.max(1, Math.round(res.ms != null ? res.ms : performance.now() - t0));
       erg.hidden = !res.ok;
-      if (res.ok && res.zustand) erg.innerHTML = `<p class="labor-erg-t">${res.geaendert === 1 ? T("1 Zeile geändert – so sieht die Tabelle jetzt aus") : T(`${res.geaendert} Zeilen geändert – so sieht die Tabelle jetzt aus`)}</p>` + ergebnisHTML(res);
+      if (res.ok && res.zustand) erg.innerHTML = `<p class="labor-erg-t">${befehl(sql) === "CREATE" ? T("So ist die Tabelle jetzt aufgebaut") : res.geaendert === 1 ? T("1 Zeile geändert – so sieht die Tabelle jetzt aus") : T(`${res.geaendert} Zeilen geändert – so sieht die Tabelle jetzt aus`)}</p>` + ergebnisHTML(res);
       else if (res.ok) erg.innerHTML = `<p class="labor-erg-t">${T("Ergebnis")}</p>` + ergebnisHTML(res)
         + (o.zeit ? `<p class="labor-zeit">⚡ ${T(`Die Datenbank hat dafür ${ms} Millisekunden gebraucht.`)}</p>` : "");
       if (!o.loesung && !o.pruefe) {           // nur ausprobieren
@@ -545,6 +587,10 @@
       const ref = o.loesung ? lauf(o.loesung) : null;
       if (ref && !ref.ok) return "Interner Fehler in der Musterlösung: " + esc(ref.fehler);   // nur für die Lehrkraft
       const cmp = res.ok && ref ? vergleichen(res, ref, !!o.reihenfolge) : null;
+      // JOIN ohne ON geht vor: Sonst raten die Schüler an der falschen Stelle
+      const jo = ohneTexte(sql);
+      if (res.ok && !(cmp && cmp.gleich) && /\bJOIN\b/i.test(jo) && !/\bON\b|\bUSING\b|\bNATURAL\b|\w\.\w+\s*=\s*\w+\.\w/i.test(jo))
+        return T(`Ohne <code>ON</code> verbindet SQL <strong>jede</strong> Zeile mit <strong>jeder</strong> – darum so viele Zeilen (${res.zeilen.length}). Sag mit <code>ON</code>, welche Spalten zusammenpassen.`);
       if (o.pruefe) {
         const p = o.pruefe({ sql, res, ref, cmp, ohneTexte: ohneTexte(sql) });
         if (p === true || typeof p === "string") return p;
@@ -566,6 +612,9 @@
       const doppelt = sql.match(/"([^"]*)"/);
       if (doppelt && m.texte.has(doppelt[1]) && !Object.values(m.tabellen).flat().some((c) => c.name === doppelt[1]))
         return T(`Fast! Für Text nimmt man in SQL das <strong>einfache</strong> Anführungszeichen: <code>'${esc(doppelt[1])}'</code> (auf der Tastatur: Shift + #).`);
+      // immer: Das Ergebnis stimmt nur zufällig (z. B. >= statt >, aber kein Wert liegt genau auf der Grenze)
+      const zufall = cmp && cmp.gleich && (o.fallen || []).find((f) => f.immer && f.muster.test(sql));
+      if (zufall) return zufall.text;
       if (cmp && cmp.gleich) return true;
       for (const f of o.fallen || []) {        // geplante Stolpersteine
         if (f.muster && f.muster.test(sql)) return f.text;
@@ -584,18 +633,23 @@
         if (fremd) return T(`<code>${esc(fremd)}</code> steht weder in <code>GROUP BY</code> noch in einer Rechnung. Welcher Wert soll für eine ganze Gruppe dastehen? Nimm die Spalte heraus – oder gruppiere auch nach ihr.`);
       }
       if (o.zustand && ref) {
-        const r0 = ohneTexte(sql);
-        if (/\b(UPDATE|DELETE)\b/i.test(r0) && !/\bWHERE\b/i.test(r0))
+        const ist = befehl(sql), soll = befehl(o.loesung), mitWhere = /\bWHERE\b/i.test(ohneTexte(sql));
+        if (ist !== soll) return T(`Für diese Aufgabe brauchst du den Befehl <code>${soll}</code>.`);
+        if (soll === "CREATE") return aufbauPruefen(res, ref);
+        if (soll === "INSERT") {
+          if (res.geaendert !== ref.geaendert) return T(`Eingefügte Zeilen: ${res.geaendert}. Richtig wären: ${ref.geaendert}.`);
+          return T("Die Zeile ist drin, aber etwas stimmt noch nicht. Vergleich jeden Wert mit der Aufgabe. Stehen die Werte in derselben Reihenfolge wie die Spalten?");
+        }
+        if (!mitWhere && /\bWHERE\b/i.test(ohneTexte(o.loesung)))
           return T(`Stopp – <code>WHERE</code> vergessen! Das hat <strong>alle ${res.geaendert} Zeilen</strong> erwischt. Zum Glück ist das hier nur eine Übungskopie.`);
         if (res.geaendert === 0) return T("Es wurde keine Zeile geändert. Passt die Bedingung nach <code>WHERE</code> genau?");
         if (res.geaendert > ref.geaendert) return T(`Es wurden ${res.geaendert} Zeilen geändert, richtig wären ${ref.geaendert}. Deine Bedingung trifft zu viele.`);
         if (res.geaendert < ref.geaendert) return T(`Es wurden ${res.geaendert} Zeilen geändert, richtig wären ${ref.geaendert}. Deine Bedingung trifft zu wenige.`);
-        return T("Gleich viele Zeilen geändert – aber die Tabelle sieht noch anders aus. Prüf die neuen Werte nach <code>SET</code> bzw. in <code>VALUES</code>.");
+        if (soll === "DELETE") return T("Gleich viele Zeilen gelöscht, aber nicht die richtigen. Prüf die Bedingung nach <code>WHERE</code>.");
+        return T("Gleich viele Zeilen geändert, aber die Tabelle sieht noch anders aus. Prüf die Bedingung und den neuen Wert nach <code>SET</code>.");
       }
       // JOIN-typische Fehler
       const rs = ohneTexte(sql);
-      if (/\bJOIN\b/i.test(rs) && !/\bON\b/i.test(rs))
-        return T(`Ohne <code>ON</code> verbindet SQL <strong>jede</strong> Zeile mit <strong>jeder</strong> – darum so viele Zeilen (${res.zeilen.length}). Sag mit <code>ON</code>, welche Spalten zusammenpassen.`);
       const on = rs.match(/\bON\s+(\w+)\.(\w+)\s*=\s*(\w+)\.(\w+)/i);
       if (on && ref && !(cmp && cmp.gleich)) {
         if (on[2].toLowerCase() === "id" && on[4].toLowerCase() === "id")
@@ -605,6 +659,25 @@
       }
       if (!ref) return T("Noch nicht.");
       return diagnose(sql, res, ref, cmp);
+    }
+
+    /** CREATE TABLE: Aufbau (Spalte, Typ, Primärschlüssel, Verweis) mit der Lösung vergleichen und den ersten Unterschied nennen. */
+    function aufbauPruefen(res, ref) {
+      const name = (o.loesung.match(/CREATE\s+TABLE\s+(\w+)/i) || [])[1] || "";
+      if (!res.zeilen.length) return T(`Es gibt noch keine Tabelle <code>${esc(name)}</code>. Heißt deine Tabelle genau so?`);
+      const ist = new Map(res.zeilen.map((z) => [String(z[0]).toLowerCase(), z])), soll = new Map(ref.zeilen.map((z) => [String(z[0]).toLowerCase(), z]));
+      for (const [k, z] of soll) {
+        const h = ist.get(k), sp = `<code>${esc(z[0])}</code>`;
+        if (!h) return T(`Es fehlt noch die Spalte ${sp}.`);
+        if (!h[1]) return T(`Die Spalte ${sp} hat noch keinen Datentyp. Er steht direkt hinter dem Namen: <code>TEXT</code>, <code>INTEGER</code> oder <code>REAL</code>.`);
+        if (h[1] !== z[1]) return T(`Der Datentyp der Spalte ${sp} passt noch nicht. Lies nach, was darin stehen soll.`);
+        if (z[2] && !h[2]) return T(`${sp} soll der Primärschlüssel sein. Dafür fehlt noch <code>PRIMARY KEY</code>.`);
+        if (!z[2] && h[2]) return T(`${sp} soll kein Primärschlüssel sein.`);
+        if (z.length > 3 && z[3] !== h[3]) return T(`${sp} soll ein Fremdschlüssel sein. Dafür fehlt noch der Verweis: <code>REFERENCES ${esc(z[3] || "")}(id)</code>.`);
+      }
+      const extra = [...ist.keys()].find((k) => !soll.has(k));
+      if (extra) return T(`Die Spalte <code>${esc(extra)}</code> ist nicht gefragt.`);
+      return T("Der Aufbau der Tabelle stimmt noch nicht. Vergleich jede Spalte mit der Aufgabe.");
     }
 
     function diagnose(sql, res, ref, cmp) {
@@ -627,6 +700,8 @@
       if (!/\bWHERE\b/i.test(ohneTexte(sql)) && o.where !== false && /\bWHERE\b/i.test(o.loesung)) return T(`Du bekommst alle ${n} Zeilen. Es fehlt noch die Bedingung mit <code>WHERE</code>.`);
       if (n === 1 && r === 1 && res.spalten.length === 1 && ref.spalten.length === 1)
         return T("Das Ergebnis ist ein einzelner Wert – aber noch nicht der richtige. Prüf die Rechenfunktion, die Spalte und die Bedingung.");
+      if (n === r && !/\bWHERE\b/i.test(ohneTexte(sql) + ohneTexte(o.loesung)))
+        return T(`Gleich viele Zeilen (${n}), aber andere Werte. Zeigst du die richtigen Spalten?`);
       if (n === r) return T(`Gleich viele Zeilen (${n}), aber nicht die richtigen. Vergleich deine Bedingung genau mit der Aufgabe.`);
       if (cmp.zuviel === 0) return T(`Es fehlen noch Zeilen: Du hast ${n}, richtig wären ${r}. Ist dein Vergleich zu streng – zum Beispiel <code>&gt;</code> statt <code>&gt;=</code>?`);
       if (cmp.fehlen === 0) return T(`Zu viele Zeilen: Du hast ${n}, richtig wären ${r}. Ist dein Vergleich zu großzügig?`);

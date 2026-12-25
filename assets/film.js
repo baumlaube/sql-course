@@ -424,6 +424,12 @@
       $(".film-vor").disabled = akt >= o.schritte.length - 1;
     }
 
+    // Wer außerhalb des Films weiterarbeitet, pausiert ihn – sonst bliebe die Seite blass.
+    ["pointerdown", "focusin"].forEach((ev) => document.addEventListener(ev, (e) => {
+      if (!document.body.classList.contains("film-kino") || e.target === document.documentElement || el.contains(e.target) || $(".film-buehne").hidden) return;
+      if (laeuft) $(".film-pause").click();
+      document.body.classList.remove("film-kino");
+    }));
     $(".film-los").addEventListener("click", () => {
       $(".film-start").hidden = true;
       $(".film-buehne").hidden = false;

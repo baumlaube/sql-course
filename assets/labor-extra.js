@@ -109,7 +109,7 @@
       t.spalten.forEach((c, i) => {
         const y = t.y + KH + 16 + i * ZH;
         const zeichen = c.pk ? "🔑 " : c.fk ? "→ " : "";
-        svg += `<text x="${t.x + 10}" y="${y}" class="er-spalte${c.pk ? " pk" : ""}${c.fk ? " fk" : ""}">${esc(zeichen + c.name)}${c.fk ? `<tspan class="er-fkziel"> (${esc(c.fk)})</tspan>` : ""}</text>`;
+        svg += `<text x="${t.x + 10}" y="${y}" class="er-spalte${c.pk ? " pk" : ""}${c.fk ? " fk" : ""}">${esc(zeichen + c.name)}${c.fk && (c.name.length + 2) * 8.2 + (c.fk.length + 3) * 7 < B - 14 ? `<tspan class="er-fkziel"> (${esc(c.fk)})</tspan>` : ""}</text>`;
       });
       svg += "</g>";
     });

@@ -55,5 +55,14 @@
  "Haupttabelle ist bestellungen, dazu kommt gerichte. Verbindung: bestellungen.gericht_id = gerichte.id": "The main table is <code>bestellungen</code>, <code>gerichte</code> is added. Connection: <code>bestellungen.gericht_id = gerichte.id</code>",
  "Lösung: SELECT bestellungen.menge, gerichte.name FROM bestellungen JOIN gerichte ON bestellungen.gericht_id = gerichte.id": "Solution: <code>SELECT bestellungen.menge, gerichte.name FROM bestellungen JOIN gerichte ON bestellungen.gericht_id = gerichte.id</code>",
  "Haupttabelle ist stunden, dazu kommt schueler. Verbindung: stunden.schueler_id = schueler.id": "The main table is <code>stunden</code>, <code>schueler</code> is added. Connection: <code>stunden.schueler_id = schueler.id</code>",
- "Lösung: SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id": "Solution: <code>SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id</code>"
+ "Lösung: SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id": "Solution: <code>SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id</code>",
+ "Zeig für jede Stunde den Vornamen des Schülers und den Nachnamen des Lehrers.": "Show the student's first name and the teacher's last name for every lesson.",
+ "Zeig für jede Gitarrenstunde den Vor- und Nachnamen des Schülers.": "Show the student's first and last name for every <strong>Gitarre</strong> (guitar) lesson.",
+ "Zeig für jede Stunde von Schülern aus Talheim den Vornamen und den Wochentag.": "Show the first name and the weekday for every lesson of students from <strong>Talheim</strong>.",
+ "Zeig für jede Bestellung mit einem Dessert das Datum und das Gericht.": "Show the date and the dish for every order with a <strong>Dessert</strong>.",
+ "Wie viele Stunden stehen für jeden Lehrer in der Datenbank? Zeig Nachname des Lehrers und Anzahl.": "How many lessons are in the database for <strong>each teacher</strong>? Show the teacher's last name and the number.",
+ "Welche Pizzen wurden aus dem Stadtteil Nordend bestellt? Zeig Datum und Gericht.": "Which <strong>pizzas</strong> (category <strong>Pizza</strong>) were ordered from the district <strong>Nordend</strong>? Show date and dish.",
+ "Zeig für jede Stunde von Amira Haddad den Vor- und Nachnamen des Lehrers.": "Show the teacher's first and last name for every lesson of <strong>Amira Haddad</strong>.",
+ "Zeig für jede Stunde am Freitag den Vornamen des Schülers und das Instrument.": "Show the student's first name and the instrument for every lesson on <strong>Freitag</strong> (Friday).",
+ "Zeig für jede Bestellung, die noch unterwegs ist, den Namen des Gerichts.": "Show the name of the dish for every order that is <strong>still on the way</strong>."
 }

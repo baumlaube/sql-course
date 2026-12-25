@@ -169,5 +169,21 @@
  "Ganze Jahre, keine Kommastelle.": "سنوات كاملة، بلا فاصلة عشرية.",
  "Er muss zur id passen – und die ist eine ganze Zahl.": "يجب أن يناسب <code>id</code> – وهو عدد صحيح.",
  "Hier gibt es eine Kommastelle.": "هنا توجد فاصلة عشرية.",
- "✔ Richtig. Wörter und Datum: TEXT. Ganze Zahlen und IDs: INTEGER. Kommazahlen: REAL.": "✔ صحيح. الكلمات والتاريخ: <code>TEXT</code>. الأعداد الصحيحة والمعرّفات: <code>INTEGER</code>. الأعداد العشرية: <code>REAL</code>."
+ "✔ Richtig. Wörter und Datum: TEXT. Ganze Zahlen und IDs: INTEGER. Kommazahlen: REAL.": "✔ صحيح. الكلمات والتاريخ: <code>TEXT</code>. الأعداد الصحيحة والمعرّفات: <code>INTEGER</code>. الأعداد العشرية: <code>REAL</code>.",
+ "Räum Kathis Plan auf: Drei Tabellen statt einer. Wohin gehört jede Spalte? Jede der drei Tabellen hat schon ihre eigene id.": "<strong>رتّب خطة كاتي:</strong> ثلاثة جداول بدل جدول واحد. أين يكون كل عمود؟ لكل جدول من الثلاثة <code>id</code> خاص به من قبل.",
+ "→ _idFremdschlüssel stehen auf der n-Seite. Der Name sagt, wohin sie zeigen: besitzer_id zeigt auf besitzer.": "<span class=\"badge basis\">→ _id</span><span>المفاتيح الأجنبية تكون في جهة n. الاسم يقول إلى أين تشير: <code>besitzer_id</code> يشير إلى <code>besitzer</code>.</span>",
+ "DatentypTEXT für Wörter und alles, womit man nicht rechnet (Datum, Telefonnummer), INTEGER für ganze Zahlen und IDs, REAL für Kommazahlen.": "<span class=\"badge basis\">نوع البيانات</span><span><code>TEXT</code> للكلمات ولكل ما لا نحسب به (التاريخ، رقم الهاتف)، <code>INTEGER</code> للأعداد الصحيحة والـ ID، <code>REAL</code> للأعداد العشرية.</span>",
+ "hobby (des Tiers)": "<code>hobby</code> (للحيوان)",
+ "Eine Zeile": "صف واحد",
+ "Vier Zeilen": "أربعة صفوف",
+ "Gar keine Zeile": "لا صف على الإطلاق",
+ "Eine Zwischentabelle mit zwei Fremdschlüsseln": "جدول وسيط فيه مفتاحان أجنبيان",
+ "1:1, jedes Tier hat genau einen Like": "1:1، لكل حيوان إعجاب واحد بالضبط",
+ "1:n, und zwar gleich zweimal": "1:n، وذلك مرتين",
+ "Wenn A B mag und B A mag": "إذا A يحب B <strong>و</strong> B يحب A",
+ "Frau Yilmaz hat vier Tiere in der Börse. Sie bekommt eine neue Telefonnummer. Wie viele Zeilen muss man ändern?": "السيدة يلماز لها أربعة حيوانات في المنصة. حصلت على رقم هاتف جديد. كم صفًا يجب أن نغيّر؟",
+ "Vergisst man eine Zeile, stimmen die Daten nicht mehr. Darum: Die Besitzer gehören in eine eigene Tabelle, die Tiere verweisen mit besitzer_id darauf.": "إذا نسينا صفًا واحدًا، لا تعود البيانات صحيحة. لذلك: المالكون يكونون في جدول خاص، والحيوانات تشير إليه بـ <code>besitzer_id</code>.",
+ "Wenn Tier A Tier B mag, das reicht schon": "إذا أحب الحيوان A الحيوان B، فهذا يكفي",
+ "Wenn Tier A Tier B mag und Tier B auch Tier A": "إذا أحب الحيوان A الحيوان B <strong>و</strong>أحب الحيوان B أيضًا الحيوان A",
+ "Frau Yilmaz hat vier Tiere in der Börse. Sie bekommt eine neue Telefonnummer. Wie viele Zeilen muss man in Kathis Tabelle ändern?": "السيدة يلماز لها أربعة حيوانات في المنصة. حصلت على رقم هاتف جديد. كم صفًا يجب أن نغيّر في جدول كاتي؟"
 }

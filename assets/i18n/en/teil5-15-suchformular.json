@@ -138,5 +138,19 @@
  "Gerade nach WHERE stehen die Platzhalter.": "The placeholders are exactly after <code>WHERE</code>.",
  "Mit der Zahl der Tabellen hat das nichts zu tun.": "It has nothing to do with the number of tables.",
  "Mit Sortieren hat das nichts zu tun.": "It has nothing to do with sorting.",
- "Platzhalter wie :wohnort werden beim Suchen mit der Eingabe gefüllt.": "Placeholders like <code>:wohnort</code> are filled with the input when you search."
+ "Platzhalter wie :wohnort werden beim Suchen mit der Eingabe gefüllt.": "Placeholders like <code>:wohnort</code> are filled with the input when you search.",
+ "Nur Hobbys, die genau „gras“ heißen": "Only hobbies that are exactly “gras”",
+ "Weil man dann beim Schreiben schneller tippt": "Because then you type faster",
+ "Weil sie so für jede Eingabe passt": "Because that way it fits every input",
+ "Sie ist bunter und sieht besser aus": "It is more colourful and looks better",
+ "Man kann nur wählen, was es gibt": "You can only choose what exists",
+ "Alle Tiere": "All animals",
+ "Eine neue Tabelle nur für die Suche": "A new table just for the search",
+ "Jemand könnte SQL-Befehle eintippen": "Someone could type in SQL commands",
+ "Eine Abfrage mit Platzhaltern": "A query with placeholders",
+ "Nichts, denn kein Nutzer heißt so": "Nothing, because no user has that name",
+ "Das Login zeigt alle 24 Konten": "The login shows all 24 accounts",
+ "Eingaben über Platzhalter übergeben": "Pass inputs through placeholders",
+ "Großbuchstaben im Passwort verbieten": "Forbid capital letters in the password",
+ "Die Eingabe wurde Teil des SQL-Befehls: '1'='1' ist immer wahr. Das heißt SQL-Injection – eine der häufigsten Sicherheitslücken.": "The input became part of the SQL command: <code>'1'='1'</code> is always true. This is called <strong>SQL injection</strong> – one of the most common security holes."
 }

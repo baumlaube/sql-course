@@ -236,5 +236,16 @@
  "Holt zu jedem Song seinen Künstler.": "Gets the artist for every song.",
  "Welche Tabelle kommt in dieser Zeile neu dazu?": "Which table is newly added in this line?",
  "Holt zu jedem Künstler sein Label.": "Gets the label for every artist.",
- "✔ Richtig! Jeder JOIN holt eine Tabelle dazu – über den Fremdschlüssel der Tabelle davor.": "✔ Correct! Each <code>JOIN</code> adds one table – using the foreign key of the table before."
+ "✔ Richtig! Jeder JOIN holt eine Tabelle dazu – über den Fremdschlüssel der Tabelle davor.": "✔ Correct! Each <code>JOIN</code> adds one table – using the foreign key of the table before.",
+ "Jetzt du: Die Chefin fragt: „Wie viele Likes hat jedes Label insgesamt? Das mit den meisten Likes zuerst.“ Zeig den Labelnamen und die Summe.": "<strong>Your turn:</strong> The boss asks: <em>“How many likes does each label have in total? The one with the most likes first.”</em> Show the label name and the total.",
+ "Die Summen stimmen – jetzt noch sortieren: das Label mit den meisten Likes zuerst.": "The totals are right – now sort them: the label with the most likes first.",
+ "Wie viele Songs gibt es je Herkunftsland? Zeig Land und Anzahl.": "How many songs are there <strong>per country of origin</strong>? Show country and number.",
+ "Wie viele Songs hat jedes Label? Zeig Label und Anzahl.": "How many songs does <strong>each label</strong> have? Show label and number.",
+ "Der Song mit den meisten Likes: Titel, Künstlername und Label.": "The song with the <strong>most likes</strong>: title, artist name and label.",
+ "Wie oft wurde jedes Genre ausgeliehen? Zeig Genre und Anzahl.": "How often was <strong>each genre</strong> borrowed? Show genre and number.",
+ "Partnersuche: alle Tiere mit Fell, die Freundschaft suchen: Tiername, Art und Wohnort des Besitzers. (Drei Tabellen!)": "Finding a partner: all animals <strong>with fur</strong> that are looking for <strong>Freundschaft</strong> (friendship): animal name, species and the owner's town. (Three tables!)",
+ "Beide werden zusammengezählt": "Both are counted together",
+ "Jeder bekommt seine eigene Zeile": "Each one gets their own row",
+ "Ausleihen, die noch nicht zurück sind": "Loans that are not back yet",
+ "Lösung: SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Freundschaft' AND arten.fell = 'ja'": "Solution: <code>SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Freundschaft' AND arten.fell = 'ja'</code>"
 }

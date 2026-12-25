@@ -169,5 +169,21 @@
  "Ganze Jahre, keine Kommastelle.": "Whole years, no decimal places.",
  "Er muss zur id passen – und die ist eine ganze Zahl.": "It has to match the <code>id</code> – and that is a whole number.",
  "Hier gibt es eine Kommastelle.": "This one has a decimal place.",
- "✔ Richtig. Wörter und Datum: TEXT. Ganze Zahlen und IDs: INTEGER. Kommazahlen: REAL.": "✔ Right. Words and dates: <code>TEXT</code>. Whole numbers and IDs: <code>INTEGER</code>. Decimal numbers: <code>REAL</code>."
+ "✔ Richtig. Wörter und Datum: TEXT. Ganze Zahlen und IDs: INTEGER. Kommazahlen: REAL.": "✔ Right. Words and dates: <code>TEXT</code>. Whole numbers and IDs: <code>INTEGER</code>. Decimal numbers: <code>REAL</code>.",
+ "Räum Kathis Plan auf: Drei Tabellen statt einer. Wohin gehört jede Spalte? Jede der drei Tabellen hat schon ihre eigene id.": "<strong>Clean up Kathi's plan:</strong> three tables instead of one. Where does each column belong? Each of the three tables already has its own <code>id</code>.",
+ "→ _idFremdschlüssel stehen auf der n-Seite. Der Name sagt, wohin sie zeigen: besitzer_id zeigt auf besitzer.": "<span class=\"badge basis\">→ _id</span><span>Foreign keys are on the n side. The name says where they point: <code>besitzer_id</code> points to <code>besitzer</code>.</span>",
+ "DatentypTEXT für Wörter und alles, womit man nicht rechnet (Datum, Telefonnummer), INTEGER für ganze Zahlen und IDs, REAL für Kommazahlen.": "<span class=\"badge basis\">Data type</span><span><code>TEXT</code> for words and everything you do not calculate with (date, phone number), <code>INTEGER</code> for whole numbers and IDs, <code>REAL</code> for decimal numbers.</span>",
+ "hobby (des Tiers)": "<code>hobby</code> (of the animal)",
+ "Eine Zeile": "One row",
+ "Vier Zeilen": "Four rows",
+ "Gar keine Zeile": "No row at all",
+ "Eine Zwischentabelle mit zwei Fremdschlüsseln": "A linking table with two foreign keys",
+ "1:1, jedes Tier hat genau einen Like": "1:1, every animal has exactly one like",
+ "1:n, und zwar gleich zweimal": "1:n, and in fact twice",
+ "Wenn A B mag und B A mag": "If A likes B <strong>and</strong> B likes A",
+ "Frau Yilmaz hat vier Tiere in der Börse. Sie bekommt eine neue Telefonnummer. Wie viele Zeilen muss man ändern?": "Frau Yilmaz has four animals on the site. She gets a new phone number. How many rows have to be changed?",
+ "Vergisst man eine Zeile, stimmen die Daten nicht mehr. Darum: Die Besitzer gehören in eine eigene Tabelle, die Tiere verweisen mit besitzer_id darauf.": "If you forget one row, the data is no longer right. So the owners belong in their own table, and the animals refer to it with <code>besitzer_id</code>.",
+ "Wenn Tier A Tier B mag, das reicht schon": "If animal A likes animal B, that is already enough",
+ "Wenn Tier A Tier B mag und Tier B auch Tier A": "If animal A likes animal B <strong>and</strong> animal B likes animal A too",
+ "Frau Yilmaz hat vier Tiere in der Börse. Sie bekommt eine neue Telefonnummer. Wie viele Zeilen muss man in Kathis Tabelle ändern?": "Frau Yilmaz has four animals on the site. She gets a new phone number. How many rows have to be changed in Kathi's table?"
 }

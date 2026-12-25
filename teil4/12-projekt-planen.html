@@ -27,12 +27,12 @@
 <script src="../assets/i18n.js?v=9b66a99a09" data-page="teil4-12-projekt-planen" data-langs="de en ar"></script>
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
-<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
-<script src="../assets/bausteine.js?v=313e0c3830"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=1f42610f18">
+<script src="../assets/bausteine.js?v=0591025c46"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/labor-extra.js?v=e94bd060f6"></script>
-<script src="../assets/projekt.js?v=35eb603fae"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/labor-extra.js?v=f3e4d484cc"></script>
+<script src="../assets/projekt.js?v=a13968369d"></script>
 <script src="../assets/daten/pfoten.js?v=7b482f3862"></script>
 </head>
 <body>
@@ -125,7 +125,7 @@
     <pre class="sql">tiere (id, name, art, besitzer_name, besitzer_wohnort, besitzer_telefon, hobby)</pre>
     <div id="q2"></div>
     <div id="aufraeumen2" hidden>
-      <p><strong>Räum Kathis Plan auf:</strong> Drei Tabellen statt einer. Wohin gehört jede Spalte?</p>
+      <p><strong>Räum Kathis Plan auf:</strong> Drei Tabellen statt einer. Wohin gehört jede Spalte? Jede der drei Tabellen hat schon ihre eigene <code>id</code>.</p>
       <div id="sort2"></div>
     </div>
   </section>
@@ -136,8 +136,8 @@
     <ul class="tasks">
       <li><span class="badge basis">Tabellen</span><span>Jede Sache bekommt ihre eigene Tabelle (Tiere, Besitzer, Arten). Namen klein, ohne Leerzeichen und Umlaute: <code>tiere</code>, <code>besitzer</code>.</span></li>
       <li><span class="badge basis">🔑 id</span><span>Jede Tabelle hat einen Primärschlüssel <code>id</code>.</span></li>
-      <li><span class="badge basis">→ _id</span><span>Fremdschlüssel stehen auf der n-Seite und heißen wie die Tabelle, auf die sie zeigen: <code>besitzer_id</code>.</span></li>
-      <li><span class="badge basis">Datentyp</span><span><code>TEXT</code> für Wörter, <code>INTEGER</code> für ganze Zahlen und IDs, <code>REAL</code> für Kommazahlen.</span></li>
+      <li><span class="badge basis">→ _id</span><span>Fremdschlüssel stehen auf der n-Seite. Der Name sagt, wohin sie zeigen: <code>besitzer_id</code> zeigt auf <code>besitzer</code>.</span></li>
+      <li><span class="badge basis">Datentyp</span><span><code>TEXT</code> für Wörter und alles, womit man nicht rechnet (Datum, Telefonnummer), <code>INTEGER</code> für ganze Zahlen und IDs, <code>REAL</code> für Kommazahlen.</span></li>
     </ul>
     <p><strong>Probier die Regel zum Datentyp:</strong> Welcher Typ passt zu welcher Spalte?</p>
     <div id="typen3"></div>
@@ -231,17 +231,17 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   quiz($("q2"), [
-    { q: "Frau Yilmaz hat vier Tiere in der Börse. Was passiert, wenn sie eine neue Telefonnummer bekommt?",
-      options: ["Man ändert eine Zeile", "Man muss vier Zeilen ändern – vergisst man eine, stimmt die Nummer nicht mehr", "Nichts"], right: 1,
+    { q: "Frau Yilmaz hat vier Tiere in der Börse. Sie bekommt eine neue Telefonnummer. Wie viele Zeilen muss man in Kathis Tabelle ändern?",
+      options: ["Eine Zeile", "Vier Zeilen", "Gar keine Zeile"], right: 1,
       miss: ["Ihr Name, Wohnort und Telefon stehen bei jedem ihrer Tiere – vier Mal.", null, "Doch – die Nummer steht an vier Stellen."],
-      why: "Doppelte Daten: Die Besitzer gehören in eine eigene Tabelle, die Tiere verweisen mit <code>besitzer_id</code> darauf." },
+      why: "Vergisst man eine Zeile, stimmen die Daten nicht mehr. Darum: Die Besitzer gehören in eine eigene Tabelle, die Tiere verweisen mit <code>besitzer_id</code> darauf." },
   ], { onDone() { $("aufraeumen2").hidden = false; } });
 
   const B = window.Bausteine;
   B.sortieren($("sort2"), { koerbe: ["<code>tiere</code>", "<code>besitzer</code>", "<code>arten</code>"],
     karten: [
       { text: "<code>name</code> (des Tiers)", korb: 0, tipp: "Jedes Tier hat seinen eigenen Namen." },
-      { text: "<code>hobby</code>", korb: 0, tipp: "Das Hobby gehört zum einzelnen Tier." },
+      { text: "<code>hobby</code> (des Tiers)", korb: 0, tipp: "Das Hobby gehört zum einzelnen Tier." },
       { text: "<code>besitzer_id</code>", korb: 0, tipp: "Ein Besitzer hat viele Tiere. Der Fremdschlüssel steht auf der n-Seite." },
       { text: "<code>art_id</code>", korb: 0, tipp: "Eine Art hat viele Tiere. Der Fremdschlüssel steht auf der n-Seite." },
       { text: "<code>vorname</code> (der Person)", korb: 1, tipp: "Frau Yilmaz soll nur einmal in der Datenbank stehen." },
@@ -303,13 +303,13 @@ document.addEventListener("DOMContentLoaded", () => {
     { q: "Ein Fußballverein: Mannschaften und Spieler. Jeder Spieler spielt in einer Mannschaft. Wo steht der Fremdschlüssel?", options: ["<code>spieler.mannschaft_id</code>", "<code>mannschaften.spieler_id</code>"], right: 0,
       miss: [null, "Eine Mannschaft hat viele Spieler – das passt nicht in eine Spalte."], why: "n-Seite: Spieler." },
     { q: "Ein Onlineshop: Kunden, Produkte, Bestellungen. Eine Bestellung hat mehrere Produkte, ein Produkt ist in vielen Bestellungen. Was braucht man noch?",
-      options: ["Nichts", "Eine Zwischentabelle, z. B. <code>bestellpositionen</code> mit <code>bestellung_id</code> und <code>produkt_id</code>", "Eine Spalte <code>produkte</code> in <code>bestellungen</code>"], right: 1,
+      options: ["Nichts", "Eine Zwischentabelle mit zwei Fremdschlüsseln", "Eine Spalte <code>produkte</code> in <code>bestellungen</code>"], right: 1,
       miss: ["Viele zu viele lässt sich ohne Zwischentabelle nicht speichern.", null, "Mehrere Produkte passen nicht sauber in eine Spalte."], why: "n:m braucht eine Zwischentabelle – wie <code>ausleihen</code> in der Bücherei." },
   ]);
   quiz($("tr3"), [
-    { q: "Was ist die Beziehung zwischen <code>tiere</code> und <code>likes</code>?", options: ["1:1", "1:n – gleich zweimal (einmal über <code>von_tier_id</code>, einmal über <code>an_tier_id</code>)", "keine"], right: 1,
+    { q: "Was ist die Beziehung zwischen <code>tiere</code> und <code>likes</code>?", options: ["1:1, jedes Tier hat genau einen Like", "1:n, und zwar gleich zweimal", "keine"], right: 1,
       miss: ["Ein Tier kann viele Likes vergeben.", null, "Doch – beide Fremdschlüssel zeigen auf <code>tiere</code>."], why: "Zusammen ergibt das eine n:m-Beziehung der Tiere mit sich selbst." },
-    { q: "Wann ist es ein Match?", options: ["Wenn A B mag", "Wenn A B mag <strong>und</strong> B A mag – zwei Zeilen in <code>likes</code>", "Wenn beide dieselbe Art haben"], right: 1,
+    { q: "Wann ist es ein Match?", options: ["Wenn Tier A Tier B mag, das reicht schon", "Wenn Tier A Tier B mag <strong>und</strong> Tier B auch Tier A", "Wenn beide dieselbe Art haben"], right: 1,
       miss: ["Das ist nur ein Like.", null, "Die Art ist egal – es zählt, ob sie sich mögen."], why: "Gegenseitig: Es gibt eine Zeile (A, B) und eine Zeile (B, A)." },
   ]);
 });

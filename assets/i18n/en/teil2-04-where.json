@@ -253,5 +253,10 @@
  "Ein Komma brauchst du nur zwischen Spalten.": "You only need a comma between columns.",
  "* hat mit der Bedingung nichts zu tun.": "<code>*</code> has nothing to do with the condition.",
  "Ein WHERE reicht.": "One <code>WHERE</code> is enough.",
- "Ohne Anführungszeichen hält SQL Indie für eine Spalte. Text steht in Anführungszeichen: 'Indie'.": "Without quotation marks SQL thinks <code>Indie</code> is a column. Text goes in quotation marks: <code>'Indie'</code>."
+ "Ohne Anführungszeichen hält SQL Indie für eine Spalte. Text steht in Anführungszeichen: 'Indie'.": "Without quotation marks SQL thinks <code>Indie</code> is a column. Text goes in quotation marks: <code>'Indie'</code>.",
+ "Das Ergebnis stimmt nur zufällig, weil kein Song genau 300 Sekunden dauert. „Länger als 300“ heißt >.": "The result is only right by chance, because no song is exactly 300 seconds long. “Longer than 300” means <code>&gt;</code>.",
+ "Das Ergebnis stimmt nur zufällig, weil kein Song genau 180 Sekunden dauert. Bei „höchstens“ gehören 180 Sekunden dazu: <=.": "The result is only right by chance, because no song is exactly 180 seconds long. With “at most”, 180 seconds is included: <code>&lt;=</code>.",
+ "Titel und Jahr von allen Songs": "Title and year of all songs",
+ "Nur die Songs, bei denen ein Jahr steht": "Only the songs that have a year",
+ "Ein zweites WHERE am Ende der Abfrage": "A second <code>WHERE</code> at the end of the query"
 }

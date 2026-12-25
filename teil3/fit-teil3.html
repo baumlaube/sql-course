@@ -27,7 +27,7 @@
 <script src="../assets/i18n.js?v=9b66a99a09" data-page="teil3-fit-teil3" data-langs="de en ar"></script>
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
 <script src="../assets/probe.js?v=f15e40270f"></script>
 <script src="../assets/daten/fit-teil3.js?v=283abbca18"></script>
 </head>
@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
     vorrat: [
       // Zwei Tabellen verbinden
-      { thema: "join", db: M, text: "Welcher Schüler hat bei welchem Lehrer Unterricht? Zeig Vorname des Schülers und Nachname des Lehrers.",
+      { thema: "drei", db: M, text: "Zeig für jede Stunde den Vornamen des Schülers und den Nachnamen des Lehrers.",
         loesung: "SELECT schueler.vorname, lehrer.nachname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id JOIN lehrer ON stunden.lehrer_id = lehrer.id" },
       { thema: "join", db: M, text: "Zeig für jede Stunde den Wochentag und den Vornamen des Schülers.",
         loesung: "SELECT stunden.wochentag, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id" },
@@ -161,18 +161,18 @@ document.addEventListener("DOMContentLoaded", () => {
       { thema: "join", db: L, text: "Zeig für jede Bestellung den Nachnamen des Kunden und seinen Stadtteil.",
         loesung: "SELECT kunden.nachname, kunden.stadtteil FROM bestellungen JOIN kunden ON bestellungen.kunde_id = kunden.id" },
       // JOIN und WHERE
-      { thema: "where", db: M, text: "Welche Schüler (Vorname, Nachname) haben Unterricht bei einem Lehrer für <strong>Gitarre</strong>?",
+      { thema: "where", db: M, text: "Zeig für jede <strong>Gitarrenstunde</strong> den Vor- und Nachnamen des Schülers.",
         loesung: "SELECT schueler.vorname, schueler.nachname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id JOIN lehrer ON stunden.lehrer_id = lehrer.id WHERE lehrer.instrument = 'Gitarre'" },
-      { thema: "where", db: M, text: "An welchen Wochentagen haben Schüler aus <strong>Talheim</strong> Unterricht? Zeig Vorname und Wochentag.",
+      { thema: "where", db: M, text: "Zeig für jede Stunde von Schülern aus <strong>Talheim</strong> den Vornamen und den Wochentag.",
         loesung: "SELECT schueler.vorname, stunden.wochentag FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id WHERE schueler.wohnort = 'Talheim'" },
       { thema: "where", db: L, text: "Welche Gerichte hat <strong>Deniz Arslan</strong> bestellt? Zeig den Namen des Gerichts.",
         loesung: "SELECT gerichte.name FROM bestellungen JOIN kunden ON bestellungen.kunde_id = kunden.id JOIN gerichte ON bestellungen.gericht_id = gerichte.id WHERE kunden.vorname = 'Deniz' AND kunden.nachname = 'Arslan'" },
       { thema: "where", db: L, text: "Welche Bestellungen gingen in den Stadtteil <strong>Hafen</strong>? Zeig Datum und Nachname des Kunden.",
         loesung: "SELECT bestellungen.datum, kunden.nachname FROM bestellungen JOIN kunden ON bestellungen.kunde_id = kunden.id WHERE kunden.stadtteil = 'Hafen'" },
-      { thema: "where", db: L, text: "Wer hat ein <strong>Dessert</strong> bestellt? Zeig Datum und Gericht.",
+      { thema: "where", db: L, text: "Zeig für jede Bestellung mit einem <strong>Dessert</strong> das Datum und das Gericht.",
         loesung: "SELECT bestellungen.datum, gerichte.name FROM bestellungen JOIN gerichte ON bestellungen.gericht_id = gerichte.id WHERE gerichte.kategorie = 'Dessert'" },
       // JOIN und GROUP BY
-      { thema: "gruppen", db: M, text: "Wie viele Stunden gibt <strong>jeder Lehrer</strong>? Zeig Nachname des Lehrers und Anzahl.",
+      { thema: "gruppen", db: M, text: "Wie viele Stunden stehen für <strong>jeden Lehrer</strong> in der Datenbank? Zeig Nachname des Lehrers und Anzahl.",
         loesung: "SELECT lehrer.nachname, COUNT(*) FROM stunden JOIN lehrer ON stunden.lehrer_id = lehrer.id GROUP BY lehrer.nachname" },
       { thema: "gruppen", db: M, text: "Wie viele Minuten Unterricht gibt es <strong>je Instrument</strong> zusammen? Zeig Instrument und Summe.",
         loesung: "SELECT lehrer.instrument, SUM(stunden.minuten) FROM stunden JOIN lehrer ON stunden.lehrer_id = lehrer.id GROUP BY lehrer.instrument" },
@@ -183,11 +183,11 @@ document.addEventListener("DOMContentLoaded", () => {
       // Drei Tabellen
       { thema: "drei", db: L, text: "Zeig für jede Bestellung den Vornamen des Kunden und den Namen des Gerichts.",
         loesung: "SELECT kunden.vorname, gerichte.name FROM bestellungen JOIN kunden ON bestellungen.kunde_id = kunden.id JOIN gerichte ON bestellungen.gericht_id = gerichte.id" },
-      { thema: "drei", db: L, text: "Welche <strong>Pizzen</strong> wurden in den Stadtteil <strong>Nordend</strong> geliefert? Zeig Datum und Gericht.",
+      { thema: "drei", db: L, text: "Welche <strong>Pizzen</strong> wurden aus dem Stadtteil <strong>Nordend</strong> bestellt? Zeig Datum und Gericht.",
         loesung: "SELECT bestellungen.datum, gerichte.name FROM bestellungen JOIN kunden ON bestellungen.kunde_id = kunden.id JOIN gerichte ON bestellungen.gericht_id = gerichte.id WHERE gerichte.kategorie = 'Pizza' AND kunden.stadtteil = 'Nordend'" },
-      { thema: "drei", db: M, text: "Bei welchem Lehrer hat <strong>Amira Haddad</strong> Unterricht? Zeig Vor- und Nachname des Lehrers.",
+      { thema: "drei", db: M, text: "Zeig für jede Stunde von <strong>Amira Haddad</strong> den Vor- und Nachnamen des Lehrers.",
         loesung: "SELECT lehrer.vorname, lehrer.nachname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id JOIN lehrer ON stunden.lehrer_id = lehrer.id WHERE schueler.vorname = 'Amira' AND schueler.nachname = 'Haddad'" },
-      { thema: "drei", db: M, text: "Wer hat am <strong>Freitag</strong> Unterricht? Zeig Vorname des Schülers und Instrument.",
+      { thema: "drei", db: M, text: "Zeig für jede Stunde am <strong>Freitag</strong> den Vornamen des Schülers und das Instrument.",
         loesung: "SELECT schueler.vorname, lehrer.instrument FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id JOIN lehrer ON stunden.lehrer_id = lehrer.id WHERE stunden.wochentag = 'Freitag'" },
       // Leere Werte
       { thema: "null", db: M, text: "Welche Stunden <strong>laufen noch</strong> (es steht kein Ende drin)? Zeig Vorname des Schülers und Wochentag.",
@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
         loesung: "SELECT COUNT(*) FROM stunden WHERE ende IS NOT NULL" },
       { thema: "null", db: L, text: "Welche Bestellungen sind <strong>noch unterwegs</strong> (geliefert ist leer)? Zeig Nachname des Kunden und Stadtteil.",
         loesung: "SELECT kunden.nachname, kunden.stadtteil FROM bestellungen JOIN kunden ON bestellungen.kunde_id = kunden.id WHERE bestellungen.geliefert IS NULL" },
-      { thema: "null", db: L, text: "Welche Gerichte sind <strong>noch unterwegs</strong>? Zeig den Namen des Gerichts.",
+      { thema: "null", db: L, text: "Zeig für jede Bestellung, die <strong>noch unterwegs</strong> ist, den Namen des Gerichts.",
         loesung: "SELECT gerichte.name FROM bestellungen JOIN gerichte ON bestellungen.gericht_id = gerichte.id WHERE bestellungen.geliefert IS NULL" },
     ],
     profi: [

@@ -27,12 +27,12 @@
 <script src="../assets/i18n.js?v=9b66a99a09" data-page="teil1-02-ids" data-langs="de en ar"></script>
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
-<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
-<script src="../assets/bausteine.js?v=313e0c3830"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=1f42610f18">
+<script src="../assets/bausteine.js?v=0591025c46"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/labor-extra.js?v=e94bd060f6"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/labor-extra.js?v=f3e4d484cc"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/buecherei.js?v=c99f5e2d8a"></script>
 <script src="../assets/daten/musik.js?v=c1bfd9240c"></script>
 <script src="../assets/daten/pfoten.js?v=7b482f3862"></script>
@@ -136,14 +136,14 @@
     <p>Namen können doppelt sein, Klassen wechseln jedes Jahr, Tippfehler passieren. Darum bekommt jede Zeile eine <strong>ID</strong>:
       eine Nummer, die es in dieser Tabelle nur einmal gibt. Sie heißt <strong>Primärschlüssel</strong>.</p>
     <p class="rule">Ein Primärschlüssel ist <strong>eindeutig</strong>, <strong>nie leer</strong> und <strong>ändert sich nie</strong>.</p>
-    <p><strong>Überleg:</strong> Welche dieser Spalten taugen als Primärschlüssel für Leser? Prüf jede mit den drei Regeln.</p>
+    <p><strong>Überleg:</strong> Welche dieser Spalten taugen als Primärschlüssel für die Tabelle <code>leser</code>? Prüf jede mit den drei Regeln.</p>
     <div id="q2"></div>
   </section>
 
   <!-- 3 · Warum mehrere Tabellen -->
   <section class="card" id="s3" data-tab="Mehrere Tabellen">
     <h2><span class="step-no">3</span> Warum mehrere Tabellen? <span class="chip">5 Minuten</span></h2>
-    <p>Mia Schuster leiht gern aus. Sie kommt in die 9a. In der alten Liste muss das jemand ändern.</p>
+    <p>Mia Schuster hat drei Bücher ausgeliehen. Jetzt kommt sie in die 9a. In der alten Liste muss das jemand ändern.</p>
     <div id="mia3"></div>
     <div id="nach3" hidden>
     <div id="q3"></div>
@@ -303,12 +303,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const B = window.Bausteine;
   B.sortieren($("q2"), { koerbe: ["✔ taugt als Primärschlüssel", "✘ taugt nicht"],
     karten: [
-      { text: "<code>id</code> – eine Nummer, die die Datenbank vergibt", korb: 0, tipp: "Die Datenbank zählt einfach weiter. Keine Nummer kommt zweimal." },
-      { text: "<code>ausweis_nr</code> – die Nummer auf dem Leserausweis, von der Bücherei vergeben", korb: 0, tipp: "Die Bücherei vergibt jede Nummer nur einmal. Jeder Leser hat einen Ausweis." },
-      { text: "<code>nachname</code>", korb: 1, tipp: "Zwei Müller? Und nach einer Hochzeit ändert er sich." },
-      { text: "<code>klasse</code>", korb: 1, tipp: "In einer Klasse sind viele. Und jedes Jahr ändert sie sich." },
-      { text: "<code>geburtstag</code>", korb: 1, tipp: "Zwei Leute können am selben Tag geboren sein." },
-      { text: "<code>handynummer</code>", korb: 1, tipp: "Nicht jeder hat ein Handy. Und Nummern wechseln." },
+      { text: "<code>id</code> – die laufende Nummer der Datenbank", korb: 0, tipp: "Die Datenbank zählt einfach weiter. Keine Nummer kommt zweimal." },
+      { text: "<code>ausweis_nr</code> – die feste Nummer jedes Lesers in der Bücherei", korb: 0, tipp: "Die Bücherei vergibt jede Nummer nur einmal. Sie bleibt gleich, auch auf einem neuen Ausweis." },
+      { text: "<code>nachname</code> – der Familienname", korb: 1, tipp: "Zwei Müller? Und nach einer Hochzeit ändert er sich." },
+      { text: "<code>klasse</code> – die Klasse in diesem Schuljahr", korb: 1, tipp: "In einer Klasse sind viele. Und jedes Jahr ändert sie sich." },
+      { text: "<code>geburtstag</code> – Tag, Monat und Jahr", korb: 1, tipp: "Zwei Leute können am selben Tag geboren sein." },
+      { text: "<code>handynummer</code> – die Nummer fürs Smartphone", korb: 1, tipp: "Nicht jeder hat ein Handy. Und Nummern wechseln." },
     ],
     ok: "✔ Richtig. Nur eine Nummer, die jemand <strong>vergibt</strong>, ist sicher eindeutig, nie leer und bleibt gleich. Darum nimmt man fast immer eine <code>id</code>." });
 
@@ -329,14 +329,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   quiz($("q4a"), [
     { q: "Ausleihe 25: Wer hat welches Buch?",
-      options: ["Leon Müller (9b) – Abseits", "Leon Müller (7a) – Das Haus am Nebelsee", "Mia Schuster – Sternenstaub", "Elif Kaya – Mission Mars"], right: 1,
+      options: ["Leon Müller (9b) – Das Haus am Nebelsee", "Leon Müller (7a) – Das Haus am Nebelsee", "Mia Schuster – Sternenstaub", "Elif Kaya – Mission Mars"], right: 1,
       miss: ["Schau genau: In Ausleihe 25 steht <code>leser_id = 5</code>. Welcher Leon hat die ID 5?", null,
         "Mia hat die ID 1. In Ausleihe 25 steht eine andere Nummer.", "Elif hat die ID 3. Tipp in Zeile 25 auf die blauen Nummern."],
       why: "<code>leser_id = 5</code> → Leon Müller aus der 7a. <code>buch_id = 1</code> → „Das Haus am Nebelsee“. Mit der ID ist klar, welcher Leon es war." },
   ]);
   quiz($("q4b"), [
     { q: "Wer hat „Mission Mars“ ausgeliehen?",
-      options: ["Nur Elif Kaya", "Elif Kaya und Luca Rossi", "Ben Sander", "Niemand"], right: 1,
+      options: ["Elif Kaya, sonst niemand", "Elif Kaya und Luca Rossi", "Ben Sander", "Niemand"], right: 1,
       miss: ["Es gibt zwei Zeilen mit <code>buch_id = 2</code>: Ausleihe 1 und Ausleihe 19.", null,
         "Ben Sander ist der Autor – er steht in <code>buecher</code>, nicht in <code>leser</code>.", "Doch: In <code>ausleihen</code> steht zweimal <code>buch_id = 2</code>."],
       why: "Ausleihe 1: <code>leser_id = 3</code> → Elif Kaya. Ausleihe 19: <code>leser_id = 15</code> → Luca Rossi. Ein Buch kann oft ausgeliehen werden." },
@@ -355,11 +355,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   quiz($("q5"), [
     { q: "Was bedeutet die 1 bei <code>leser</code> und das n bei <code>ausleihen</code>?",
-      options: ["Ein Leser hat genau eine Ausleihe", "Ein Leser kann viele Ausleihen haben; jede Ausleihe gehört zu genau einem Leser", "Es gibt einen Leser und n Bücher"], right: 1,
+      options: ["Ein Leser hat genau eine Ausleihe", "Ein Leser kann viele Ausleihen haben", "Es gibt einen Leser und n Bücher in der Bücherei"], right: 1,
       miss: ["n heißt „viele“ – Mia hat drei Ausleihen.", null, "Die Zahlen beschreiben die Beziehung zwischen den beiden Tabellen an der Linie."],
       why: "1:n – „eins zu viele“. Die häufigste Beziehung in Datenbanken." },
     { q: "Warum steht der Fremdschlüssel <code>leser_id</code> in <code>ausleihen</code> – und nicht in <code>leser</code>?",
-      options: ["Zufall", "Weil ein Leser viele Ausleihen hat – in einer Leser-Zeile müssten sonst viele Nummern stehen", "Weil leser schon voll ist"], right: 1,
+      options: ["Das ist Zufall, beides wäre richtig", "Weil ein Leser viele Ausleihen haben kann", "Weil die Tabelle leser schon voll ist"], right: 1,
       miss: ["Das hat einen Grund.", null, "Tabellen werden nicht „voll“."],
       why: "Der Fremdschlüssel steht immer auf der <strong>n-Seite</strong>. Jede Ausleihe gehört zu genau einem Leser – das passt in eine Spalte." },
   ]);
@@ -367,22 +367,22 @@ document.addEventListener("DOMContentLoaded", () => {
   L.faden($("kaputt"), { db: "kaputt", tabellen: ["ausleihen", "leser"], verweise: { "ausleihen.leser_id": "leser" } });
   quiz($("qplus"), [
     { q: "Was stimmt nicht?",
-      options: ["Ausleihe 3 zeigt auf einen Leser mit der ID 7 – den gibt es nicht", "Leser 2 hat kein Buch", "Die Tabelle leser ist zu kurz"], right: 0,
+      options: ["Den Leser mit der ID 7 gibt es nicht", "Der Leser mit der ID 2 hat kein Buch", "Die Tabelle leser ist zu kurz"], right: 0,
       miss: [null, "Leon hat Ausleihe 4. Und Leser ohne Ausleihe wären kein Fehler.", "Drei Leser sind in Ordnung – nur muss jeder Verweis passen."],
       why: "Ein Fremdschlüssel muss immer auf eine vorhandene ID zeigen. Sonst weiß niemand, wer „Funkstille“ hat. Gute Datenbanken verhindern so etwas (referenzielle Integrität)." },
   ]);
 
   kurzCheck($("quiz"), [
-    { q: "Welche Aussage über einen Primärschlüssel ist falsch?",
+    { q: "Welche Aussage über einen Primärschlüssel ist <strong>falsch</strong>?",
       options: ["Er ist eindeutig", "Er darf leer sein", "Er ändert sich nie", "Meist ist es eine Nummer namens id"], right: 1,
-      miss: ["Doch, eindeutig muss er sein.", null, "Doch, er soll sich nie ändern.", "Das stimmt."],
+      miss: ["Diese Aussage ist richtig. Gesucht ist die falsche.", null, "Diese Aussage ist richtig. Gesucht ist die falsche.", "Diese Aussage ist richtig. Gesucht ist die falsche."],
       why: "Ein Primärschlüssel ist nie leer – sonst wäre die Zeile nicht eindeutig zu finden." },
     { q: "In <code>ausleihen</code> steht <code>buch_id = 13</code>. Was bedeutet das?",
-      options: ["Die Ausleihe hat die Nummer 13", "Ausgeliehen wurde das Buch, das in <code>buecher</code> die <code>id</code> 13 hat", "13 Bücher wurden ausgeliehen"], right: 1,
+      options: ["Die Ausleihe hat die Nummer 13", "Ausgeliehen ist das Buch mit der <code>id</code> 13", "Es wurden insgesamt 13 Bücher ausgeliehen"], right: 1,
       miss: ["Die Nummer der Ausleihe steht in <code>ausleihen.id</code>.", null, "Es ist ein Verweis auf ein Buch, keine Anzahl."],
       why: "<code>buch_id</code> ist ein Fremdschlüssel: Er zeigt auf die Zeile mit <code>id = 13</code> in <code>buecher</code>." },
     { q: "Warum speichert man den Namen des Lesers nicht in jeder Ausleihe?",
-      options: ["Damit er nicht doppelt steht und es keine Widersprüche gibt", "Weil Namen geheim sind", "Weil Namen zu lang sind"], right: 0,
+      options: ["Damit es keine Widersprüche gibt", "Weil Namen geheim bleiben müssen", "Weil Namen zu lang sind"], right: 0,
       miss: [null, "Darum geht es hier nicht – es geht um doppelte Daten.", "Länge spielt keine Rolle."],
       why: "Jede Information nur einmal: Ändert sich etwas, ändert man eine Zeile." },
     { q: "Ein Kunde kann viele Bestellungen haben, jede Bestellung gehört zu einem Kunden. Wo steht der Fremdschlüssel?",
@@ -396,7 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Doch – jede Zeile hat ein Merkmal, das nur einmal vorkommt."],
       why: "Die <code>id</code> ist eindeutig. Auch bei gleichen Namen hat jeder Leser seine eigene Nummer." },
     { q: "Was zeigt eine Linie im ER-Diagramm?",
-      options: ["Eine Tabelle", "Eine Beziehung zwischen zwei Tabellen", "Eine Spalte", "Einen Datensatz"], right: 1,
+      options: ["Eine Tabelle", "Eine Beziehung zwischen zwei Tabellen", "Eine Spalte in einer der Tabellen", "Einen Datensatz"], right: 1,
       miss: ["Tabellen sind die Kästen.", null, "Spalten stehen in den Kästen.", "Einzelne Datensätze sieht man im ER-Diagramm nicht."],
       why: "Kästen sind Tabellen, Linien sind Beziehungen." },
     { q: "An einer Linie im ER-Diagramm steht auf einer Seite 1, auf der anderen n. Was heißt das?",
@@ -420,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: ["Zähl alle Zeilen mit <code>leser_id = 3</code> in <code>ausleihen</code>.", null, "Zähl genau nach: Ausleihen 1, 7, 18 und 30."], why: "Ausleihen 1, 7, 18 und 30 haben <code>leser_id = 3</code>." },
     { q: "Welcher Leon hat „Abseits“ ausgeliehen?", options: ["Leon Müller aus der 9b (ID 2)", "Leon Müller aus der 7a (ID 5)"], right: 0,
       miss: [null, "„Abseits“ hat die ID 9. In Ausleihe 4 steht <code>buch_id = 9</code> und <code>leser_id = 2</code>."], why: "Ausleihe 4: <code>leser_id = 2</code> → Leon aus der 9b." },
-    { q: "Ausleihe 20 hat bei <code>zurueck</code> den Eintrag NULL. Was heißt das?", options: ["Das Buch ist verloren", "Das Buch ist noch nicht zurückgegeben", "Der Leser ist gelöscht"], right: 1,
+    { q: "Ausleihe 20 hat bei <code>zurueck</code> den Eintrag NULL. Was heißt das?", options: ["Das Buch ist verloren gegangen", "Das Buch ist noch nicht zurück", "Der Leser ist gelöscht"], right: 1,
       miss: ["Davon steht da nichts.", null, "Der Leser (ID 2) ist noch da."], why: "NULL heißt: Es gibt (noch) keinen Wert." },
   ]);
 
@@ -435,7 +435,7 @@ document.addEventListener("DOMContentLoaded", () => {
       why: "Song 4 → <code>kuenstler_id = 4</code> (Nova Lindqvist) → <code>label_id = 4</code> → Pixelwelle." },
     { q: "In welcher Stadt sitzt das Label von MC Brezel?", options: ["München", "Hamburg", "Berlin"], right: 0,
       miss: [null, "MC Brezel hat <code>label_id = 3</code>. Tipp sie an.", "MC Brezel hat <code>label_id = 3</code>. Tipp sie an."], why: "<code>label_id = 3</code> → Beton Beats in München." },
-    { q: "Wo steht der Fremdschlüssel zwischen Künstlern und Labels – und warum?", options: ["In <code>labels</code>, weil ein Label wichtig ist", "In <code>kuenstler</code> (<code>label_id</code>), weil ein Label viele Künstler hat"], right: 1,
+    { q: "Wo steht der Fremdschlüssel zwischen Künstlern und Labels – und warum?", options: ["In <code>labels</code> (<code>kuenstler_id</code>), weil ein Label wichtiger ist", "In <code>kuenstler</code> (<code>label_id</code>), weil ein Label viele Künstler hat"], right: 1,
       miss: ["Ein Label hat viele Künstler – das passt nicht in eine Spalte.", null], why: "1 Label : n Künstler – der Fremdschlüssel steht auf der n-Seite." },
   ]);
 
@@ -454,7 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { q: "Kann ein Besitzer mehrere Tiere haben?", options: ["Ja", "Nein"], right: 0, miss: [null, "Schau auf die Linie: 1 Besitzer – n Tiere."], why: "1:n – ein Besitzer, viele Tiere." },
     { q: "Kann ein Tier zu zwei Arten gehören?", options: ["Ja", "Nein"], right: 1, miss: ["Ein Tier hat genau eine <code>art_id</code>.", null], why: "Jedes Tier hat genau eine Art; eine Art hat viele Tiere." },
     { q: "Die Börse soll auch speichern, <strong>welche Tiere sich mögen</strong> (ein Tier mag viele, wird von vielen gemocht). Reicht dafür eine Spalte in <code>tiere</code>?",
-      options: ["Ja, z. B. <code>mag_id</code>", "Nein – man braucht eine eigene Tabelle, z. B. <code>likes</code> mit <code>von_tier_id</code> und <code>an_tier_id</code>"], right: 1,
+      options: ["Ja, eine Spalte <code>mag_id</code> reicht dafür", "Nein, man braucht eine eigene Tabelle"], right: 1,
       miss: ["Eine Spalte hat nur Platz für <strong>ein</strong> gemochtes Tier.", null],
       why: "Viele zu viele (n:m) braucht eine Zwischentabelle. Genau wie <code>ausleihen</code> zwischen Lesern und Büchern!" },
   ]);

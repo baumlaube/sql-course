@@ -28,8 +28,8 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/azubi.js?v=5b1356cc35"></script>
 <script src="../assets/daten/nutzer.js?v=533561c012"></script>
@@ -292,9 +292,11 @@ document.addEventListener("DOMContentLoaded", () => {
       { text: "Jetzt du! Probier es selbst – zum Beispiel: die Anzahl für jedes <strong>Jahr</strong>.", leeren: true },
     ],
   });
-  const UNGERUNDET = { wenn: ({ res, ref }) => res.ok && ref && res.zeilen.length === ref.zeilen.length && res.zeilen.some((z) => z.some((v) => typeof v === "number" && !Number.isInteger(v) && String(v).split(".")[1]?.length > 2)),
+  const UNGERUNDET = { wenn: ({ res, ref }) => res.ok && ref && res.zeilen.length === ref.zeilen.length
+      && res.zeilen.some((z) => z.some((v) => typeof v === "number" && !Number.isInteger(v) && String(v).split(".")[1]?.length > 2))
+      && ref.zeilen.every((rz) => res.zeilen.some((z) => z.some((v) => typeof v === "number" && rz.some((r) => typeof r === "number" && Math.abs(v - r) <= 0.5)))),
     text: "Fast! Da stehen noch viele Nachkommastellen. Runde mit <code>ROUND(…)</code>." };
-  const OHNE_GRUPPE = { wenn: ({ res, ref }) => res.ok && ref && res.zeilen.length === 1 && ref.zeilen.length > 1,
+  const OHNE_GRUPPE = { wenn: ({ res, ref, sql }) => res.ok && ref && !/GROUP\s+BY/i.test(sql) && res.zeilen.length === 1 && ref.zeilen.length > 1,
     text: "Nur eine Zeile? Dann wurde über alle Zeilen zusammen gerechnet. Für jede Gruppe einzeln: <code>GROUP BY</code>." };
   const IMMER = [OHNE_GRUPPE, UNGERUNDET];
 
@@ -409,7 +411,7 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: ["Das wäre ohne <code>GROUP BY</code>.", null, "Sortieren macht <code>ORDER BY</code>. <code>GROUP BY</code> fasst zusammen.", "Dafür bräuchte man noch <code>ORDER BY … DESC LIMIT 1</code>."],
       why: "Eine Zeile je Jahr, daneben die Anzahl." },
     { q: "Was ist falsch an <code>SELECT titel, genre, COUNT(*) FROM songs GROUP BY genre</code>?",
-      options: ["Nichts", "<code>titel</code> ist weder Gruppe noch Rechnung – welcher Titel soll für eine ganze Gruppe stehen?", "<code>COUNT(*)</code> muss vorne stehen", "<code>GROUP BY</code> braucht zwei Spalten"], right: 1,
+      options: ["Nichts", "<code>titel</code> ist weder Gruppe noch Rechnung", "<code>COUNT(*)</code> muss vorne stehen", "<code>GROUP BY</code> braucht zwei Spalten"], right: 1,
       miss: ["SQLite zeigt zwar etwas an – aber der Titel ist zufällig. Andere Datenbanken melden einen Fehler.", null, "Die Reihenfolge im SELECT ist egal.", "Eine Spalte reicht."],
       why: "Im <code>SELECT</code> stehen nur die Gruppen-Spalte und Rechnungen." },
     { q: "Wo steht <code>WHERE</code>, wenn auch <code>GROUP BY</code> dabei ist?",
@@ -417,11 +419,11 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: [null, "Erst werden Zeilen aussortiert, dann gruppiert. Für Bedingungen an Gruppen nach <code>GROUP BY</code> gibt es <code>HAVING</code>.", "Ganz am Ende steht <code>LIMIT</code>."],
       why: "Erst filtern (<code>WHERE</code>), dann gruppieren (<code>GROUP BY</code>)." },
     { q: "Wozu ist <code>AS</code> in <code>COUNT(*) AS anzahl</code>?",
-      options: ["Es zählt nur bestimmte Zeilen", "Die Spalte im Ergebnis heißt dann „anzahl“", "Es sortiert nach der Anzahl", "Es ist Pflicht bei COUNT"], right: 1,
+      options: ["Es zählt nur Zeilen, in denen „anzahl“ steht", "Die Spalte im Ergebnis heißt dann „anzahl“", "Es sortiert nach der Anzahl", "Es ist Pflicht bei COUNT"], right: 1,
       miss: ["Zählen macht <code>COUNT</code>, filtern <code>WHERE</code>.", null, "Sortieren macht <code>ORDER BY</code> – aber mit dem Namen geht das leichter.", "Es geht auch ohne – dann heißt die Spalte „COUNT(*)“."],
       why: "<code>AS</code> gibt einer Spalte im Ergebnis einen Namen." },
     { q: "Was zeigt <code>SELECT genre, COUNT(*) FROM songs GROUP BY genre</code>?",
-      options: ["Für jedes Genre die Anzahl der Songs", "Alle Songs mit ihrem Genre", "Nur das häufigste Genre", "Die Anzahl aller Songs"], right: 0,
+      options: ["Für jedes Genre die Anzahl der Songs", "Alle Songs, sortiert nach ihrem Genre", "Nur das häufigste Genre", "Die Anzahl aller Songs"], right: 0,
       miss: [null, "Durch <code>GROUP BY</code> wird jedes Genre zu einer Zeile zusammengefasst.",
         "Es kommen alle Genres. Das häufigste fände man erst mit Sortieren und <code>LIMIT 1</code>.",
         "Ohne <code>GROUP BY</code> wäre das so. Mit <code>GROUP BY</code> zählt SQL je Gruppe."],
@@ -458,10 +460,10 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Wie lang ist der <strong>längste Song je Genre</strong> (in Sekunden)? Genre und Dauer.",
       loesung: "SELECT genre, MAX(dauer_sek) FROM songs GROUP BY genre",
       hints: ["<code>MAX</code> je Gruppe.", "Lösung: <code>SELECT genre, MAX(dauer_sek) FROM songs GROUP BY genre</code>"] },
-    { text: "Die <strong>durchschnittliche Dauer je Genre</strong>, gerundet auf ganze Sekunden.",
+    { text: "Die <strong>durchschnittliche Dauer je Genre</strong>, gerundet auf ganze Sekunden. Zeig Genre und Dauer.",
       loesung: "SELECT genre, ROUND(AVG(dauer_sek)) FROM songs GROUP BY genre",
       hints: ["Lösung: <code>SELECT genre, ROUND(AVG(dauer_sek)) FROM songs GROUP BY genre</code>"] },
-    { text: "Songs <strong>vor 2020</strong> – wie viele davon <strong>je Genre</strong>?",
+    { text: "Songs <strong>vor 2020</strong> – wie viele davon <strong>je Genre</strong>? Zeig Genre und Anzahl.",
       loesung: "SELECT genre, COUNT(*) FROM songs WHERE jahr < 2020 GROUP BY genre",
       hints: ["Erst filtern, dann gruppieren.", "Lösung: <code>SELECT genre, COUNT(*) FROM songs WHERE jahr &lt; 2020 GROUP BY genre</code>"] },
     { text: "Rangliste: <strong>Anzahl Songs je Künstler</strong>, die meisten zuerst. Bei Gleichstand <strong>alphabetisch</strong>. Nenn die Anzahl <code>anzahl</code>.", reihenfolge: true,
@@ -472,30 +474,30 @@ document.addEventListener("DOMContentLoaded", () => {
   ]) });
 
   L.training($("tr2"), { db: "azubi", key: "l08-sicher", aufgaben: mit([
-    { text: "Wie viele Stellen gibt es <strong>je Ort</strong>?",
+    { text: "Wie viele Stellen gibt es <strong>je Ort</strong>? Zeig Ort und Anzahl.",
       loesung: "SELECT ort, COUNT(*) FROM stellen GROUP BY ort",
       hints: ["Lösung: <code>SELECT ort, COUNT(*) FROM stellen GROUP BY ort</code>"] },
-    { text: "<strong>Durchschnittliche Vergütung je Ort</strong>, gerundet, die höchste zuerst. Nenn sie <code>schnitt</code>.", reihenfolge: true,
+    { text: "<strong>Durchschnittliche Vergütung je Ort</strong>, gerundet, die höchste zuerst. Zeig Ort und Durchschnitt, nenn ihn <code>schnitt</code>.", reihenfolge: true,
       loesung: "SELECT ort, ROUND(AVG(verguetung)) AS schnitt FROM stellen GROUP BY ort ORDER BY schnitt DESC",
       hints: ["<code>ROUND(AVG(verguetung)) AS schnitt</code>, dann <code>ORDER BY schnitt DESC</code>.", "Lösung: <code>SELECT ort, ROUND(AVG(verguetung)) AS schnitt FROM stellen GROUP BY ort ORDER BY schnitt DESC</code>"] },
-    { text: "Wie viele <strong>freie Plätze</strong> gibt es <strong>je Abschluss</strong> zusammen?",
+    { text: "Wie viele <strong>freie Plätze</strong> gibt es <strong>je Abschluss</strong> zusammen? Zeig Abschluss und Summe.",
       loesung: "SELECT abschluss, SUM(plaetze) FROM stellen GROUP BY abschluss",
       fallen: [{ sql: "SELECT abschluss, COUNT(*) FROM stellen GROUP BY abschluss", text: "Das zählt die Stellen. Gefragt sind die Plätze zusammen: <code>SUM(plaetze)</code>." }],
       hints: ["Lösung: <code>SELECT abschluss, SUM(plaetze) FROM stellen GROUP BY abschluss</code>"] },
-    { text: "Die <strong>höchste Vergütung je Abschluss</strong>.",
+    { text: "Die <strong>höchste Vergütung je Abschluss</strong>. Zeig Abschluss und Vergütung.",
       loesung: "SELECT abschluss, MAX(verguetung) FROM stellen GROUP BY abschluss",
       hints: ["Lösung: <code>SELECT abschluss, MAX(verguetung) FROM stellen GROUP BY abschluss</code>"] },
-    { text: "Nur Stellen <strong>mit freien Plätzen</strong>: Wie viele sind es <strong>je Ort</strong>?",
+    { text: "Nur Stellen <strong>mit freien Plätzen</strong>: Wie viele sind es <strong>je Ort</strong>? Zeig Ort und Anzahl.",
       loesung: "SELECT ort, COUNT(*) FROM stellen WHERE plaetze > 0 GROUP BY ort",
       fallen: [{ sql: "SELECT ort, COUNT(*) FROM stellen GROUP BY ort", text: "Da sind auch Stellen ohne freie Plätze dabei. Erst filtern: <code>WHERE plaetze &gt; 0</code>." }],
       hints: ["Lösung: <code>SELECT ort, COUNT(*) FROM stellen WHERE plaetze &gt; 0 GROUP BY ort</code>"] },
-    { text: "Wie viele Stellen gibt es <strong>je Ausbildungsdauer</strong>?",
+    { text: "Wie viele Stellen gibt es <strong>je Ausbildungsdauer</strong>? Zeig Dauer und Anzahl.",
       loesung: "SELECT dauer_monate, COUNT(*) FROM stellen GROUP BY dauer_monate",
       hints: ["Lösung: <code>SELECT dauer_monate, COUNT(*) FROM stellen GROUP BY dauer_monate</code>"] },
   ]) });
 
   L.training($("tr3"), { db: "nutzer", key: "l08-profi", aufgaben: mit([
-    { text: "Wie viele Nutzer gibt es <strong>je Ort</strong>?",
+    { text: "Wie viele Nutzer gibt es <strong>je Ort</strong>? Zeig Ort und Anzahl.",
       loesung: "SELECT ort, COUNT(*) FROM nutzer GROUP BY ort",
       hints: ["Lösung: <code>SELECT ort, COUNT(*) FROM nutzer GROUP BY ort</code>"] },
     { text: "Wie viele Nutzer hat <strong>jede Abo-Art</strong>? Die häufigste zuerst. Nenn die Anzahl <code>anzahl</code>.", reihenfolge: true,

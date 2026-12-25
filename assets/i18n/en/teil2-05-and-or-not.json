@@ -252,5 +252,15 @@
  "Neonlicht": "Neonlicht",
  "Erste Reihe": "Erste Reihe",
  "Feuerwerk": "Feuerwerk",
- "✔ Genau so arbeitet die Datenbank: Jede Zeile braucht zwei Haken – Pop und 2025. Jetzt prüf nach:": "✔ That's exactly how the database works: each row needs <strong>two</strong> ticks – Pop <strong>and</strong> 2025. Now check it:"
+ "✔ Genau so arbeitet die Datenbank: Jede Zeile braucht zwei Haken – Pop und 2025. Jetzt prüf nach:": "✔ That's exactly how the database works: each row needs <strong>two</strong> ticks – Pop <strong>and</strong> 2025. Now check it:",
+ "Eine neue Playlist wird mit dieser Abfrage gebaut:": "A new playlist is built with this query:",
+ "Sei die Datenbank: Prüf jede Zeile wie SQL. Klick die Songs an, die in die Playlist kommen.": "<strong>Be the database:</strong> Check each row like SQL does. Click the songs that go into the playlist.",
+ "Songs aus den Jahren 2018 bis 2020 (beide Jahre gehören dazu). Zeig Titel und Jahr.": "Songs from the years <strong>2018 to 2020</strong> (both years included). Show title and year.",
+ "0 Zeilen? Prüf die Richtung: mindestens 2018 (>=) und höchstens 2020 (<=).": "0 rows? Check the direction: <strong>at least</strong> 2018 (<code>&gt;=</code>) and <strong>at most</strong> 2020 (<code>&lt;=</code>).",
+ "Ausbildungen, die 36 Monate dauern und noch freie Plätze haben. Zeig Beruf, Betrieb und Plätze.": "Apprenticeships that take <strong>36 months</strong> and still have <strong>free places</strong>. Show job, company and places.",
+ "Nur die Zeilen, deren Ort Augsburg ist": "Only the rows whose town is Augsburg",
+ "Ein Bereich hat zwei Grenzen: jahr >= 2018 und jahr <= 2020.": "A range has two limits: <code>jahr &gt;= 2018</code> and <code>jahr &lt;= 2020</code>.",
+ "Lösung: SELECT titel, jahr FROM songs WHERE jahr >= 2018 AND jahr <= 2020": "Solution: <code>SELECT titel, jahr FROM songs WHERE jahr &gt;= 2018 AND jahr &lt;= 2020</code>",
+ "Lösung: SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 36 AND plaetze > 0": "Solution: <code>SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 36 AND plaetze &gt; 0</code>",
+ "„2018 bis 2020“ heißt hier: Beide Jahre gehören dazu. Nimm >= und <=.": "“2018 to 2020” means here: both years are included. Use <code>&gt;=</code> and <code>&lt;=</code>."
 }

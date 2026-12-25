@@ -66,5 +66,6 @@
  "Lösung: SELECT name, preis FROM artikel": "الحل: <code>SELECT name, preis FROM artikel</code>",
  "🎬 Szenario": "<span class=\"step-no\">🎬</span> السيناريو",
  "✓ Fit für die Probe": "<span class=\"step-no\">✓</span> جاهز للاختبار",
- "⏱ ca. 25 Minuten": "⏱ حوالي 25 دقيقة"
+ "⏱ ca. 25 Minuten": "⏱ حوالي 25 دقيقة",
+ "Welche Artikel kosten 99 Euro oder mehr?": "أي السلع سعرها <strong>99 يورو أو أكثر</strong>؟"
 }

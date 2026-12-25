@@ -174,5 +174,11 @@
  "Strg + Z hilft nur beim Tippen im Feld, nicht in der Datenbank.": "Ctrl + Z only helps when typing in the box, not in the database.",
  "Diesen Befehl gibt es nicht.": "This command doesn't exist.",
  "Die Datenbank hebt gelöschte Zeilen nicht auf.": "The database doesn't keep deleted rows.",
- "DELETE ist unwiderruflich. Darum vorher eine Sicherung speichern.": "<code>DELETE</code> cannot be undone. So save a backup first."
+ "DELETE ist unwiderruflich. Darum vorher eine Sicherung speichern.": "<code>DELETE</code> cannot be undone. So save a backup first.",
+ "Alle Tiere, die älter als 9 sind, suchen ab jetzt Freundschaft.": "All animals <strong>older than 9</strong> are now looking for <strong>Freundschaft</strong> (friendship).",
+ "Ein Befehl, der die Zeile mit der id 5 löscht": "A command that deletes the row with id 5",
+ "Löscht die ganze Tabelle besitzer": "Deletes the whole table besitzer",
+ "Löscht alle Zeilen, die Tabelle bleibt": "Deletes all rows, the table stays",
+ "Mit SELECT prüfen, welche Zeilen es trifft": "Check with <code>SELECT</code> which rows it hits",
+ "Lösung: UPDATE tiere SET sucht = 'Freundschaft' WHERE alter_jahre > 9": "Solution: <code>UPDATE tiere SET sucht = 'Freundschaft' WHERE alter_jahre &gt; 9</code>"
 }

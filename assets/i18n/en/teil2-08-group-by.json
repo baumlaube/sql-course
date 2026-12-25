@@ -223,5 +223,17 @@
  "Nach GROUP BY darf kein WHERE mehr stehen.": "No <code>WHERE</code> is allowed after <code>GROUP BY</code>.",
  "In COUNT(…) gehört keine Bedingung.": "A condition doesn't belong inside <code>COUNT(…)</code>.",
  "Gruppiert wird nach dem Genre, nicht nach einer Bedingung.": "You group by the genre, not by a condition.",
- "Erst filtert WHERE die Zeilen, dann bildet GROUP BY die Gruppen.": "First <code>WHERE</code> filters the rows, then <code>GROUP BY</code> makes the groups."
+ "Erst filtert WHERE die Zeilen, dann bildet GROUP BY die Gruppen.": "First <code>WHERE</code> filters the rows, then <code>GROUP BY</code> makes the groups.",
+ "Die durchschnittliche Dauer je Genre, gerundet auf ganze Sekunden. Zeig Genre und Dauer.": "The <strong>average length per genre</strong>, rounded to whole seconds. Show genre and length.",
+ "Songs vor 2020 – wie viele davon je Genre? Zeig Genre und Anzahl.": "Songs <strong>before 2020</strong> – how many of them <strong>per genre</strong>? Show genre and number.",
+ "Wie viele Stellen gibt es je Ort? Zeig Ort und Anzahl.": "How many apprenticeships are there <strong>per town</strong>? Show town and number.",
+ "Durchschnittliche Vergütung je Ort, gerundet, die höchste zuerst. Zeig Ort und Durchschnitt, nenn ihn schnitt.": "<strong>Average pay per town</strong>, rounded, the highest first. Show town and average, call it <code>schnitt</code>.",
+ "Wie viele freie Plätze gibt es je Abschluss zusammen? Zeig Abschluss und Summe.": "How many <strong>free places</strong> are there in total <strong>per school certificate</strong>? Show certificate and total.",
+ "Die höchste Vergütung je Abschluss. Zeig Abschluss und Vergütung.": "The <strong>highest pay per school certificate</strong>. Show certificate and pay.",
+ "Nur Stellen mit freien Plätzen: Wie viele sind es je Ort? Zeig Ort und Anzahl.": "Only apprenticeships <strong>with free places</strong>: How many are there <strong>per town</strong>? Show town and number.",
+ "Wie viele Stellen gibt es je Ausbildungsdauer? Zeig Dauer und Anzahl.": "How many apprenticeships are there <strong>per training length</strong>? Show length and number.",
+ "Wie viele Nutzer gibt es je Ort? Zeig Ort und Anzahl.": "How many users are there <strong>per town</strong>? Show town and number.",
+ "titel ist weder Gruppe noch Rechnung": "<code>titel</code> is neither a group nor a calculation",
+ "Es zählt nur Zeilen, in denen „anzahl“ steht": "It only counts rows that contain “anzahl”",
+ "Alle Songs, sortiert nach ihrem Genre": "All songs, sorted by their genre"
 }

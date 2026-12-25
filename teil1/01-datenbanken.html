@@ -28,10 +28,10 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
-<script src="../assets/bausteine.js?v=313e0c3830"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=1f42610f18">
+<script src="../assets/bausteine.js?v=0591025c46"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/streaming.js?v=20b07067fa"></script>
 <style>
@@ -177,7 +177,7 @@
     </div>
     <button type="button" class="btn" id="typen-pruefen">Prüfen</button>
     <p class="fb" id="fb3"></p>
-    <p><strong>Warum ist das wichtig?</strong> Hier stehen dieselben Zahlen einmal als Text und einmal als Zahl. Beide Spalten werden sortiert. Führ es aus:</p>
+    <p><strong>Warum ist das wichtig?</strong> Hier stehen dieselben Zahlen einmal als Text und einmal als Zahl. Sortiert wird nach der Text-Spalte. Führ es aus:</p>
     <div id="l3"></div>
     <p class="rule">Zahlen als <code>TEXT</code> werden sortiert wie Wörter: „100“ vor „9“.<br>Darum: Mit Zahlen, die man vergleicht oder rechnet, immer <code>INTEGER</code> oder <code>REAL</code>.</p>
   </section>
@@ -303,12 +303,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   quiz($("wdh"), [
     { q: "In einer Tabelle stehen die Daten in …",
-      options: ["Zeilen und Spalten", "Absätzen", "Ordnern"], right: 0,
+      options: ["Zeilen und Spalten", "Texten und Absätzen", "Ordnern und Dateien"], right: 0,
       miss: [null, "Absätze gibt es in Texten, nicht in Tabellen.", "Ordner sortieren Dateien – in einer Tabelle sind es Zeilen und Spalten."],
       why: "Eine Tabelle besteht aus Zeilen und Spalten – genau wie in Calc." },
-    { q: "Wo hast du schon mit Tabellen gearbeitet?",
-      options: ["Nur in Mathe", "In der Tabellenkalkulation, z. B. LibreOffice Calc", "Noch nie"], right: 1,
-      miss: ["Auch in Calc – das ist eine Tabellenkalkulation.", null, "Fast sicher schon: Stundenplan, Notenliste, Calc …"],
+    { q: "Welches Programm arbeitet mit Tabellen aus Zeilen und Spalten?",
+      options: ["Ein Zeichenprogramm", "LibreOffice Calc", "Ein Musikprogramm"], right: 1,
+      miss: ["Damit malst du Bilder.", null, "Damit hörst oder machst du Musik."],
       why: "In Calc stehen Daten auch in Zeilen und Spalten. Eine Datenbank geht noch weiter." },
   ], { einzeln: true });
 
@@ -372,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: ["Die Tabelle steckt in der Datenbank. Das DBMS ist das Programm, das sie verwaltet.", null, "SQL ist eine Sprache für Datenbanken, nicht für Spiele.", "Diagramme macht man eher in Calc."],
       why: "Datenbankmanagementsystem: speichert, durchsucht und schützt die Daten, z. B. SQLite." },
     { q: "Wann ist eine Datenbank besser als eine Tabellenkalkulation?",
-      options: ["Wenn man schnell ein Diagramm braucht", "Bei vielen Daten und vielen gleichzeitigen Nutzern", "Bei einer Einkaufsliste", "Nie"], right: 1,
+      options: ["Wenn man schnell ein Diagramm braucht", "Bei vielen Daten und vielen Nutzern", "Wenn man allein eine Einkaufsliste schreibt", "Nie"], right: 1,
       miss: ["Diagramme sind die Stärke der Tabellenkalkulation.", null, "Für eine Einkaufsliste reicht ein Zettel.", "Jede größere App benutzt eine Datenbank."],
       why: "Große Datenmengen, viele Nutzer, verknüpfte Tabellen: Datenbank." },
     { q: "Welcher Datentyp passt für einen Preis wie 4,99 €?",
@@ -407,15 +407,15 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: [null, "7 ist die Zahl der Spalten (Attribute).", "Die Tabelle ist eine – darin stehen viele Datensätze."], why: "Jeder Song ist ein Datensatz." },
     { q: "„Polarlicht“ ist …", options: ["ein Wert", "ein Attribut", "eine Tabelle"], right: 0,
       miss: [null, "Das Attribut ist <code>titel</code>; „Polarlicht“ steht darin.", "Eine Tabelle enthält viele Werte."], why: "Ein einzelnes Feld enthält einen Wert." },
-    { q: "Was gehört zu einer Datenbank? (Wähle die beste Antwort.)", options: ["Eine Tabelle", "Mehrere Tabellen, die zusammengehören", "Ein Ordner mit Fotos"], right: 1,
+    { q: "Was gehört zu einer Datenbank? (Wähle die beste Antwort.)", options: ["Genau eine große Tabelle", "Mehrere Tabellen, die zusammengehören", "Ein Ordner mit vielen Fotos und Videos"], right: 1,
       miss: ["Eine Datenbank hat meistens mehrere Tabellen.", null, "Fotos in einem Ordner sind noch keine Datenbank."], why: "Eine Datenbank fasst zusammengehörige Tabellen zusammen – z. B. Songs, Künstler, Nutzer." },
   ]);
   quiz($("tr2"), [
     { q: "Hausnummer wie <code>12a</code>?", options: ["TEXT", "INTEGER", "REAL"], right: 0, miss: [null, "Da ist ein Buchstabe drin.", "Keine Kommazahl."], why: "Mit Buchstaben: Text." },
     { q: "Körpergröße in Metern wie <code>1.78</code>?", options: ["TEXT", "INTEGER", "REAL"], right: 2, miss: ["Mit Größen vergleicht und rechnet man – also Zahl.", "1.78 hat Nachkommastellen.", null], why: "Kommazahl: REAL." },
     { q: "Anzahl der Geschwister?", options: ["TEXT", "INTEGER", "REAL"], right: 1, miss: ["Mit der Anzahl rechnet man.", null, "Halbe Geschwister gibt es in der Statistik nicht – ganze Zahl."], why: "Ganze Zahl: INTEGER." },
-    { q: "Geburtsdatum?", options: ["TEXT im Format JJJJ-MM-TT", "INTEGER", "REAL"], right: 0, miss: [null, "Ein Datum ist keine einfache Zahl.", "Ein Datum ist keine Kommazahl."], why: "SQLite speichert Datum als Text 'JJJJ-MM-TT' – so sortiert es richtig." },
-    { q: "Warum sortiert man ein Datum als <code>'2025-03-01'</code> und nicht als <code>'01.03.2025'</code>?", options: ["Weil es kürzer ist", "Weil Text Zeichen für Zeichen sortiert wird – zuerst muss das Jahr kommen", "Weil Punkte verboten sind"], right: 1,
+    { q: "Geburtsdatum?", options: ["TEXT", "INTEGER", "REAL"], right: 0, miss: [null, "Ein Datum ist keine einfache Zahl.", "Ein Datum ist keine Kommazahl."], why: "SQLite speichert Datum als Text 'JJJJ-MM-TT' – so sortiert es richtig." },
+    { q: "Warum speichert man ein Datum als <code>'2025-03-01'</code> und nicht als <code>'01.03.2025'</code>?", options: ["Weil es kürzer ist und schneller geht", "Weil Text Zeichen für Zeichen sortiert wird", "Weil Punkte in einer Datenbank verboten sind"], right: 1,
       miss: ["Beide sind gleich lang.", null, "Punkte sind erlaubt – aber dann sortiert '01.03.2025' vor '02.01.2024'."], why: "Mit Jahr-Monat-Tag stimmt die Reihenfolge auch beim Sortieren als Text." },
   ]);
   quiz($("tr3"), [

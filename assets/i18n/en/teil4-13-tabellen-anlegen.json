@@ -209,5 +209,13 @@
  "Die Schulrechner löschen den Browser beim Neustart.": "The school computers wipe the browser when they restart.",
  "Die Kursseite speichert nichts von dir.": "The course website doesn't store anything of yours.",
  "Doch – sonst ist deine Arbeit beim nächsten Mal weg.": "You do – otherwise your work is gone next time.",
- "Speichere dein Projekt als .db-Datei. Der Browser allein ist kein sicherer Ort.": "Save your project as a <code>.db</code> file. The browser alone is not a safe place."
+ "Speichere dein Projekt als .db-Datei. Der Browser allein ist kein sicherer Ort.": "Save your project as a <code>.db</code> file. The browser alone is not a safe place.",
+ "Die Spalte ist der Primärschlüssel der Tabelle": "The column is the primary key of the table",
+ "Die Spalte zeigt auf besitzer.id": "The column points to <code>besitzer.id</code>",
+ "tiere, sie ist am wichtigsten": "<code>tiere</code>, it is the most important one",
+ "Ein Wert für die id": "A value for the <code>id</code>",
+ "Sie ist unwichtig, niemand benutzt sie": "It is unimportant, nobody uses it",
+ "Die Datenbank vergibt die Nummer selbst": "The database gives out the number itself",
+ "Es speichert das Tier trotzdem": "It saves the animal anyway",
+ "Es meldet einen Fehler": "It reports an error"
 }

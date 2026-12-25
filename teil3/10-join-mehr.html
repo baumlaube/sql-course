@@ -24,15 +24,15 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/kurs.css?v=dd6aaf404d">
 <link rel="stylesheet" href="../assets/labor.css?v=537cf7c00a">
-<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
+<link rel="stylesheet" href="../assets/bausteine.css?v=1f42610f18">
 <script src="../assets/i18n.js?v=9b66a99a09" data-page="teil3-10-join-mehr" data-langs="de en ar"></script>
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
-<script src="../assets/bausteine.js?v=313e0c3830"></script>
+<script src="../assets/bausteine.js?v=0591025c46"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/labor-extra.js?v=e94bd060f6"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/labor-extra.js?v=f3e4d484cc"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/musik.js?v=c1bfd9240c"></script>
 <script src="../assets/daten/buecherei.js?v=c99f5e2d8a"></script>
 <script src="../assets/daten/pfoten.js?v=7b482f3862"></script>
@@ -147,7 +147,7 @@
     <p>Ein Song kennt seinen Künstler, ein Künstler kennt sein Label. Für „Songs mit Label“ verbindest du <strong>zweimal</strong>:</p>
     <div id="zweck4"></div>
     <div id="probe4" hidden><div id="l4a"></div></div>
-    <p><strong>Jetzt du:</strong> Die Chefin fragt: <em>„Wie viele Likes hat jedes Label insgesamt? Das stärkste zuerst.“</em> Zeig den Labelnamen und die Summe.</p>
+    <p><strong>Jetzt du:</strong> Die Chefin fragt: <em>„Wie viele Likes hat jedes Label insgesamt? Das mit den meisten Likes zuerst.“</em> Zeig den Labelnamen und die Summe.</p>
     <div id="l4b"></div>
     <div id="hints4"></div>
   </section>
@@ -372,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
   L.create($("l4b"), { db: "musik", modus: "frei", tabellen: false, reihenfolge: true, extra: EXTRA,
     loesung: "SELECT labels.name, SUM(songs.likes) AS likes FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id GROUP BY labels.name ORDER BY likes DESC",
     fallen: [
-      { sql: "SELECT labels.name, SUM(songs.likes) FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id GROUP BY labels.name", text: "Die Summen stimmen – jetzt noch sortieren, das stärkste Label zuerst." },
+      { sql: "SELECT labels.name, SUM(songs.likes) FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id GROUP BY labels.name", text: "Die Summen stimmen – jetzt noch sortieren: das Label mit den meisten Likes zuerst." },
       { muster: /COUNT/i, text: "<code>COUNT</code> zählt die Songs. Gefragt sind die Likes zusammen: <code>SUM(songs.likes)</code>." },
       ...IMMER,
     ],
@@ -402,11 +402,11 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   kurzCheck($("quiz"), [
-    { q: "In welcher Reihenfolge stehen die Teile?", options: ["SELECT · FROM · WHERE · JOIN · ON", "SELECT · FROM · JOIN · ON · WHERE · GROUP BY", "SELECT · JOIN · FROM · WHERE"], right: 1,
+    { q: "In welcher Reihenfolge stehen die Teile?", options: ["SELECT · FROM · WHERE · JOIN · ON · GROUP BY", "SELECT · FROM · JOIN · ON · WHERE · GROUP BY", "SELECT · JOIN · FROM · WHERE"], right: 1,
       miss: ["Erst verbinden, dann filtern: <code>JOIN … ON</code> vor <code>WHERE</code>.", null, "Nach <code>SELECT</code> kommt immer <code>FROM</code>."], why: "Verbinden, filtern, gruppieren, sortieren." },
     { q: "Songs mit Labelnamen: Wie viele <code>JOIN</code> brauchst du?", options: ["einen", "zwei", "drei"], right: 1,
       miss: ["<code>songs</code> kennt das Label nicht – nur den Künstler.", null, "Drei Tabellen brauchen zwei Verbindungen."], why: "songs → kuenstler → labels: zwei Verbindungen." },
-    { q: "Zwei Schüler heißen Leon Müller. Du zählst Ausleihen mit <code>GROUP BY leser.vorname, leser.nachname</code>. Was passiert?", options: ["Beide werden zu einer Gruppe zusammengezählt", "SQL meldet einen Fehler", "Alles richtig"], right: 0,
+    { q: "Zwei Schüler heißen Leon Müller. Du zählst Ausleihen mit <code>GROUP BY leser.vorname, leser.nachname</code>. Was passiert?", options: ["Beide werden zusammengezählt", "SQL meldet einen Fehler", "Jeder bekommt seine eigene Zeile"], right: 0,
       miss: [null, "SQL merkt das nicht – für die Datenbank sind das gleiche Werte.", "Leider nicht: Die beiden Leons werden zusammengezählt."], why: "Gruppiere nach <code>leser.id</code> – die ist eindeutig." },
     { q: "Welche Bedingung findet Ausleihen ohne Rückgabedatum?", options: ["<code>zurueck = NULL</code>", "<code>zurueck IS NULL</code>", "<code>zurueck = ''</code>"], right: 1,
       miss: ["Mit <code>=</code> kann man nicht mit „leer“ vergleichen – es kommt nie etwas heraus.", null, "<code>''</code> ist ein leerer Text, nicht NULL."], why: "Leere Werte prüft man mit <code>IS NULL</code>." },
@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Doch: Nach dem <code>JOIN</code> funktioniert <code>WHERE</code> wie gewohnt."],
       why: "Erst verbinden (<code>JOIN … ON …</code>), dann filtern (<code>WHERE</code>)." },
     { q: "Was findet <code>WHERE zurueck IS NOT NULL</code>?",
-      options: ["Ausleihen, die schon zurückgegeben sind", "Ausleihen, die noch fehlen", "Gar nichts", "Alle Ausleihen"], right: 0,
+      options: ["Ausleihen, die schon zurückgegeben sind", "Ausleihen, die noch nicht zurück sind", "Gar nichts", "Alle Ausleihen"], right: 0,
       miss: [null, "Die noch fehlenden haben kein Datum – dafür ist <code>IS NULL</code>.",
         "Es gibt viele Ausleihen mit Rückgabedatum.", "<code>IS NOT NULL</code> sortiert alle ohne Datum aus."],
       why: "<code>IS NOT NULL</code> heißt: In der Spalte steht ein Wert." },
@@ -438,16 +438,16 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Alle Songs von Künstlern aus <strong>Österreich</strong>: Titel und Künstlername.",
       loesung: "SELECT songs.titel, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id WHERE kuenstler.herkunft = 'Österreich'",
       hints: ["Lösung: <code>SELECT songs.titel, kuenstler.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id WHERE kuenstler.herkunft = 'Österreich'</code>"] },
-    { text: "Wie viele Songs gibt es <strong>je Herkunftsland</strong>?",
+    { text: "Wie viele Songs gibt es <strong>je Herkunftsland</strong>? Zeig Land und Anzahl.",
       loesung: "SELECT kuenstler.herkunft, COUNT(*) FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id GROUP BY kuenstler.herkunft",
       hints: ["Lösung: <code>SELECT kuenstler.herkunft, COUNT(*) FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id GROUP BY kuenstler.herkunft</code>"] },
     { text: "Alle Songs, deren Label in <strong>München</strong> sitzt: nur die Titel.",
       loesung: "SELECT songs.titel FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id WHERE labels.stadt = 'München'",
       hints: ["Drei Tabellen: songs → kuenstler → labels.", "Lösung: <code>SELECT songs.titel FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id WHERE labels.stadt = 'München'</code>"] },
-    { text: "Wie viele Songs hat <strong>jedes Label</strong>?",
+    { text: "Wie viele Songs hat <strong>jedes Label</strong>? Zeig Label und Anzahl.",
       loesung: "SELECT labels.name, COUNT(*) FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id GROUP BY labels.name",
       hints: ["Lösung: <code>SELECT labels.name, COUNT(*) FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id GROUP BY labels.name</code>"] },
-    { text: "Der Song mit den <strong>meisten Likes</strong> – mit Künstlername und Label.",
+    { text: "Der Song mit den <strong>meisten Likes</strong>: Titel, Künstlername und Label.",
       loesung: "SELECT songs.titel, kuenstler.name, labels.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id ORDER BY songs.likes DESC LIMIT 1",
       hints: ["Verbinden, sortieren nach <code>songs.likes DESC</code>, <code>LIMIT 1</code>.", "Lösung: <code>SELECT songs.titel, kuenstler.name, labels.name FROM songs JOIN kuenstler ON songs.kuenstler_id = kuenstler.id JOIN labels ON kuenstler.label_id = labels.id ORDER BY songs.likes DESC LIMIT 1</code>"] },
     { text: "Die <strong>3 längsten Songs</strong> mit Titel, Dauer und Künstlername – der längste zuerst.", reihenfolge: true,
@@ -460,7 +460,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Welche Bücher hat <strong>Elif Kaya</strong> ausgeliehen? Nur die Titel.",
       loesung: "SELECT buecher.titel FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id JOIN buecher ON ausleihen.buch_id = buecher.id WHERE leser.vorname = 'Elif' AND leser.nachname = 'Kaya'",
       hints: ["Drei Tabellen, dann <code>WHERE leser.vorname = 'Elif' AND leser.nachname = 'Kaya'</code>.", "Lösung: <code>SELECT buecher.titel FROM ausleihen JOIN leser ON ausleihen.leser_id = leser.id JOIN buecher ON ausleihen.buch_id = buecher.id WHERE leser.vorname = 'Elif' AND leser.nachname = 'Kaya'</code>"] },
-    { text: "Wie oft wurde <strong>jedes Genre</strong> ausgeliehen?",
+    { text: "Wie oft wurde <strong>jedes Genre</strong> ausgeliehen? Zeig Genre und Anzahl.",
       loesung: "SELECT buecher.genre, COUNT(*) FROM ausleihen JOIN buecher ON ausleihen.buch_id = buecher.id GROUP BY buecher.genre",
       hints: ["Lösung: <code>SELECT buecher.genre, COUNT(*) FROM ausleihen JOIN buecher ON ausleihen.buch_id = buecher.id GROUP BY buecher.genre</code>"] },
     { text: "Wie viele Ausleihen hat <strong>jeder Leser</strong>? Zeig id, Vorname, Nachname und Anzahl. <strong>Vorsicht, Namensvettern!</strong>",
@@ -488,9 +488,9 @@ document.addEventListener("DOMContentLoaded", () => {
     { text: "Wie viele Tiere gibt es <strong>je Art</strong>? Artname und Anzahl.",
       loesung: "SELECT arten.name, COUNT(*) FROM tiere JOIN arten ON tiere.art_id = arten.id GROUP BY arten.name",
       hints: ["Lösung: <code>SELECT arten.name, COUNT(*) FROM tiere JOIN arten ON tiere.art_id = arten.id GROUP BY arten.name</code>"] },
-    { text: "Partnersuche: alle <strong>Kuschelpartner</strong> suchenden Tiere mit Fell – Tiername, Art und Wohnort des Besitzers. (Drei Tabellen!)",
-      loesung: "SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Kuschelpartner' AND arten.fell = 'ja'",
-      hints: ["Zwei JOINs von <code>tiere</code> aus, dann zwei Bedingungen mit <code>AND</code>.", "Lösung: <code>SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Kuschelpartner' AND arten.fell = 'ja'</code>"] },
+    { text: "Partnersuche: alle Tiere <strong>mit Fell</strong>, die <strong>Freundschaft</strong> suchen: Tiername, Art und Wohnort des Besitzers. (Drei Tabellen!)",
+      loesung: "SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Freundschaft' AND arten.fell = 'ja'",
+      hints: ["Zwei JOINs von <code>tiere</code> aus, dann zwei Bedingungen mit <code>AND</code>.", "Lösung: <code>SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Freundschaft' AND arten.fell = 'ja'</code>"] },
   ]) });
 
   L.training($("tr4"), { db: "kino", key: "l10-kino", aufgaben: mit([

@@ -27,7 +27,7 @@
 <script src="../assets/i18n.js?v=9b66a99a09" data-page="teil2-fit-teil2" data-langs="de en ar"></script>
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
 <script src="../assets/probe.js?v=f15e40270f"></script>
 <script src="../assets/daten/fit-teil2.js?v=064a635a1f"></script>
 </head>
@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { thema: "where", db: K, text: "Welche Filme dauern <strong>länger als 130 Minuten</strong>?", loesung: "SELECT titel FROM filme WHERE dauer_min > 130" },
       { thema: "where", db: K, text: "Welche Filme sind <strong>ab 18</strong> (FSK 18)?", loesung: "SELECT titel FROM filme WHERE fsk = 18" },
       { thema: "where", db: S, text: "Welche Artikel sind <strong>ausverkauft</strong> (Bestand 0)?", loesung: "SELECT name FROM artikel WHERE bestand = 0" },
-      { thema: "where", db: S, text: "Welche Artikel kosten <strong>100 Euro oder mehr</strong>?", loesung: "SELECT name FROM artikel WHERE preis >= 100" },
+      { thema: "where", db: S, text: "Welche Artikel kosten <strong>99 Euro oder mehr</strong>?", loesung: "SELECT name FROM artikel WHERE preis >= 99" },
       // AND, OR, NOT
       { thema: "logik", db: K, text: "Welche <strong>Komödien</strong> kommen aus <strong>Deutschland</strong>?", loesung: "SELECT titel FROM filme WHERE genre = 'Komödie' AND land = 'Deutschland'" },
       { thema: "logik", db: K, text: "Welche Filme sind ein <strong>Krimi oder ein Thriller</strong>?", loesung: "SELECT titel FROM filme WHERE genre = 'Krimi' OR genre = 'Thriller'" },

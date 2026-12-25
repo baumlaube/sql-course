@@ -28,8 +28,8 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/azubi.js?v=5b1356cc35"></script>
 <script src="../assets/daten/konzerte.js?v=51212600cc"></script>
@@ -308,12 +308,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
   });
   /* Typische Fehler, die in vielen Aufgaben vorkommen */
-  const GLEICH_PROZENT = { muster: /=\s*'[^']*[%_][^']*'/, text: "Mit <code>=</code> sucht SQL das Zeichen <code>%</code> wirklich als Buchstaben. Für ein Muster brauchst du <code>LIKE</code>." };
+  const GLEICH_PROZENT = { muster: /=\s*'[^']*[%_][^']*'/, text: "Mit <code>=</code> sucht SQL die Zeichen <code>%</code> und <code>_</code> wirklich als Text. Für ein Muster brauchst du <code>LIKE</code>." };
   const LIKE_OHNE_PROZENT = { wenn: ({ res, sql }) => res.ok && res.zeilen.length === 0 && /LIKE\s*'[^'%_]*'/i.test(sql),
     text: "Ohne <code>%</code> sucht <code>LIKE</code> genau diesen Text – nicht mehr und nicht weniger. Setz <code>%</code> dorthin, wo noch Text stehen darf." };
   const IN_OHNE_KLAMMER = { muster: /\bIN\s*'/i, text: "Nach <code>IN</code> kommt eine Liste <strong>in Klammern</strong>: <code>IN ('A', 'B')</code>." };
   const BETWEEN_OR = { muster: /BETWEEN\s+\S+\s+OR\b/i, text: "Bei <code>BETWEEN</code> heißt es immer <code>BETWEEN a AND b</code> – mit <code>AND</code>." };
-  const BETWEEN_VERDREHT = { wenn: ({ res, sql }) => res.ok && res.zeilen.length === 0 && /BETWEEN/i.test(sql),
+  const BETWEEN_VERDREHT = { wenn: ({ res, sql }) => { const g = sql.match(/BETWEEN\s+('[^']*'|[\d.]+)\s+AND\s+('[^']*'|[\d.]+)/i);
+      return res.ok && res.zeilen.length === 0 && g && (g[1][0] === "'" ? g[1] > g[2] : +g[1] > +g[2]); },
     text: "0 Zeilen? Bei <code>BETWEEN</code> muss die <strong>kleinere</strong> Grenze zuerst stehen: <code>BETWEEN 180 AND 240</code>." };
   const IMMER = [GLEICH_PROZENT, IN_OHNE_KLAMMER, BETWEEN_OR, LIKE_OHNE_PROZENT, BETWEEN_VERDREHT];
 
@@ -426,7 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
       miss: ["Das findet nur Titel, die mit „licht“ beginnen.", "Das findet nur Titel, die auf „licht“ enden.", null, "Mit <code>=</code> sind <code>%</code> echte Zeichen, keine Platzhalter."],
       why: "Mit % vorne und hinten darf davor und danach beliebiger Text stehen." },
     { q: "<code>WHERE jahr BETWEEN 2020 AND 2022</code> – welche Jahre?",
-      options: ["nur 2021", "2020, 2021 und 2022", "2020 und 2021", "2021 und 2022"], right: 1,
+      options: ["nur 2021, das Jahr dazwischen", "2020, 2021 und 2022", "2020 und 2021", "2021 und 2022"], right: 1,
       miss: ["Die Grenzen gehören bei <code>BETWEEN</code> dazu.", null, "Auch die obere Grenze 2022 gehört dazu.", "Auch die untere Grenze 2020 gehört dazu."],
       why: "Bei <code>BETWEEN</code> gehören beide Grenzen dazu." },
     { q: "Was ist dasselbe wie <code>ort IN ('Augsburg', 'Kempten')</code>?",

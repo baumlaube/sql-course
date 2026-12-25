@@ -272,5 +272,22 @@
  "Jetzt die Datenbank: Diese Abfrage zählt dasselbe. Führ sie aus und schau auf die Zeit.": "<strong>Now the database:</strong> This query counts the same thing. Run it and look at the time.",
  "Ein Türsteher hat alle 50 000 Abrufe auf seinem Klemmbrett. Er prüft jede Zeile: Augsburg – ja oder nein? Er schafft eine Zeile pro Sekunde, ohne Pause. Wie viele Stunden braucht er?": "A bouncer has all 50,000 plays on his clipboard. He checks each row: Augsburg – yes or no? He manages one row per second, without a break. How many hours does he need?",
  "Stunden": "hours",
- "50 000 Sekunden sind fast 14 Stunden – ohne eine einzige Pause. Jetzt tritt die Datenbank gegen ihn an.": "50,000 seconds is almost 14 hours – without a single break. Now the database takes him on."
+ "50 000 Sekunden sind fast 14 Stunden – ohne eine einzige Pause. Jetzt tritt die Datenbank gegen ihn an.": "50,000 seconds is almost 14 hours – without a single break. Now the database takes him on.",
+ "Warum ist das wichtig? Hier stehen dieselben Zahlen einmal als Text und einmal als Zahl. Sortiert wird nach der Text-Spalte. Führ es aus:": "<strong>Why does this matter?</strong> Here are the same numbers once as text and once as a number. The rows are sorted by the text column. Run it:",
+ "Texten und Absätzen": "Texts and paragraphs",
+ "Ordnern und Dateien": "Folders and files",
+ "Ein Zeichenprogramm": "A drawing program",
+ "LibreOffice Calc": "LibreOffice Calc",
+ "Ein Musikprogramm": "A music program",
+ "Bei vielen Daten und vielen Nutzern": "With lots of data and many users",
+ "Wenn man allein eine Einkaufsliste schreibt": "When you write a shopping list on your own",
+ "Genau eine große Tabelle": "Exactly one big table",
+ "Ein Ordner mit vielen Fotos und Videos": "A folder with lots of photos and videos",
+ "Weil es kürzer ist und schneller geht": "Because it is shorter and faster",
+ "Weil Text Zeichen für Zeichen sortiert wird": "Because text is sorted character by character",
+ "Weil Punkte in einer Datenbank verboten sind": "Because dots are forbidden in a database",
+ "Welches Programm arbeitet mit Tabellen aus Zeilen und Spalten?": "Which program works with tables made of rows and columns?",
+ "Damit malst du Bilder.": "You use that to draw pictures.",
+ "Damit hörst oder machst du Musik.": "You use that to listen to or make music.",
+ "Warum speichert man ein Datum als '2025-03-01' und nicht als '01.03.2025'?": "Why do you store a date as <code>'2025-03-01'</code> and not as <code>'01.03.2025'</code>?"
 }

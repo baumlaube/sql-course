@@ -28,9 +28,9 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/labor-extra.js?v=e94bd060f6"></script>
-<script src="../assets/projekt.js?v=35eb603fae"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/labor-extra.js?v=f3e4d484cc"></script>
+<script src="../assets/projekt.js?v=a13968369d"></script>
 <script src="../assets/daten/pfoten.js?v=7b482f3862"></script>
 <script src="../assets/daten/nutzer.js?v=533561c012"></script>
 </head>
@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
 
   quiz($("wdh"), [
-    { q: "Was findet <code>hobby LIKE '%gras%'</code>?", options: ["Hobbys, in denen „gras“ irgendwo vorkommt", "Nur das Hobby „gras“", "Hobbys, die mit „gras“ beginnen"], right: 0,
+    { q: "Was findet <code>hobby LIKE '%gras%'</code>?", options: ["Hobbys, in denen „gras“ irgendwo vorkommt", "Nur Hobbys, die genau „gras“ heißen", "Hobbys, die mit „gras“ beginnen"], right: 0,
       miss: [null, "Dafür bräuchte man <code>=</code>.", "Dafür stünde das % nur hinten."], why: "% vorne und hinten: irgendwo." },
     { q: "Zwei Bedingungen, die beide stimmen müssen, verbindet man mit …", options: ["AND", "OR", "Komma"], right: 0,
       miss: [null, "Bei <code>OR</code> reicht eine.", "Das Komma trennt Spalten, keine Bedingungen."], why: "AND: beide müssen stimmen." },
@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
   quiz($("q2"), [
     { q: "Was steht in der Abfrage, wenn jemand bei „sucht“ <strong>Freundschaft</strong> wählt?", options: ["<code>sucht = :sucht</code>", "<code>sucht = 'Freundschaft'</code>", "<code>sucht = Freundschaft</code>"], right: 1,
       miss: ["Der Platzhalter wird beim Abschicken ersetzt.", null, "Text braucht Anführungszeichen – das erledigt das Programm."], why: "Der Platzhalter wird durch die Eingabe ersetzt – als Text." },
-    { q: "Warum schreibt man die Abfrage mit Platzhaltern statt jedes Mal neu?", options: ["Weil sie dann schneller tippt", "Weil das Programm so für jede Eingabe dieselbe, geprüfte Abfrage benutzt", "Weil Platzhalter hübscher sind"], right: 1,
+    { q: "Warum schreibt man die Abfrage mit Platzhaltern statt jedes Mal neu?", options: ["Weil man dann beim Schreiben schneller tippt", "Weil sie so für jede Eingabe passt", "Weil Platzhalter hübscher sind"], right: 1,
       miss: ["Das Programm tippt nicht.", null, "Es geht um Sicherheit und Ordnung."], why: "Einmal geschrieben, für alle Eingaben benutzt – und die Eingaben werden sicher eingesetzt." },
   ]);
 
@@ -220,12 +220,12 @@ document.addEventListener("DOMContentLoaded", () => {
   kurzCheck($("quiz"), [
     { q: "Ein Feld „Wohnort“ mit Vergleich „ist gleich“ – was wird daraus?", options: ["<code>wohnort LIKE :wohnort</code>", "<code>wohnort = :wohnort</code>", "<code>SELECT wohnort</code>"], right: 1,
       miss: ["„ist gleich“ heißt <code>=</code>.", null, "Das wäre eine Spalte im Ergebnis, kein Suchfeld."], why: "Gleich: <code>=</code>, dahinter der Platzhalter." },
-    { q: "Warum ist eine Auswahlliste für „Art“ besser als ein Textfeld?", options: ["Sie ist bunter", "Man kann nur wählen, was es gibt – keine Tippfehler, keine 0 Treffer", "Textfelder sind verboten"], right: 1,
+    { q: "Warum ist eine Auswahlliste für „Art“ besser als ein Textfeld?", options: ["Sie ist bunter und sieht besser aus", "Man kann nur wählen, was es gibt", "Textfelder sind verboten"], right: 1,
       miss: ["Darum geht es nicht.", null, "Erlaubt sind sie – aber fehleranfälliger."], why: "Vorgegebene Werte passen immer zur Datenbank." },
-    { q: "Ein Besucher lässt alle Felder leer und klickt auf Suchen. Was zeigt dein Formular?", options: ["Nichts", "Alle Tiere – es gibt keine Bedingung", "Eine Fehlermeldung"], right: 1,
+    { q: "Ein Besucher lässt alle Felder leer und klickt auf Suchen. Was zeigt dein Formular?", options: ["Nichts", "Alle Tiere", "Eine Fehlermeldung"], right: 1,
       miss: ["Leere Felder werden übersprungen – dann bleibt kein <code>WHERE</code>.", null, "Das ist kein Fehler."], why: "Ohne Bedingung: alle Zeilen." },
     { q: "Was steht hinter jedem Suchformular?",
-      options: ["Eine Abfrage mit Platzhaltern nach <code>WHERE</code>", "Eine neue Tabelle", "Ein <code>INSERT</code>", "Ein <code>DELETE</code>"], right: 0,
+      options: ["Eine Abfrage mit Platzhaltern nach <code>WHERE</code>", "Eine neue Tabelle nur für die Suche", "Ein <code>INSERT</code>", "Ein <code>DELETE</code>"], right: 0,
       miss: [null, "Für eine Suche wird keine Tabelle angelegt.", "<code>INSERT</code> speichert neue Daten – eine Suche liest nur.",
         "Eine Suche löscht nichts."],
       why: "Hinter dem Formular steht eine parametrisierte Abfrage. Die Eingaben kommen in die Platzhalter." },
@@ -240,12 +240,12 @@ document.addEventListener("DOMContentLoaded", () => {
         "Das findet nur Namen, die mit „ell“ beginnen."],
       why: "„enthält“ wird zu <code>LIKE '%…%'</code>: davor und danach beliebig viel Text." },
     { q: "Warum klebt man die Eingabe nicht einfach in den SQL-Text?",
-      options: ["Jemand könnte SQL-Befehle eintippen, die dann ausgeführt werden", "Weil es zu langsam ist", "Weil Formulare keine Buchstaben kennen", "Das ist kein Problem"], right: 0,
+      options: ["Jemand könnte SQL-Befehle eintippen", "Weil es zu langsam ist", "Weil Formulare keine Buchstaben kennen", "Das ist kein Problem"], right: 0,
       miss: [null, "Langsam ist es nicht. Das Problem ist die Sicherheit.", "Formulare verarbeiten Buchstaben ganz normal.",
         "Doch – das ist eine bekannte Sicherheitslücke."],
       why: "Eingaben gehören in Platzhalter. Sonst kann jemand eigene SQL-Befehle unterschieben." },
     { q: "Was ist eine parametrisierte Abfrage?",
-      options: ["Eine Abfrage mit Platzhaltern, in die später Werte kommen", "Eine Abfrage ohne <code>WHERE</code>", "Eine Abfrage über drei Tabellen", "Eine Abfrage, die sortiert"], right: 0,
+      options: ["Eine Abfrage mit Platzhaltern", "Eine Abfrage ohne <code>WHERE</code>", "Eine Abfrage über drei Tabellen", "Eine Abfrage, die sortiert"], right: 0,
       miss: [null, "Gerade nach <code>WHERE</code> stehen die Platzhalter.", "Mit der Zahl der Tabellen hat das nichts zu tun.",
         "Mit Sortieren hat das nichts zu tun."],
       why: "Platzhalter wie <code>:wohnort</code> werden beim Suchen mit der Eingabe gefüllt." }
@@ -262,9 +262,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   L.create($("inj"), { db: "nutzer", modus: "lesen", tabellen: false, sql: "SELECT benutzername, email FROM nutzer WHERE benutzername = '' OR '1'='1'" });
   quiz($("tr3"), [
-    { q: "Was ist passiert?", options: ["Nichts – kein Nutzer heißt so", "Die Bedingung ist immer wahr (<code>'1'='1'</code>) – das Login zeigt alle 24 Konten mit E-Mail", "Die Datenbank ist abgestürzt"], right: 1,
-      miss: ["Schau aufs Ergebnis: alle Konten.", null, "Sie hat genau getan, was in der Abfrage stand."], why: "Die Eingabe wurde Teil des SQL-Befehls. Das heißt <strong>SQL-Injection</strong> – eine der häufigsten Sicherheitslücken." },
-    { q: "Wie verhindert man das?", options: ["Kürzere Passwörter", "Eingaben nie in den SQL-Text kleben, sondern über Platzhalter (Parameter) übergeben", "Großbuchstaben verbieten"], right: 1,
+    { q: "Was ist passiert?", options: ["Nichts, denn kein Nutzer heißt so", "Das Login zeigt alle 24 Konten", "Die Datenbank ist abgestürzt"], right: 1,
+      miss: ["Schau aufs Ergebnis: alle Konten.", null, "Sie hat genau getan, was in der Abfrage stand."], why: "Die Eingabe wurde Teil des SQL-Befehls: <code>'1'='1'</code> ist immer wahr. Das heißt <strong>SQL-Injection</strong> – eine der häufigsten Sicherheitslücken." },
+    { q: "Wie verhindert man das?", options: ["Kürzere Passwörter", "Eingaben über Platzhalter übergeben", "Großbuchstaben im Passwort verbieten"], right: 1,
       miss: ["Das hilft nicht.", null, "Das hilft nicht."], why: "Mit Platzhaltern bleibt die Eingabe immer nur ein Wert – nie Teil des Befehls. Dein Baukasten setzt Anführungszeichen in Eingaben deshalb sicher." },
   ]);
 });

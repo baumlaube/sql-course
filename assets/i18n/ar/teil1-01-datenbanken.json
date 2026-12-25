@@ -272,5 +272,22 @@
  "Jetzt die Datenbank: Diese Abfrage zählt dasselbe. Führ sie aus und schau auf die Zeit.": "<strong>الآن قاعدة البيانات:</strong> هذا الاستعلام يعدّ الشيء نفسه. نفّذه وانظر إلى الوقت.",
  "Ein Türsteher hat alle 50 000 Abrufe auf seinem Klemmbrett. Er prüft jede Zeile: Augsburg – ja oder nein? Er schafft eine Zeile pro Sekunde, ohne Pause. Wie viele Stunden braucht er?": "حارس الباب لديه كل الـ 50 000 تشغيل على لوحته. يفحص كل صف: أوغسبورغ – نعم أم لا؟ يفحص صفًا واحدًا في الثانية، بدون استراحة. كم ساعة يحتاج؟",
  "Stunden": "ساعات",
- "50 000 Sekunden sind fast 14 Stunden – ohne eine einzige Pause. Jetzt tritt die Datenbank gegen ihn an.": "50 000 ثانية تساوي تقريبًا 14 ساعة – بدون أي استراحة. الآن تتسابق قاعدة البيانات معه."
+ "50 000 Sekunden sind fast 14 Stunden – ohne eine einzige Pause. Jetzt tritt die Datenbank gegen ihn an.": "50 000 ثانية تساوي تقريبًا 14 ساعة – بدون أي استراحة. الآن تتسابق قاعدة البيانات معه.",
+ "Warum ist das wichtig? Hier stehen dieselben Zahlen einmal als Text und einmal als Zahl. Sortiert wird nach der Text-Spalte. Führ es aus:": "<strong>لماذا هذا مهم؟</strong> هنا الأعداد نفسها مرة كنص ومرة كعدد. الترتيب حسب عمود النص. نفّذه:",
+ "Texten und Absätzen": "نصوص وفقرات",
+ "Ordnern und Dateien": "مجلدات وملفات",
+ "Ein Zeichenprogramm": "برنامج رسم",
+ "LibreOffice Calc": "LibreOffice Calc",
+ "Ein Musikprogramm": "برنامج موسيقى",
+ "Bei vielen Daten und vielen Nutzern": "عند وجود بيانات كثيرة ومستخدمين كثيرين",
+ "Wenn man allein eine Einkaufsliste schreibt": "عندما تكتب وحدك قائمة تسوّق",
+ "Genau eine große Tabelle": "جدول واحد كبير بالضبط",
+ "Ein Ordner mit vielen Fotos und Videos": "مجلد فيه صور وفيديوهات كثيرة",
+ "Weil es kürzer ist und schneller geht": "لأنه أقصر وأسرع",
+ "Weil Text Zeichen für Zeichen sortiert wird": "لأن النص يُرتَّب حرفًا بعد حرف",
+ "Weil Punkte in einer Datenbank verboten sind": "لأن النقاط ممنوعة في قاعدة البيانات",
+ "Welches Programm arbeitet mit Tabellen aus Zeilen und Spalten?": "أي برنامج يعمل بجداول من صفوف وأعمدة؟",
+ "Damit malst du Bilder.": "به ترسم الصور.",
+ "Damit hörst oder machst du Musik.": "به تسمع الموسيقى أو تصنعها.",
+ "Warum speichert man ein Datum als '2025-03-01' und nicht als '01.03.2025'?": "لماذا نكتب التاريخ <code>'2025-03-01'</code> وليس <code>'01.03.2025'</code>؟"
 }

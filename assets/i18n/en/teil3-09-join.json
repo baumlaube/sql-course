@@ -225,5 +225,13 @@
  "Für einen Bereich gibt es ein eigenes Wort.": "There is a special word for a range.",
  "✔ Richtig! Erfunden waren OF, SORT BY, WHO und FROM … TO. Richtig heißt es FROM, ORDER BY, WHERE und BETWEEN … AND.": "✔ Correct! Made up were <code>OF</code>, <code>SORT BY</code>, <code>WHO</code> and <code>FROM … TO</code>. The real ones are <code>FROM</code>, <code>ORDER BY</code>, <code>WHERE</code> and <code>BETWEEN … AND</code>.",
  "Frage ②: Du brauchst kuenstler und labels. Die Tabelle songs brauchst du hier nicht.": "Question ②: You need <code>kuenstler</code> and <code>labels</code>. You don't need the table <code>songs</code> here.",
- "Frage ③: In kuenstler steht label_id. Sie zeigt auf labels.id.": "Question ③: <code>kuenstler</code> has <code>label_id</code>. It points to <code>labels.id</code>."
+ "Frage ③: In kuenstler steht label_id. Sie zeigt auf labels.id.": "Question ③: <code>kuenstler</code> has <code>label_id</code>. It points to <code>labels.id</code>.",
+ "Jeder Künstler ist bei einer Plattenfirma (Label). Die Chefin will eine Liste: jeder Künstler mit dem Namen seines Labels.": "Every artist is with a record company (label). The boss wants a list: <strong>every artist with the name of their label</strong>.",
+ "Zu jedem Künstler: sein Name und die Stadt, in der sein Label sitzt.": "For every artist: <strong>their name</strong> and the <strong>city</strong> where their label is based.",
+ "Der Song selbst hat die Nummer 4": "The song itself has the number 4",
+ "Der Song ist vom Künstler mit der id 4": "The song is by the artist with <code>id</code> 4",
+ "Welche Spalten man im Ergebnis sehen will": "Which columns you want to see in the result",
+ "Welche Spalten zusammenpassen": "Which columns belong together",
+ "Die Datenbank meldet immer einen Fehler": "The database always reports an error",
+ "Das Wort name ist als Spaltenname verboten": "The word <code>name</code> is forbidden as a column name"
 }

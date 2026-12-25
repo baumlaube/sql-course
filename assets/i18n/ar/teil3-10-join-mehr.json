@@ -236,5 +236,16 @@
  "Holt zu jedem Song seinen Künstler.": "يجلب لكل أغنية فنانها.",
  "Welche Tabelle kommt in dieser Zeile neu dazu?": "أي جدول يُضاف جديدًا في هذا السطر؟",
  "Holt zu jedem Künstler sein Label.": "يجلب لكل فنان شركته (label).",
- "✔ Richtig! Jeder JOIN holt eine Tabelle dazu – über den Fremdschlüssel der Tabelle davor.": "✔ صحيح! كل <code>JOIN</code> يضيف جدولًا – عبر المفتاح الأجنبي للجدول الذي قبله."
+ "✔ Richtig! Jeder JOIN holt eine Tabelle dazu – über den Fremdschlüssel der Tabelle davor.": "✔ صحيح! كل <code>JOIN</code> يضيف جدولًا – عبر المفتاح الأجنبي للجدول الذي قبله.",
+ "Jetzt du: Die Chefin fragt: „Wie viele Likes hat jedes Label insgesamt? Das mit den meisten Likes zuerst.“ Zeig den Labelnamen und die Summe.": "<strong>دورك الآن:</strong> المديرة تسأل: <em>„كم إعجابًا لكل شركة تسجيل إجمالًا؟ صاحبة أكثر الإعجابات أولًا.“</em> أظهر اسم الشركة والمجموع.",
+ "Die Summen stimmen – jetzt noch sortieren: das Label mit den meisten Likes zuerst.": "المجاميع صحيحة – بقي الترتيب: شركة التسجيل صاحبة أكثر الإعجابات أولًا.",
+ "Wie viele Songs gibt es je Herkunftsland? Zeig Land und Anzahl.": "كم أغنية <strong>لكل بلد منشأ</strong>؟ أظهر البلد والعدد.",
+ "Wie viele Songs hat jedes Label? Zeig Label und Anzahl.": "كم أغنية عند <strong>كل شركة تسجيل</strong>؟ أظهر الشركة والعدد.",
+ "Der Song mit den meisten Likes: Titel, Künstlername und Label.": "الأغنية التي لها <strong>أكثر الإعجابات</strong>: العنوان واسم الفنان وشركة التسجيل.",
+ "Wie oft wurde jedes Genre ausgeliehen? Zeig Genre und Anzahl.": "كم مرة استُعير <strong>كل نوع</strong>؟ أظهر النوع والعدد.",
+ "Partnersuche: alle Tiere mit Fell, die Freundschaft suchen: Tiername, Art und Wohnort des Besitzers. (Drei Tabellen!)": "البحث عن شريك: كل الحيوانات <strong>ذات الفرو</strong> التي تبحث عن <strong>صداقة</strong> (Freundschaft): اسم الحيوان والنوع ومكان سكن المالك. (ثلاثة جداول!)",
+ "Beide werden zusammengezählt": "يُعدّ الاثنان معًا",
+ "Jeder bekommt seine eigene Zeile": "كل واحد يحصل على صف خاص به",
+ "Ausleihen, die noch nicht zurück sind": "الاستعارات التي لم ترجع بعد",
+ "Lösung: SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Freundschaft' AND arten.fell = 'ja'": "الحل: <code>SELECT tiere.name, arten.name, besitzer.wohnort FROM tiere JOIN arten ON tiere.art_id = arten.id JOIN besitzer ON tiere.besitzer_id = besitzer.id WHERE tiere.sucht = 'Freundschaft' AND arten.fell = 'ja'</code>"
 }

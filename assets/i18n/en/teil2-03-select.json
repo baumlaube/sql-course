@@ -254,5 +254,9 @@
  "SQL ist hier genau: ü und ue sind verschiedene Zeichen.": "SQL is exact here: <code>ü</code> and <code>ue</code> are different characters.",
  "Alle Spalten gibt es nur mit *.": "You only get all columns with <code>*</code>.",
  "SQL meldet einen Fehler, statt eine leere Spalte zu zeigen.": "SQL shows an error instead of an empty column.",
- "Spaltennamen genau so schreiben wie in der Tabelle – ohne Umlaute: kuenstler.": "Write column names exactly as in the table – without umlauts: <code>kuenstler</code>."
+ "Spaltennamen genau so schreiben wie in der Tabelle – ohne Umlaute: kuenstler.": "Write column names exactly as in the table – without umlauts: <code>kuenstler</code>.",
+ "Damit man jeden Song eindeutig findet": "So that you can find every song without mix-ups",
+ "Die Abfrage ist viel zu langsam für eine Werbefirma": "The query is far too slow for an advertising agency",
+ "Sie bekommt auch Daten, die sie nicht braucht": "It also gets data that it does not need",
+ "Es kommt eine Spalte, aber sie ist leer": "You get a column, but it is empty"
 }

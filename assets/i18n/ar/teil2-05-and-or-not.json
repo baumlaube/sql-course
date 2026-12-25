@@ -252,5 +252,15 @@
  "Neonlicht": "Neonlicht",
  "Erste Reihe": "Erste Reihe",
  "Feuerwerk": "Feuerwerk",
- "✔ Genau so arbeitet die Datenbank: Jede Zeile braucht zwei Haken – Pop und 2025. Jetzt prüf nach:": "✔ هكذا تمامًا تعمل قاعدة البيانات: كل صف يحتاج إلى علامتَي صح <strong>اثنتين</strong> – Pop <strong>و</strong> 2025. الآن تحقّق:"
+ "✔ Genau so arbeitet die Datenbank: Jede Zeile braucht zwei Haken – Pop und 2025. Jetzt prüf nach:": "✔ هكذا تمامًا تعمل قاعدة البيانات: كل صف يحتاج إلى علامتَي صح <strong>اثنتين</strong> – Pop <strong>و</strong> 2025. الآن تحقّق:",
+ "Eine neue Playlist wird mit dieser Abfrage gebaut:": "قائمة تشغيل جديدة تُبنى بهذا الاستعلام:",
+ "Sei die Datenbank: Prüf jede Zeile wie SQL. Klick die Songs an, die in die Playlist kommen.": "<strong>كن أنت قاعدة البيانات:</strong> افحص كل صف كما يفعل SQL. انقر على الأغاني التي تدخل قائمة التشغيل.",
+ "Songs aus den Jahren 2018 bis 2020 (beide Jahre gehören dazu). Zeig Titel und Jahr.": "أغانٍ من السنوات <strong>2018 إلى 2020</strong> (السنتان تدخلان). أظهر العنوان والسنة.",
+ "0 Zeilen? Prüf die Richtung: mindestens 2018 (>=) und höchstens 2020 (<=).": "0 صفوف؟ افحص الاتجاه: <strong>على الأقل</strong> 2018 (<code>&gt;=</code>) و<strong>على الأكثر</strong> 2020 (<code>&lt;=</code>).",
+ "Ausbildungen, die 36 Monate dauern und noch freie Plätze haben. Zeig Beruf, Betrieb und Plätze.": "أماكن التدريب التي مدتها <strong>36 شهرًا</strong> وفيها <strong>أماكن شاغرة</strong>. أظهر المهنة والشركة والأماكن.",
+ "Nur die Zeilen, deren Ort Augsburg ist": "فقط الصفوف التي مدينتها Augsburg",
+ "Ein Bereich hat zwei Grenzen: jahr >= 2018 und jahr <= 2020.": "للمجال حدّان: <code>jahr &gt;= 2018</code> و<code>jahr &lt;= 2020</code>.",
+ "Lösung: SELECT titel, jahr FROM songs WHERE jahr >= 2018 AND jahr <= 2020": "الحل: <code>SELECT titel, jahr FROM songs WHERE jahr &gt;= 2018 AND jahr &lt;= 2020</code>",
+ "Lösung: SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 36 AND plaetze > 0": "الحل: <code>SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 36 AND plaetze &gt; 0</code>",
+ "„2018 bis 2020“ heißt hier: Beide Jahre gehören dazu. Nimm >= und <=.": "„2018 bis 2020“ تعني هنا: السنتان تدخلان. استعمل <code>&gt;=</code> و<code>&lt;=</code>."
 }

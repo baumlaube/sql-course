@@ -28,8 +28,8 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/azubi.js?v=5b1356cc35"></script>
 <script src="../assets/daten/konzerte.js?v=51212600cc"></script>
@@ -303,7 +303,9 @@ document.addEventListener("DOMContentLoaded", () => {
   /* Typische Fehler, die in vielen Aufgaben vorkommen */
   const LISTE_STATT_ZAHL = { wenn: ({ res, ref }) => res.ok && ref && ref.zeilen.length === 1 && ref.spalten.length === 1 && res.zeilen.length > 1,
     text: "Du bekommst eine Liste. Gefragt ist <strong>eine Zahl</strong> – lass die Datenbank rechnen, z. B. mit <code>COUNT(*)</code>." };
-  const UNGERUNDET = { wenn: ({ res }) => res.ok && res.zeilen.length === 1 && res.zeilen[0].some((v) => typeof v === "number" && !Number.isInteger(v) && String(v).split(".")[1]?.length > 2),
+  const UNGERUNDET = { wenn: ({ res, ref }) => res.ok && ref && res.zeilen.length === ref.zeilen.length
+      && res.zeilen.some((z) => z.some((v) => typeof v === "number" && !Number.isInteger(v) && String(v).split(".")[1]?.length > 2))
+      && ref.zeilen.every((rz) => res.zeilen.some((z) => z.some((v) => typeof v === "number" && rz.some((r) => typeof r === "number" && Math.abs(v - r) <= 0.5)))),
     text: "Fast! Die Zahl hat noch viele Nachkommastellen. Runde sie mit <code>ROUND(…)</code>." };
   const IMMER = [LISTE_STATT_ZAHL, UNGERUNDET];   // MAX/MIN mit weiterer Spalte prüft labor.js selbst
 

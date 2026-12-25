@@ -253,5 +253,10 @@
  "Jetzt im Labor. Den Anfang kennst du schon.": "الآن في المختبر. البداية تعرفها.",
  "id, titel, genre": "id, titel, genre",
  "songs,": "songs،",
- "aber nur, wenn": "لكن فقط إذا"
+ "aber nur, wenn": "لكن فقط إذا",
+ "Das Ergebnis stimmt nur zufällig, weil kein Song genau 300 Sekunden dauert. „Länger als 300“ heißt >.": "النتيجة صحيحة بالصدفة فقط، لأنه لا توجد أغنية مدتها 300 ثانية بالضبط. „أطول من 300“ تعني <code>&gt;</code>.",
+ "Das Ergebnis stimmt nur zufällig, weil kein Song genau 180 Sekunden dauert. Bei „höchstens“ gehören 180 Sekunden dazu: <=.": "النتيجة صحيحة بالصدفة فقط، لأنه لا توجد أغنية مدتها 180 ثانية بالضبط. مع „على الأكثر“ تدخل 180 ثانية أيضًا: <code>&lt;=</code>.",
+ "Titel und Jahr von allen Songs": "العنوان والسنة لكل الأغاني",
+ "Nur die Songs, bei denen ein Jahr steht": "فقط الأغاني التي لها سنة مكتوبة",
+ "Ein zweites WHERE am Ende der Abfrage": "<code>WHERE</code> ثانية في نهاية الاستعلام"
 }

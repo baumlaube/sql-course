@@ -28,8 +28,8 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/azubi.js?v=5b1356cc35"></script>
 <script src="../assets/daten/konzerte.js?v=51212600cc"></script>
@@ -314,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const fertig = (id) => window.Register && Register.done(id);
   quiz($("wdh"), [
     { q: "Was zeigt <code>SELECT titel, jahr FROM songs</code>?",
-      options: ["Alle Spalten der Tabelle", "Nur die Spalten titel und jahr – für alle Songs", "Nur den ersten Song", "Nur Songs mit einem Jahr"], right: 1,
+      options: ["Alle Spalten der Tabelle", "Titel und Jahr von allen Songs", "Nur den ersten Song", "Nur die Songs, bei denen ein Jahr steht"], right: 1,
       miss: ["Alle Spalten bekommst du mit <code>*</code>.", null,
         "<code>SELECT</code> wählt Spalten aus, keine Zeilen. Es kommen alle Songs.",
         "Jeder Song hat ein Jahr. <code>SELECT</code> sortiert keine Zeilen aus."],
@@ -362,6 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sql: "SELECT titel, dauer_sek FROM songs WHERE dauer_sek [[=|<>|<|>|<=|>=]] [[5]]",
     loesung: "SELECT titel, dauer_sek FROM songs WHERE dauer_sek > 300",
     fallen: [
+      { immer: true, muster: />=\s*300\b/, text: "Das Ergebnis stimmt nur zufällig, weil kein Song genau 300 Sekunden dauert. „Länger als 300“ heißt <code>&gt;</code>." },
       { muster: /dauer_sek\s*\S+\s*5\s*$/, text: "In der Spalte stehen <strong>Sekunden</strong>. Wie viele Sekunden sind 5 Minuten? 5 · 60 = …" },
       { muster: /<=?\s*\d/, text: "<code>&lt;</code> heißt <em>kleiner als</em> – das wären die kurzen Songs. Gesucht sind die langen." },
       { muster: /=\s*300\s*$/, text: "Mit <code>=</code> suchst du Songs, die <strong>genau</strong> 300 Sekunden lang sind. Gesucht: länger als 300." },
@@ -391,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loesung: "SELECT titel, kuenstler, likes FROM songs WHERE likes > 50000",
     fallen: [
       { muster: /\d{1,3}\.\d{3}\b/, text: "Vorsicht, Falle! <code>50.000</code> ist für SQL <strong>fünfzig</strong> (der Punkt ist das Komma). Zahlen schreibt man ohne Tausenderpunkt: <code>50000</code>." },
-      { muster: /'\d+'/, text: "<code>likes</code> ist eine Zahl. Zahlen stehen <strong>ohne</strong> Anführungszeichen." },
+      { immer: true, muster: /'\d+'/, text: "<code>likes</code> ist eine Zahl. Zahlen stehen <strong>ohne</strong> Anführungszeichen." },
       { sql: "SELECT titel, kuenstler, likes FROM songs WHERE likes < 50000", text: "Andersherum! <code>&lt;</code> findet Songs mit <strong>weniger</strong> Likes." },
     ],
     ok: "✔ Stark – deine erste eigene WHERE-Abfrage! 7 Hits mit mehr als 50 000 Likes.", onRun: (i) => i.geloest && fertig("s6") });
@@ -455,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Zahlen stehen ohne Anführungszeichen.", "<code>=</code> findet nur Songs mit genau 50 000 Likes."],
       why: "Zahlen ohne Anführungszeichen und ohne Tausenderpunkt: <code>50000</code>." },
     { q: "<code>SELECT titel FROM songs WHERE genre = Indie</code> meldet „no such column: Indie“. Was fehlt?",
-      options: ["Ein Komma", "Die Anführungszeichen um <code>Indie</code>", "Ein <code>*</code>", "Ein zweites <code>WHERE</code>"], right: 1,
+      options: ["Ein Komma", "Die Anführungszeichen um <code>Indie</code>", "Ein <code>*</code>", "Ein zweites <code>WHERE</code> am Ende der Abfrage"], right: 1,
       miss: ["Ein Komma brauchst du nur zwischen Spalten.", null, "<code>*</code> hat mit der Bedingung nichts zu tun.",
         "Ein <code>WHERE</code> reicht."],
       why: "Ohne Anführungszeichen hält SQL <code>Indie</code> für eine Spalte. Text steht in Anführungszeichen: <code>'Indie'</code>." }
@@ -479,7 +480,8 @@ document.addEventListener("DOMContentLoaded", () => {
       hints: ["„Vor 2020“ heißt: kleiner als 2020.", "Lösung: <code>SELECT titel, jahr FROM songs WHERE jahr &lt; 2020</code>"] },
     { text: "Kurze Songs für Social Media: <strong>höchstens 3 Minuten</strong> lang. Zeig Titel und Dauer.",
       loesung: "SELECT titel, dauer_sek FROM songs WHERE dauer_sek <= 180",
-      fallen: [{ muster: /dauer_sek\s*<=?\s*3\b/, text: "<code>dauer_sek</code> zählt Sekunden. 3 Minuten sind 3 · 60 = 180 Sekunden." },
+      fallen: [{ immer: true, muster: /<\s*180\b/, text: "Das Ergebnis stimmt nur zufällig, weil kein Song genau 180 Sekunden dauert. Bei „höchstens“ gehören 180 Sekunden dazu: <code>&lt;=</code>." },
+        { muster: /dauer_sek\s*<=?\s*3\b/, text: "<code>dauer_sek</code> zählt Sekunden. 3 Minuten sind 3 · 60 = 180 Sekunden." },
         { muster: />/, text: "„Höchstens“ heißt: nicht mehr als – also <code>&lt;=</code>." }],
       hints: ["Rechne zuerst: 3 Minuten = ? Sekunden.", "„Höchstens“ heißt <code>&lt;=</code>.",
         "Lösung: <code>SELECT titel, dauer_sek FROM songs WHERE dauer_sek &lt;= 180</code>"] },

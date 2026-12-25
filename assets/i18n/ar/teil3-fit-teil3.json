@@ -55,5 +55,14 @@
  "Haupttabelle ist bestellungen, dazu kommt gerichte. Verbindung: bestellungen.gericht_id = gerichte.id": "الجدول الرئيسي هو <code>bestellungen</code>، ويضاف إليه <code>gerichte</code>. الربط: <code>bestellungen.gericht_id = gerichte.id</code>",
  "Lösung: SELECT bestellungen.menge, gerichte.name FROM bestellungen JOIN gerichte ON bestellungen.gericht_id = gerichte.id": "الحل: <code>SELECT bestellungen.menge, gerichte.name FROM bestellungen JOIN gerichte ON bestellungen.gericht_id = gerichte.id</code>",
  "Haupttabelle ist stunden, dazu kommt schueler. Verbindung: stunden.schueler_id = schueler.id": "الجدول الرئيسي هو <code>stunden</code>، ويضاف إليه <code>schueler</code>. الربط: <code>stunden.schueler_id = schueler.id</code>",
- "Lösung: SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id": "الحل: <code>SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id</code>"
+ "Lösung: SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id": "الحل: <code>SELECT stunden.minuten, schueler.vorname FROM stunden JOIN schueler ON stunden.schueler_id = schueler.id</code>",
+ "Zeig für jede Stunde den Vornamen des Schülers und den Nachnamen des Lehrers.": "أظهر لكل حصة الاسم الأول للتلميذ واسم عائلة المعلّم.",
+ "Zeig für jede Gitarrenstunde den Vor- und Nachnamen des Schülers.": "أظهر لكل حصة <strong>غيتار</strong> (Gitarre) الاسم الأول واسم العائلة للتلميذ.",
+ "Zeig für jede Stunde von Schülern aus Talheim den Vornamen und den Wochentag.": "أظهر لكل حصة لتلاميذ من <strong>Talheim</strong> الاسم الأول ويوم الأسبوع.",
+ "Zeig für jede Bestellung mit einem Dessert das Datum und das Gericht.": "أظهر لكل طلب فيه <strong>حلوى</strong> (Dessert) التاريخ والطبق.",
+ "Wie viele Stunden stehen für jeden Lehrer in der Datenbank? Zeig Nachname des Lehrers und Anzahl.": "كم حصة في قاعدة البيانات <strong>لكل معلّم</strong>؟ أظهر اسم عائلة المعلّم والعدد.",
+ "Welche Pizzen wurden aus dem Stadtteil Nordend bestellt? Zeig Datum und Gericht.": "أي <strong>البيتزا</strong> (Pizza) طُلبت من الحي <strong>Nordend</strong>؟ أظهر التاريخ والطبق.",
+ "Zeig für jede Stunde von Amira Haddad den Vor- und Nachnamen des Lehrers.": "أظهر لكل حصة لـ <strong>Amira Haddad</strong> الاسم الأول واسم العائلة للمعلّم.",
+ "Zeig für jede Stunde am Freitag den Vornamen des Schülers und das Instrument.": "أظهر لكل حصة يوم <strong>الجمعة</strong> (Freitag) الاسم الأول للتلميذ والآلة الموسيقية.",
+ "Zeig für jede Bestellung, die noch unterwegs ist, den Namen des Gerichts.": "أظهر لكل طلب <strong>ما زال في الطريق</strong> اسم الطبق."
 }

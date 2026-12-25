@@ -225,5 +225,13 @@
  "Für einen Bereich gibt es ein eigenes Wort.": "للنطاق توجد كلمة خاصة.",
  "✔ Richtig! Erfunden waren OF, SORT BY, WHO und FROM … TO. Richtig heißt es FROM, ORDER BY, WHERE und BETWEEN … AND.": "✔ صحيح! المُختلَق كان <code>OF</code> و<code>SORT BY</code> و<code>WHO</code> و<code>FROM … TO</code>. الصحيح هو <code>FROM</code> و<code>ORDER BY</code> و<code>WHERE</code> و<code>BETWEEN … AND</code>.",
  "Frage ②: Du brauchst kuenstler und labels. Die Tabelle songs brauchst du hier nicht.": "السؤال ②: تحتاج <code>kuenstler</code> و<code>labels</code>. لا تحتاج الجدول <code>songs</code> هنا.",
- "Frage ③: In kuenstler steht label_id. Sie zeigt auf labels.id.": "السؤال ③: في <code>kuenstler</code> يوجد <code>label_id</code>. يشير إلى <code>labels.id</code>."
+ "Frage ③: In kuenstler steht label_id. Sie zeigt auf labels.id.": "السؤال ③: في <code>kuenstler</code> يوجد <code>label_id</code>. يشير إلى <code>labels.id</code>.",
+ "Jeder Künstler ist bei einer Plattenfirma (Label). Die Chefin will eine Liste: jeder Künstler mit dem Namen seines Labels.": "كل فنان عند شركة تسجيل (Label). المديرة تريد قائمة: <strong>كل فنان مع اسم شركة التسجيل الخاصة به</strong>.",
+ "Zu jedem Künstler: sein Name und die Stadt, in der sein Label sitzt.": "لكل فنان: <strong>اسمه</strong> و<strong>المدينة</strong> التي فيها شركة التسجيل الخاصة به.",
+ "Der Song selbst hat die Nummer 4": "الأغنية نفسها رقمها 4",
+ "Der Song ist vom Künstler mit der id 4": "الأغنية للفنان صاحب الـ <code>id</code> 4",
+ "Welche Spalten man im Ergebnis sehen will": "أي أعمدة نريد أن نراها في النتيجة",
+ "Welche Spalten zusammenpassen": "أي أعمدة يناسب بعضها بعضًا",
+ "Die Datenbank meldet immer einen Fehler": "قاعدة البيانات تعطي دائمًا رسالة خطأ",
+ "Das Wort name ist als Spaltenname verboten": "الكلمة <code>name</code> ممنوعة كاسم عمود"
 }

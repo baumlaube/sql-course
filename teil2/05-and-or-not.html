@@ -28,10 +28,10 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<link rel="stylesheet" href="../assets/bausteine.css?v=55753a39aa">
-<script src="../assets/bausteine.js?v=313e0c3830"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<link rel="stylesheet" href="../assets/bausteine.css?v=1f42610f18">
+<script src="../assets/bausteine.js?v=0591025c46"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
 <script src="../assets/daten/tonspur.js?v=a2b9168316"></script>
 <script src="../assets/daten/azubi.js?v=5b1356cc35"></script>
 <script src="../assets/daten/konzerte.js?v=51212600cc"></script>
@@ -112,9 +112,9 @@
     <h2><span class="step-no">1</span> Überleg: zwei Bedingungen <span class="chip">4 Minuten</span></h2>
     <div id="film1"></div>
     <div id="tab-songs"></div>
-    <p>Die Playlist „Pop 2025“ wird mit dieser Abfrage gebaut:</p>
+    <p>Eine neue Playlist wird mit dieser Abfrage gebaut:</p>
     <pre class="sql" data-farbe>SELECT titel FROM songs WHERE genre = 'Pop' AND jahr = 2025</pre>
-    <p><strong>Sei die Datenbank:</strong> Prüf jede Zeile wie SQL. Klick die Songs an, die in die Playlist kommen. Führ noch nichts aus!</p>
+    <p><strong>Sei die Datenbank:</strong> Prüf jede Zeile wie SQL. Klick die Songs an, die in die Playlist kommen.</p>
     <div id="pred1"></div>
     <div id="probe1" hidden>
       <p><strong>Probier es aus:</strong></p>
@@ -462,7 +462,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Nach <code>OR</code> fehlt eine vollständige Bedingung. <code>'Pop'</code> allein prüft nichts."],
       why: "Mischst du <code>AND</code> und <code>OR</code>, setz Klammern um das <code>OR</code>." },
     { q: "Was findet <code>WHERE NOT ort = 'Augsburg'</code>?",
-      options: ["Alle Zeilen, deren Ort nicht Augsburg ist", "Nur die Zeilen aus Augsburg", "Gar nichts", "Einen Fehler"], right: 0,
+      options: ["Alle Zeilen, deren Ort nicht Augsburg ist", "Nur die Zeilen, deren Ort Augsburg ist", "Gar nichts", "Einen Fehler"], right: 0,
       miss: [null, "Ohne <code>NOT</code> wäre das so. <code>NOT</code> dreht die Bedingung um.",
         "Es gibt viele andere Orte. Die kommen alle.", "<code>NOT</code> vor einer Bedingung ist erlaubt."],
       why: "<code>NOT</code> dreht eine Bedingung um: alle außer Augsburg." }
@@ -481,11 +481,11 @@ document.addEventListener("DOMContentLoaded", () => {
       loesung: "SELECT titel, genre FROM songs WHERE genre = 'Indie' OR genre = 'Rock'",
       fallen: [UND_FALLE, OR_RUMPF],
       hints: ["Achtung, Sprachfalle: Ein Song ist Indie <strong>oder</strong> Rock.", "Lösung: <code>SELECT titel, genre FROM songs WHERE genre = 'Indie' OR genre = 'Rock'</code>"] },
-    { text: "Songs aus den Jahren <strong>2016 bis 2018</strong> (beide Jahre gehören dazu). Zeig Titel und Jahr.",
-      loesung: "SELECT titel, jahr FROM songs WHERE jahr >= 2016 AND jahr <= 2018",
-      fallen: [{ sql: "SELECT titel, jahr FROM songs WHERE jahr > 2016 AND jahr < 2018", text: "„Bis“ und „von“ heißt hier: die Grenzen gehören dazu. Nimm <code>&gt;=</code> und <code>&lt;=</code>." },
-        { wenn: ({ res, sql }) => res.ok && res.zeilen.length === 0 && /\bAND\b/i.test(sql) && /2016/.test(sql), text: "0 Zeilen? Prüf die Richtung: <strong>mindestens</strong> 2016 (<code>&gt;=</code>) und <strong>höchstens</strong> 2018 (<code>&lt;=</code>)." }],
-      hints: ["Ein Bereich hat zwei Grenzen: <code>jahr &gt;= 2016</code> und <code>jahr &lt;= 2018</code>.", "Lösung: <code>SELECT titel, jahr FROM songs WHERE jahr &gt;= 2016 AND jahr &lt;= 2018</code>"] },
+    { text: "Songs aus den Jahren <strong>2018 bis 2020</strong> (beide Jahre gehören dazu). Zeig Titel und Jahr.",
+      loesung: "SELECT titel, jahr FROM songs WHERE jahr >= 2018 AND jahr <= 2020",
+      fallen: [{ sql: "SELECT titel, jahr FROM songs WHERE jahr > 2018 AND jahr < 2020", text: "„2018 bis 2020“ heißt hier: Beide Jahre gehören dazu. Nimm <code>&gt;=</code> und <code>&lt;=</code>." },
+        { wenn: ({ res, sql }) => res.ok && res.zeilen.length === 0 && /\bAND\b/i.test(sql) && /2018/.test(sql), text: "0 Zeilen? Prüf die Richtung: <strong>mindestens</strong> 2018 (<code>&gt;=</code>) und <strong>höchstens</strong> 2020 (<code>&lt;=</code>)." }],
+      hints: ["Ein Bereich hat zwei Grenzen: <code>jahr &gt;= 2018</code> und <code>jahr &lt;= 2020</code>.", "Lösung: <code>SELECT titel, jahr FROM songs WHERE jahr &gt;= 2018 AND jahr &lt;= 2020</code>"] },
     { text: "<strong>Elektro</strong>-Songs, die <strong>kürzer als 5 Minuten</strong> sind. Zeig Titel und Dauer.",
       loesung: "SELECT titel, dauer_sek FROM songs WHERE genre = 'Elektro' AND dauer_sek < 300",
       fallen: [{ muster: /dauer_sek\s*<=?\s*5\b/, text: "5 Minuten = 300 Sekunden." }],
@@ -509,10 +509,10 @@ document.addEventListener("DOMContentLoaded", () => {
       loesung: "SELECT beruf, ort FROM stellen WHERE ort = 'Regensburg' OR ort = 'Landshut'",
       fallen: [UND_FALLE, OR_RUMPF],
       hints: ["Sprachfalle! Eine Stelle liegt in Regensburg <strong>oder</strong> in Landshut.", "Lösung: <code>SELECT beruf, ort FROM stellen WHERE ort = 'Regensburg' OR ort = 'Landshut'</code>"] },
-    { text: "Kurze Ausbildungen: <strong>24 Monate</strong> – und es müssen noch <strong>Plätze frei</strong> sein. Zeig Beruf, Betrieb und Plätze.",
-      loesung: "SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 24 AND plaetze > 0",
-      fallen: [{ sql: "SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 24", text: "Fast! Prüf noch, ob Plätze frei sind: <code>plaetze &gt; 0</code>." }],
-      hints: ["Lösung: <code>SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 24 AND plaetze &gt; 0</code>"] },
+    { text: "Ausbildungen, die <strong>36 Monate</strong> dauern und noch <strong>freie Plätze</strong> haben. Zeig Beruf, Betrieb und Plätze.",
+      loesung: "SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 36 AND plaetze > 0",
+      fallen: [{ sql: "SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 36", text: "Fast! Prüf noch, ob Plätze frei sind: <code>plaetze &gt; 0</code>." }],
+      hints: ["Lösung: <code>SELECT beruf, betrieb, plaetze FROM stellen WHERE dauer_monate = 36 AND plaetze &gt; 0</code>"] },
     { text: "Sara sucht <strong>in Nürnberg oder Ingolstadt</strong> – aber nur Stellen mit <strong>mindestens 1000 Euro</strong>. Zeig Beruf, Ort und Vergütung.",
       loesung: "SELECT beruf, ort, verguetung FROM stellen WHERE (ort = 'Nürnberg' OR ort = 'Ingolstadt') AND verguetung >= 1000",
       fallen: [{ sql: "SELECT beruf, ort, verguetung FROM stellen WHERE ort = 'Nürnberg' OR ort = 'Ingolstadt' AND verguetung >= 1000", text: "Klammer-Falle! In Nürnberg sind Stellen unter 1000 Euro dabei. <code>AND</code> wird zuerst geprüft – setz Klammern um das <code>OR</code>." }],

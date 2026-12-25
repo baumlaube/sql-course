@@ -128,5 +128,14 @@
  "Bau hier dein Suchformular aus Lektion 15 noch einmal. Es geht schnell.": "ابنِ هنا نموذج البحث من الدرس 15 مرة أخرى. هذا سريع.",
  "Schreib drei Suchfragen zu deiner Datenbank auf einen Zettel. Mindestens eine Frage findet ein Tier, das du gerade angemeldet hast. Zum Beispiel: „Welche Kaninchen mögen Hüpfen?“": "اكتب <strong>ثلاثة أسئلة بحث</strong> عن قاعدة بياناتك على ورقة. سؤال واحد على الأقل يجد حيوانًا سجّلته للتو. مثلًا: <em>„أي أرانب تحب القفز؟“</em>",
  "Tausch mit deinem Nachbarn den Platz. Jeder beantwortet die Fragen des anderen – nur mit dem Formular, ohne SQL.": "بدّل المكان مع جارك. كل واحد يجيب عن أسئلة الآخر – <strong>بالنموذج فقط</strong>، بدون SQL.",
- "Findet dein Nachbar alles, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt ein Feld im Formular – oder ein Tier in der Datenbank. Allein? Beantworte deine Fragen selbst.": "إذا وجد جارك كل شيء، فالإدخال والبحث يعملان معًا – <strong>تطبيقك يعمل</strong>. هل بقي سؤال بلا جواب؟ إذن ينقص حقل في النموذج – أو حيوان في قاعدة البيانات. وحدك؟ أجب عن أسئلتك بنفسك."
+ "Findet dein Nachbar alles, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt ein Feld im Formular – oder ein Tier in der Datenbank. Allein? Beantworte deine Fragen selbst.": "إذا وجد جارك كل شيء، فالإدخال والبحث يعملان معًا – <strong>تطبيقك يعمل</strong>. هل بقي سؤال بلا جواب؟ إذن ينقص حقل في النموذج – أو حيوان في قاعدة البيانات. وحدك؟ أجب عن أسئلتك بنفسك.",
+ "Wenn dein Nachbar alles findet, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt vielleicht ein Feld im Formular – oder ein Tier in der Datenbank. Du arbeitest allein? Beantworte deine Fragen selbst.": "إذا وجد جارك كل شيء، فالإدخال والبحث يعملان معًا – <strong>تطبيقك يعمل</strong>. هل بقي سؤال بلا جواب؟ إذن ربما ينقص حقل في النموذج – أو حيوان في قاعدة البيانات. تعمل وحدك؟ أجب عن أسئلتك بنفسك.",
+ "Das wurde beim Bauen vergessen": "نُسي عند البناء",
+ "Die Datenbank vergibt sie selbst": "قاعدة البيانات تعطيه بنفسها",
+ "Speichern, „drei“ ist ja auch eine Zahl": "تحفظ، فـ „drei“ (ثلاثة) عدد أيضًا",
+ "Möglichst viele Tabellen und Datensätze": "أكبر عدد ممكن من الجداول والسجلات",
+ "Formulare, die man ohne SQL bedienen kann": "نماذج نستخدمها دون SQL",
+ "Trotzdem speichern und das Feld leer lassen": "تحفظ مع ذلك وتترك الحقل فارغًا",
+ "Die erste Spalte jeder Tabelle, meist heißt sie id": "العمود الأول في كل جدول، واسمه غالبًا id",
+ "Damit die Abfrage schneller läuft": "حتى يعمل الاستعلام أسرع"
 }

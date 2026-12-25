@@ -28,10 +28,10 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/labor-extra.js?v=e94bd060f6"></script>
-<script src="../assets/film.js?v=da869f60b8"></script>
-<script src="../assets/projekt.js?v=35eb603fae"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/labor-extra.js?v=f3e4d484cc"></script>
+<script src="../assets/film.js?v=2ba8eb0a8d"></script>
+<script src="../assets/projekt.js?v=a13968369d"></script>
 <script src="../assets/daten/pfoten.js?v=7b482f3862"></script>
 </head>
 <body>
@@ -233,7 +233,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const LEISTE_CREATE = ["CREATE TABLE", "(", ")", ",", "INTEGER PRIMARY KEY", "TEXT", "INTEGER", "REAL", "REFERENCES", ";"];
   const LEISTE_INSERT = ["INSERT INTO", "(", ")", ",", "VALUES", "'…'", ";"];
-  const pragma = (t) => `SELECT name, upper(type) AS typ, pk FROM pragma_table_info('${t}') ORDER BY cid`;
+  const pragma = (t, fk) => (fk
+    ? `SELECT name, upper(type) AS typ, pk, (SELECT lower("table") FROM pragma_foreign_key_list('${t}') f WHERE lower(f."from") = lower(i.name)) AS zeigt_auf FROM pragma_table_info('${t}') i ORDER BY cid`
+    : `SELECT name, upper(type) AS typ, pk FROM pragma_table_info('${t}') ORDER BY cid`);
   const KEIN_ANFUEHRUNG = { muster: /VALUES\s*\((?:[^)]*,)?\s*(?!NULL\b)[A-Za-zÄÖÜäöü][\wäöüß]*\s*[,)]/i, text: "Text-Werte stehen in Anführungszeichen: <code>'Lisa'</code>." };
   /* Erklärfilm 1: CREATE TABLE – eine leere Tabelle bekommt Spalte für Spalte Name und Datentyp */
   Labor.film(document.getElementById("film1"), {
@@ -313,9 +315,9 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   quiz($("q2"), [
-    { q: "Was bedeutet <code>besitzer_id INTEGER REFERENCES besitzer(id)</code>?", options: ["Die Spalte ist der Primärschlüssel", "Die Spalte zeigt auf die <code>id</code> in der Tabelle <code>besitzer</code>", "Die Spalte kopiert alle Besitzer"], right: 1,
+    { q: "Was bedeutet <code>besitzer_id INTEGER REFERENCES besitzer(id)</code>?", options: ["Die Spalte ist der Primärschlüssel der Tabelle", "Die Spalte zeigt auf <code>besitzer.id</code>", "Die Spalte kopiert alle Besitzer"], right: 1,
       miss: ["Primärschlüssel ist <code>id</code>.", null, "Es wird nur eine Nummer gespeichert – der Verweis."], why: "<code>REFERENCES</code> legt den Fremdschlüssel fest." },
-    { q: "Welche Tabelle muss man zuerst anlegen?", options: ["<code>tiere</code>", "<code>besitzer</code> und <code>arten</code>"], right: 1,
+    { q: "Welche Tabelle muss man zuerst anlegen?", options: ["<code>tiere</code>, sie ist am wichtigsten", "<code>besitzer</code> und <code>arten</code>"], right: 1,
       miss: ["<code>tiere</code> verweist auf die anderen – die müssen schon da sein.", null], why: "Erst das, worauf verwiesen wird." },
   ]);
 
@@ -346,18 +348,18 @@ document.addEventListener("DOMContentLoaded", () => {
       { text: "Die Tabellen hängen über Fremdschlüssel (REFERENCES) zusammen", pruef: (db) => tabs(db).some((t) => fks(db, t) > 0) },
       { text: "In jeder Tabelle stehen mindestens 3 Zeilen", pruef: (db) => { const zu = tabs(db).filter((t) => anzahl(db, t) < 3); return tabs(db).length > 0 && !zu.length || (zu.length ? `Noch zu wenig in: ${zu.join(", ")}` : false); } },
       { text: "Die Tabelle mit den Fremdschlüsseln (deine Tiere) hat mindestens 8 Zeilen", pruef: (db) => tabs(db).some((t) => fks(db, t) > 0 && anzahl(db, t) >= 8) },
-      { text: "Jeder Fremdschlüssel zeigt auf eine vorhandene Zeile", pruef: (db) => { if (!tabs(db).length) return false; const r = db.exec("PRAGMA foreign_key_check")[0]; return !r || `${r.values.length} Verweise ins Nichts in: ${[...new Set(r.values.map((v) => v[0]))].join(", ")}`; } },
+      { text: "Jeder Fremdschlüssel zeigt auf eine vorhandene Zeile", pruef: (db) => { if (!tabs(db).some((t) => db.exec(`PRAGMA foreign_key_list("${t}")`)[0])) return false; const r = db.exec("PRAGMA foreign_key_check")[0]; return !r || `${r.values.length} Verweise ins Nichts in: ${[...new Set(r.values.map((v) => v[0]))].join(", ")}`; } },
     ],
   });
 
   kurzCheck($("quiz"), [
-    { q: "Was fehlt? <code>INSERT INTO besitzer (vorname, wohnort) VALUES ('Tom')</code>", options: ["Nichts", "Ein Wert für <code>wohnort</code>", "Die <code>id</code>"], right: 1,
+    { q: "Was fehlt? <code>INSERT INTO besitzer (vorname, wohnort) VALUES ('Tom')</code>", options: ["Nichts", "Ein Wert für <code>wohnort</code>", "Ein Wert für die <code>id</code>"], right: 1,
       miss: ["Zwei Spalten, aber nur ein Wert.", null, "Die <code>id</code> vergibt die Datenbank selbst."], why: "Gleich viele Werte wie Spalten." },
-    { q: "Warum lässt man die <code>id</code> beim <code>INSERT</code> meist weg?", options: ["Sie ist unwichtig", "Die Datenbank vergibt die nächste freie Nummer selbst – so gibt es keine doppelten", "Weil sie Text ist"], right: 1,
+    { q: "Warum lässt man die <code>id</code> beim <code>INSERT</code> meist weg?", options: ["Sie ist unwichtig, niemand benutzt sie", "Die Datenbank vergibt die Nummer selbst", "Weil sie Text ist"], right: 1,
       miss: ["Sie ist sogar sehr wichtig – deshalb überlässt man sie der Datenbank.", null, "Sie ist eine Zahl."], why: "Bei <code>INTEGER PRIMARY KEY</code> zählt die Datenbank selbst weiter." },
     { q: "Was ist falsch? <code>CREATE TABLE arten (id INTEGER PRIMARY KEY, name TEXT,)</code>", options: ["Komma nach der letzten Spalte", "Es fehlt ein Fremdschlüssel", "<code>name</code> ist verboten"], right: 0,
       miss: [null, "Nicht jede Tabelle braucht einen.", "<code>name</code> ist erlaubt."], why: "Nach der letzten Spalte kommt die Klammer zu – kein Komma." },
-    { q: "Ein Tier soll den Besitzer mit der ID 42 bekommen – den gibt es nicht. Was macht dein Projekt?", options: ["Es speichert trotzdem", "Es meldet einen Fehler, weil der Fremdschlüssel ins Nichts zeigen würde", "Es legt Besitzer 42 an"], right: 1,
+    { q: "Ein Tier soll den Besitzer mit der ID 42 bekommen – den gibt es nicht. Was macht dein Projekt?", options: ["Es speichert das Tier trotzdem", "Es meldet einen Fehler", "Es legt Besitzer 42 an"], right: 1,
       miss: ["Mit <code>REFERENCES</code> passt die Datenbank auf.", null, "Woher sollte sie wissen, wer das ist?"], why: "Fremdschlüssel schützen die Daten vor Verweisen ins Nichts." },
     { q: "Wie legst du eine Spalte an, die auf die Tabelle <code>arten</code> zeigt?",
       options: ["<code>art_id INTEGER REFERENCES arten(id)</code>", "<code>art_id TEXT</code>", "<code>arten INTEGER PRIMARY KEY</code>", "<code>art_id REFERENCES arten</code> ohne Typ"], right: 0,
@@ -371,7 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "SQL füllt immer eine Tabelle nach der anderen.", "Nicht egal: Ein Fremdschlüssel darf nicht ins Nichts zeigen."],
       why: "Erst die Tabellen, auf die verwiesen wird. Dann die Tabelle mit den Fremdschlüsseln." },
     { q: "Welche Zeile fügt eine neue Art ein?",
-      options: ["<code>INSERT INTO arten (name) VALUES ('Hamster')</code>", "<code>INSERT arten VALUES Hamster</code>", "<code>CREATE TABLE arten ('Hamster')</code>", "<code>SELECT 'Hamster' INTO arten</code>"], right: 0,
+      options: ["<code>INSERT INTO arten (name) VALUES ('Hamster')</code>", "<code>INSERT arten VALUES Hamster</code>", "<code>CREATE TABLE arten (name) VALUES ('Hamster')</code>", "<code>SELECT 'Hamster' INTO arten</code>"], right: 0,
       miss: [null, "Es fehlen <code>INTO</code>, die Spalte, die Klammern und die Anführungszeichen.",
         "<code>CREATE TABLE</code> legt eine neue Tabelle an, keine Zeile.", "Mit <code>SELECT</code> fragst du ab, du fügst nichts ein."],
       why: "<code>INSERT INTO tabelle (spalten) VALUES (werte)</code>. Text in Anführungszeichen." },
@@ -406,7 +408,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fallen: [{ muster: /preis\s+INTEGER/i, text: "Ein Preis hat Nachkommastellen: <code>REAL</code>." }],
       hints: ["Lösung: <code>CREATE TABLE futter (id INTEGER PRIMARY KEY, name TEXT, preis REAL)</code>"] },
     { text: "Leg die Tabelle <code>termine</code> an: <code>id</code> (Primärschlüssel), <code>tier_id</code> (Fremdschlüssel auf <code>tiere</code>), <code>datum</code> (Text), <code>ort</code> (Text).", leiste: LEISTE_CREATE,
-      zustand: pragma("termine"), loesung: "CREATE TABLE termine (id INTEGER PRIMARY KEY, tier_id INTEGER REFERENCES tiere(id), datum TEXT, ort TEXT)",
+      zustand: pragma("termine", true), loesung: "CREATE TABLE termine (id INTEGER PRIMARY KEY, tier_id INTEGER REFERENCES tiere(id), datum TEXT, ort TEXT)",
       hints: ["Fremdschlüssel: <code>tier_id INTEGER REFERENCES tiere(id)</code>.", "Lösung: <code>CREATE TABLE termine (id INTEGER PRIMARY KEY, tier_id INTEGER REFERENCES tiere(id), datum TEXT, ort TEXT)</code>"] },
   ] });
   L.training($("tr3"), { db: "pfoten", key: "l13-profi", aufgaben: [

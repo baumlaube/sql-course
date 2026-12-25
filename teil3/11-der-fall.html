@@ -28,8 +28,8 @@
 <script src="../assets/kurs.js?v=5d38853de5"></script>
 <script src="../assets/register.js?v=d432b04475"></script>
 <script src="../assets/sqljs/sql-wasm.js?v=d6a9cc234e"></script>
-<script src="../assets/labor.js?v=a8fd6bb3c7"></script>
-<script src="../assets/labor-extra.js?v=e94bd060f6"></script>
+<script src="../assets/labor.js?v=6ad3fb3c05"></script>
+<script src="../assets/labor-extra.js?v=f3e4d484cc"></script>
 <script src="../assets/daten/fundsache.js?v=2743292568"></script>
 <script src="../assets/daten/fall.js?v=05625d4ed0"></script>
 <style>
@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   L.training($("spuren"), { db: "fall", key: "l11-spuren", aufgaben: [
-    { text: "<strong>Spur 1 – die Datei.</strong> Finde in <code>dateien</code> die Dateien zum Song „Mondscheinmaschine“. Welche <code>id</code> hat die Master-Datei?",
+    { text: "<strong>Spur 1 – die Datei.</strong> Finde in <code>dateien</code> die Dateien zum Song „Mondscheinmaschine“. Zeig <strong>id und Dateiname</strong>. Welche <code>id</code> hat die Master-Datei?",
       loesung: "SELECT id, dateiname FROM dateien WHERE dateiname LIKE '%Mondschein%'",
       pruefe: spur((r) => enthaelt(r, "Mondscheinmaschine_MASTER.wav", 7) && r.zeilen.length <= 3 ? true
         : r.zeilen.length > 3 ? T("Das sind zu viele Dateien. Such nur die mit „Mondschein“ im Namen – mit <code>LIKE</code>.")
@@ -269,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   L.training($("tr3"), { db: "fall", key: "l11-profi", aufgaben: [
-    { text: "Was hat die Person, die du in der Entscheidung gewählt hast, sonst noch geöffnet? Such ihre <code>id</code> in <code>mitarbeiter</code>. Zeig dann <strong>Dateiname, Aktion und Zeitpunkt</strong> aller ihrer Zugriffe.",
+    { text: "Was hat die Person aus <strong>Spur 6</strong> sonst noch geöffnet? Such ihre <code>id</code> in <code>mitarbeiter</code>. Zeig dann <strong>Dateiname, Aktion und Zeitpunkt</strong> aller ihrer Zugriffe.",
       loesung: "SELECT dateien.dateiname, zugriffe.aktion, zugriffe.zeitpunkt FROM zugriffe JOIN dateien ON zugriffe.datei_id = dateien.id WHERE zugriffe.mitarbeiter_id = 6",
       hints: ["Erst den Fall lösen. Die <code>id</code> der Person steht in der Tabelle <code>mitarbeiter</code>.", "Verbinde <code>zugriffe</code> mit <code>dateien</code>: <code>JOIN dateien ON zugriffe.datei_id = dateien.id</code>.", "Lösung (für … setzt du die <code>id</code> der Person ein): <code>SELECT dateien.dateiname, zugriffe.aktion, zugriffe.zeitpunkt FROM zugriffe JOIN dateien ON zugriffe.datei_id = dateien.id WHERE zugriffe.mitarbeiter_id = …</code>"] },
     { text: "Wie viele Zugriffe gab es auf <strong>vertrauliche</strong> Dateien – <strong>je Mitarbeiter</strong> (Vorname, Nachname, Anzahl)?",

@@ -138,5 +138,19 @@
  "Die Eingabe wurde Teil des SQL-Befehls. Das heißt SQL-Injection – eine der häufigsten Sicherheitslücken.": "الإدخال صار جزءًا من أمر SQL. هذا يُسمّى <strong>SQL-Injection</strong> (حقن SQL) – واحدة من أكثر الثغرات الأمنية انتشارًا.",
  "Wie verhindert man das?": "كيف يُمنع ذلك؟",
  "Das hilft nicht.": "هذا لا يساعد.",
- "Mit Platzhaltern bleibt die Eingabe immer nur ein Wert – nie Teil des Befehls. Dein Baukasten setzt Anführungszeichen in Eingaben deshalb sicher.": "مع العناصر النائبة يبقى الإدخال دائمًا مجرد قيمة – أبدًا جزءًا من الأمر. لذلك تضع أداة البناء الخاصة بك علامات التنصيص في الإدخالات بأمان."
+ "Mit Platzhaltern bleibt die Eingabe immer nur ein Wert – nie Teil des Befehls. Dein Baukasten setzt Anführungszeichen in Eingaben deshalb sicher.": "مع العناصر النائبة يبقى الإدخال دائمًا مجرد قيمة – أبدًا جزءًا من الأمر. لذلك تضع أداة البناء الخاصة بك علامات التنصيص في الإدخالات بأمان.",
+ "Nur Hobbys, die genau „gras“ heißen": "فقط الهوايات التي اسمها „gras“ بالضبط",
+ "Weil man dann beim Schreiben schneller tippt": "لأننا عندئذ نكتب أسرع",
+ "Weil sie so für jede Eingabe passt": "لأنه هكذا يناسب كل إدخال",
+ "Sie ist bunter und sieht besser aus": "هي ملوّنة أكثر وأجمل",
+ "Man kann nur wählen, was es gibt": "يمكن اختيار الموجود فقط",
+ "Alle Tiere": "كل الحيوانات",
+ "Eine neue Tabelle nur für die Suche": "جدول جديد للبحث فقط",
+ "Jemand könnte SQL-Befehle eintippen": "قد يكتب أحد أوامر SQL",
+ "Eine Abfrage mit Platzhaltern": "استعلام فيه عناصر نائبة",
+ "Nichts, denn kein Nutzer heißt so": "لا شيء، لأنه لا يوجد مستخدم بهذا الاسم",
+ "Das Login zeigt alle 24 Konten": "تسجيل الدخول يُظهر كل الحسابات الـ 24",
+ "Eingaben über Platzhalter übergeben": "تمرير الإدخالات عبر عناصر نائبة",
+ "Großbuchstaben im Passwort verbieten": "منع الأحرف الكبيرة في كلمة المرور",
+ "Die Eingabe wurde Teil des SQL-Befehls: '1'='1' ist immer wahr. Das heißt SQL-Injection – eine der häufigsten Sicherheitslücken.": "الإدخال صار جزءًا من أمر SQL: <code>'1'='1'</code> صحيح دائمًا. هذا يُسمّى <strong>SQL-Injection</strong> (حقن SQL) – واحدة من أكثر الثغرات الأمنية انتشارًا."
 }

@@ -174,5 +174,11 @@
  "Rechnen geht auch: SET alter_jahre = alter_jahre + 1.": "الحساب ممكن أيضًا: <code>SET alter_jahre = alter_jahre + 1</code>.",
  "Lösung: UPDATE tiere SET alter_jahre = alter_jahre + 1": "الحل: <code>UPDATE tiere SET alter_jahre = alter_jahre + 1</code>",
  "Lösung: UPDATE tiere SET sucht = 'Freundschaft' WHERE alter_jahre > 10": "الحل: <code>UPDATE tiere SET sucht = 'Freundschaft' WHERE alter_jahre &gt; 10</code>",
- "id = 3": "id = 3"
+ "id = 3": "id = 3",
+ "Alle Tiere, die älter als 9 sind, suchen ab jetzt Freundschaft.": "كل الحيوانات <strong>الأكبر من 9</strong> تبحث من الآن عن <strong>Freundschaft</strong>.",
+ "Ein Befehl, der die Zeile mit der id 5 löscht": "أمر يحذف الصف ذا الـ id رقم 5",
+ "Löscht die ganze Tabelle besitzer": "يحذف الجدول besitzer كله",
+ "Löscht alle Zeilen, die Tabelle bleibt": "يحذف كل الصفوف، والجدول يبقى",
+ "Mit SELECT prüfen, welche Zeilen es trifft": "أفحص بـ <code>SELECT</code> أي صفوف يصيبها",
+ "Lösung: UPDATE tiere SET sucht = 'Freundschaft' WHERE alter_jahre > 9": "الحل: <code>UPDATE tiere SET sucht = 'Freundschaft' WHERE alter_jahre &gt; 9</code>"
 }

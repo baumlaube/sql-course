@@ -230,5 +230,7 @@
  "Die Liste braucht Klammern.": "The list needs brackets.",
  "In der Liste stehen nur die Werte, mit Komma getrennt – kein OR.": "The list only contains the values, separated by commas – no <code>OR</code>.",
  "SQL benutzt runde Klammern, keine eckigen.": "SQL uses round brackets, not square ones.",
- "Die Liste steht in runden Klammern, die Werte sind mit Komma getrennt.": "The list goes in round brackets, the values are separated by commas."
+ "Die Liste steht in runden Klammern, die Werte sind mit Komma getrennt.": "The list goes in round brackets, the values are separated by commas.",
+ "Mit = sucht SQL die Zeichen % und _ wirklich als Text. Für ein Muster brauchst du LIKE.": "With <code>=</code>, SQL really looks for the characters <code>%</code> and <code>_</code> as text. For a pattern you need <code>LIKE</code>.",
+ "nur 2021, das Jahr dazwischen": "only 2021, the year in between"
 }

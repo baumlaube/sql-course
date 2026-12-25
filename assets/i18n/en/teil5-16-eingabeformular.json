@@ -128,5 +128,14 @@
  "Bau hier dein Suchformular aus Lektion 15 noch einmal. Es geht schnell.": "Build your search form from lesson 15 here again. It's quick.",
  "Schreib drei Suchfragen zu deiner Datenbank auf einen Zettel. Mindestens eine Frage findet ein Tier, das du gerade angemeldet hast. Zum Beispiel: „Welche Kaninchen mögen Hüpfen?“": "Write <strong>three search questions</strong> about your database on a piece of paper. At least one question finds an animal you have just registered. For example: <em>“Which rabbits like hopping?”</em>",
  "Tausch mit deinem Nachbarn den Platz. Jeder beantwortet die Fragen des anderen – nur mit dem Formular, ohne SQL.": "Swap seats with your neighbour. Each of you answers the other's questions – <strong>only with the form</strong>, without SQL.",
- "Findet dein Nachbar alles, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt ein Feld im Formular – oder ein Tier in der Datenbank. Allein? Beantworte deine Fragen selbst.": "If your neighbour finds everything, input and search work together – <strong>your application works</strong>. Is a question left unanswered? Then a field is missing in the form – or an animal in the database. On your own? Answer your questions yourself."
+ "Findet dein Nachbar alles, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt ein Feld im Formular – oder ein Tier in der Datenbank. Allein? Beantworte deine Fragen selbst.": "If your neighbour finds everything, input and search work together – <strong>your application works</strong>. Is a question left unanswered? Then a field is missing in the form – or an animal in the database. On your own? Answer your questions yourself.",
+ "Wenn dein Nachbar alles findet, arbeiten Eingabe und Suche zusammen – deine Anwendung funktioniert. Bleibt eine Frage offen? Dann fehlt vielleicht ein Feld im Formular – oder ein Tier in der Datenbank. Du arbeitest allein? Beantworte deine Fragen selbst.": "If your neighbour finds everything, input and search work together – <strong>your application works</strong>. Is a question left unanswered? Then perhaps a field is missing in the form – or an animal in the database. Are you working on your own? Answer your questions yourself.",
+ "Das wurde beim Bauen vergessen": "It was forgotten during building",
+ "Die Datenbank vergibt sie selbst": "The database gives it out itself",
+ "Speichern, „drei“ ist ja auch eine Zahl": "Save it, “drei” (three) is a number too",
+ "Möglichst viele Tabellen und Datensätze": "As many tables and records as possible",
+ "Formulare, die man ohne SQL bedienen kann": "Forms that you can use without SQL",
+ "Trotzdem speichern und das Feld leer lassen": "Save anyway and leave the field empty",
+ "Die erste Spalte jeder Tabelle, meist heißt sie id": "The first column of every table, usually called id",
+ "Damit die Abfrage schneller läuft": "So that the query runs faster"
 }

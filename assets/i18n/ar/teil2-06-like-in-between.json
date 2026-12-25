@@ -230,5 +230,7 @@
  "Leerzeichen irgendwo: '% %'.": "مسافة في أي مكان: <code>'% %'</code>.",
  "Lösung: SELECT kuenstler, stadt, datum FROM konzerte WHERE kuenstler LIKE '% %' AND stadt IN ('Augsburg', 'Würzburg')": "الحل: <code>SELECT kuenstler, stadt, datum FROM konzerte WHERE kuenstler LIKE '% %' AND stadt IN ('Augsburg', 'Würzburg')</code>",
  "Du fragst:": "تسأل:",
- "titel, kuenstler": "titel, kuenstler"
+ "titel, kuenstler": "titel, kuenstler",
+ "Mit = sucht SQL die Zeichen % und _ wirklich als Text. Für ein Muster brauchst du LIKE.": "مع <code>=</code> يبحث SQL عن الرمزين <code>%</code> و<code>_</code> كنص حقيقي. للنمط تحتاج إلى <code>LIKE</code>.",
+ "nur 2021, das Jahr dazwischen": "فقط 2021، السنة التي بينهما"
 }
