@@ -232,5 +232,6 @@
  "SQL benutzt runde Klammern, keine eckigen.": "SQL uses round brackets, not square ones.",
  "Die Liste steht in runden Klammern, die Werte sind mit Komma getrennt.": "The list goes in round brackets, the values are separated by commas.",
  "Mit = sucht SQL die Zeichen % und _ wirklich als Text. Für ein Muster brauchst du LIKE.": "With <code>=</code>, SQL really looks for the characters <code>%</code> and <code>_</code> as text. For a pattern you need <code>LIKE</code>.",
- "nur 2021, das Jahr dazwischen": "only 2021, the year in between"
+ "nur 2021, das Jahr dazwischen": "only 2021, the year in between",
+ "LIKE sucht mit Muster. % = beliebig viel Text, _ = genau ein Zeichen. Groß- und Kleinschreibung ist bei LIKE egal: 'nacht%' findet auch „Nachtschicht“. Nur bei ä, ö und ü nicht.": "<code>LIKE</code> searches with a pattern. <code>%</code> = any amount of text, <code>_</code> = exactly one character.<br/> Upper and lower case do not matter with <code>LIKE</code>: <code>'nacht%'</code> also finds “Nachtschicht”. Only for ä, ö and ü they do matter."
 }

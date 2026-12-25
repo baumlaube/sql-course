@@ -232,5 +232,6 @@
  "Du fragst:": "تسأل:",
  "titel, kuenstler": "titel, kuenstler",
  "Mit = sucht SQL die Zeichen % und _ wirklich als Text. Für ein Muster brauchst du LIKE.": "مع <code>=</code> يبحث SQL عن الرمزين <code>%</code> و<code>_</code> كنص حقيقي. للنمط تحتاج إلى <code>LIKE</code>.",
- "nur 2021, das Jahr dazwischen": "فقط 2021، السنة التي بينهما"
+ "nur 2021, das Jahr dazwischen": "فقط 2021، السنة التي بينهما",
+ "LIKE sucht mit Muster. % = beliebig viel Text, _ = genau ein Zeichen. Groß- und Kleinschreibung ist bei LIKE egal: 'nacht%' findet auch „Nachtschicht“. Nur bei ä, ö und ü nicht.": "<code>LIKE</code> يبحث بنمط. <code>%</code> = أي كمية من النص، <code>_</code> = رمز واحد بالضبط.<br/> الأحرف الكبيرة والصغيرة لا تهم مع <code>LIKE</code>: <code>'nacht%'</code> يجد أيضًا „Nachtschicht“. لكنها تهم مع ä و ö و ü."
 }
